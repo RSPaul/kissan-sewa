@@ -1,0 +1,19 @@
+{
+  "id": "./",
+  "name": "Kissan Sewa",
+  "short_name": "Kissan Sewa",
+  "description": "A simple way for farmers to find and request equipment rentals.",
+  "display": "standalone",
+  "background_color": "#f4f7f5",
+  "theme_color": "#174d38",
+  "scope": "./",
+  "start_url": "./",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+@let copy = language.copy();
+<section class="welcome-content" aria-labelledby="welcome-title">
+  <div class="intro">
+    <p class="eyebrow">
+      <span class="eyebrow-dot" aria-hidden="true"></span>
+      {{ copy.eyebrow }}
+    </p>
+    <h1 id="welcome-title">{{ copy.title }}</h1>
+    <p class="intro-description">{{ copy.description }}</p>
+
+    <ul class="benefits" [attr.aria-label]="copy.benefitsLabel">
+      <li>
+        <span class="benefit-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M12 21s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z" stroke="currentColor" stroke-width="1.7" />
+            <circle cx="12" cy="9" r="2.4" stroke="currentColor" stroke-width="1.7" />
+          </svg>
+        </span>
+        <span>{{ copy.nearby }}</span>
+      </li>
+      <li>
+        <span class="benefit-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M12 3 19 6v5c0 4.7-3 8-7 10-4-2-7-5.3-7-10V6l7-3Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" />
+            <path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </span>
+        <span>{{ copy.trusted }}</span>
+      </li>
+      <li>
+        <span class="benefit-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M5 7h14M5 12h14M5 17h8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+            <circle cx="18" cy="17" r="2" stroke="currentColor" stroke-width="1.7" />
+          </svg>
+        </span>
+        <span>{{ copy.clearPricing }}</span>
+      </li>
+    </ul>
+  </div>
+
+  <div class="hero-art" role="img" [attr.aria-label]="copy.illustrationDescription">
+    <div class="sun"></div>
+    <div class="hill hill-back"></div>
+    <div class="hill hill-front"></div>
+    <div class="field-lines field-lines-one"></div>
+    <div class="field-lines field-lines-two"></div>
+    <div class="art-caption">
+      <span class="caption-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none">
+          <path d="M4 19h16M6 17V9h8l3 4h2v4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M9 9V6h4v3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="9" cy="18" r="2" fill="currentColor" />
+          <circle cx="17" cy="18" r="2" fill="currentColor" />
+        </svg>
+      </span>
+      <span class="caption-text">{{ copy.artCaption }}</span>
+    </div>
+    <svg class="tractor-illustration" viewBox="0 0 440 250" fill="none" aria-hidden="true">
+      <ellipse cx="230" cy="220" rx="166" ry="13" fill="#254A36" opacity=".1" />
+      <path d="M67 189c20-12 42-15 64-10l7 31H65l2-21Z" fill="#B5C9AE" />
+      <path d="M299 184c35-12 75-10 116 5l-4 22h-114l2-27Z" fill="#A3BEA1" />
+      <circle cx="145" cy="190" r="48" fill="#22352A" />
+      <circle cx="145" cy="190" r="34" stroke="#17231D" stroke-width="5" stroke-dasharray="5 6" />
+      <circle cx="145" cy="190" r="23" fill="#E8F2EC" />
+      <circle cx="145" cy="190" r="9" fill="#24734F" />
+      <circle cx="328" cy="198" r="26" fill="#22352A" />
+      <circle cx="328" cy="198" r="17" stroke="#17231D" stroke-width="4" stroke-dasharray="4 5" />
+      <circle cx="328" cy="198" r="10" fill="#E8F2EC" />
+      <circle cx="328" cy="198" r="4" fill="#24734F" />
+      <path d="M99 184v-22a46 46 0 0 1 92 0v22" fill="#24734F" stroke="#174D38" stroke-width="8" stroke-linejoin="round" />
+      <path d="M177 157h34v37h-41l7-37Z" fill="#24734F" />
+      <path d="M200 135h94l19 13v31h-111l-12-19 10-25Z" fill="#24734F" />
+      <path d="M215 142h65v21h-65z" fill="#A9C9AC" />
+      <path d="M294 148h11v13h-11z" fill="#E3AE4D" />
+      <path d="M190 177h142v13H190z" fill="#174D38" />
+      <path d="M184 128h18v53h-18z" fill="#174D38" />
+      <path d="M208 128v-15h36l13 15" stroke="#174D38" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M220 115v-6a9 9 0 0 1 18 0v6" stroke="#174D38" stroke-width="6" stroke-linecap="round" />
+      <path d="M270 136V83h14v53" stroke="#174D38" stroke-width="8" stroke-linejoin="round" />
+      <path d="M268 81h18" stroke="#174D38" stroke-width="8" stroke-linecap="round" />
+      <path d="M180 169h-20v17h20M329 178h23v13h-23" stroke="#174D38" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M102 201h-23v14h31M354 203h18v11h-23" stroke="#174D38" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M335 191c-4-25-3-47 4-67M360 191c0-25 6-45 18-61M385 191c4-20 13-34 25-43" stroke="#7D9D62" stroke-width="4" stroke-linecap="round" />
+      <path d="M331 124c-2-12 2-20 12-24 2 11-2 19-12 24ZM370 134c1-12 8-18 18-18-1 11-7 17-18 18ZM395 153c4-10 12-14 22-11-4 9-11 13-22 11Z" fill="#8BAA70" />
+      <path d="M48 218h339" stroke="#8CA77C" stroke-width="2" stroke-linecap="round" />
+      <path d="M62 219c12-6 25-7 37-1M301 219c12-6 24-7 37-1" stroke="#7D9D62" stroke-width="2" stroke-linecap="round" />
+    </svg>
+    <span class="art-sparkle sparkle-one" aria-hidden="true">✦</span>
+    <span class="art-sparkle sparkle-two" aria-hidden="true">✦</span>
+  </div>
+</section>
+
+<section class="welcome-actions" [attr.aria-label]="copy.getStartedLabel">
+  <button type="button" class="action-button primary-action" (click)="beginAuth('login')">
+    {{ copy.login }}
+    <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+      <path d="M4 10h11m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+  </button>
+  <button type="button" class="action-button secondary-action" (click)="beginAuth('signup')">
+    {{ copy.register }}
+  </button>
+  <p class="terms-copy">
+    {{ copy.termsLead }}
+    <button type="button" class="text-link" (click)="showLegalNotice('terms')">{{ copy.terms }}</button>
+    {{ copy.and }}
+    <button type="button" class="text-link" (click)="showLegalNotice('privacy')">{{ copy.privacy }}</button>
+  </p>
+</section>
+
+<div class="prototype-toast" [class.visible]="toastOpen()" role="status" aria-live="polite">
+  {{ toastMessage() }}
+</div>

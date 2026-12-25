@@ -1,0 +1,11 @@
+process.env['NODE_ENV'] = 'test';
+process.env['PORT'] = '3001';
+process.env['FRONTEND_ORIGINS'] = 'http://localhost:4200';
+process.env['DATABASE_HOST'] = '127.0.0.1';
+process.env['DATABASE_PORT'] = '3306';
+process.env['DATABASE_NAME'] = 'kissan_sewa_test';
+process.env['DATABASE_USER'] = 'test_user';
+process.env['DATABASE_PASSWORD'] = 'test_password';
+process.env['JWT_SECRET'] = 'test-only-secret-that-is-long-enough-for-api-tests';
+process.env['DEMO_AUTH_ENABLED'] = 'true';
+process.env['UPLOAD_DIRECTORY'] = './test-uploads';

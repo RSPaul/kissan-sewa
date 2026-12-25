@@ -1,0 +1,88 @@
+<main class="dashboard">
+  <section class="welcome-block">
+    <p class="eyebrow">{{ language.copy().dashboardEyebrow }}</p>
+    <h1>{{ language.copy().dashboardTitle }}</h1>
+    <p class="page-description">{{ language.copy().dashboardSubtitle }}</p>
+  </section>
+
+  @if (error()) {
+    <div class="storage-warning" role="alert">
+      <p>{{ error() }}</p>
+      <button type="button" class="text-link" (click)="loadListings()">{{ language.copy().retry }}</button>
+    </div>
+  }
+
+  <section class="action-grid" aria-label="Marketplace options">
+    <a class="action-card hire-card" routerLink="/hire">
+      <span class="card-icon" aria-hidden="true">⌕</span>
+      <span class="card-title">{{ language.copy().hireOption }}</span>
+      <span class="card-description">{{ language.copy().hireOptionDescription }}</span>
+      <span class="card-link">{{ language.copy().browseEquipment }}</span>
+    </a>
+    <a class="action-card list-card" routerLink="/listings/new">
+      <span class="card-icon" aria-hidden="true">＋</span>
+      <span class="card-title">{{ language.copy().listOption }}</span>
+      <span class="card-description">{{ language.copy().listOptionDescription }}</span>
+      <span class="card-link">{{ language.copy().addEquipment }}</span>
+    </a>
+  </section>
+
+  <section class="listings-section">
+    <div class="section-heading">
+      <h2>{{ language.copy().yourListings }}</h2>
+      <a class="text-link" routerLink="/listings/new">{{ language.copy().addEquipment }}</a>
+    </div>
+
+    @if (loading()) {
+      <p class="loading-state" role="status">{{ language.copy().loading }}</p>
+    } @else if (!error() && listings().length === 0) {
+      <div class="empty-state">
+        <p>{{ language.copy().noListings }}</p>
+        <a class="action-button secondary-action" routerLink="/listings/new">
+          {{ language.copy().startListing }}
+        </a>
+      </div>
+    } @else {
+      <div class="listing-list">
+        @for (listing of listings(); track listing.id) {
+          <article class="listing-card">
+            @if (listing.photos.length > 0) {
+              <img class="listing-photo" [src]="listing.photos[0].url" [alt]="listing.equipmentName">
+            } @else {
+              <span class="listing-placeholder" aria-hidden="true">✦</span>
+            }
+            <div class="listing-details">
+              <div class="listing-heading">
+                <h3>{{ listing.equipmentName || listing.equipmentType || language.copy().untitledListing }}</h3>
+                <span class="status-pill" [class.review-status]="listing.status === 'pending_review'"
+                  [class.verified-status]="listing.status === 'verified'">
+                  {{ statusLabel(listing.status) }}
+                </span>
+              </div>
+              <p>{{ listing.equipmentType }} · {{ listing.village }}</p>
+              @if (listing.hourlyRate) {
+                <p class="rate">₹{{ listing.hourlyRate }} / {{ language.copy().hour }}</p>
+              }
+              @if (listing.status === 'pending_review') {
+                <p class="review-note">{{ language.copy().pendingReviewMessage }}</p>
+              }
+              @if (listing.status === 'draft') {
+                <a class="text-link" [routerLink]="['/listings/new']" [queryParams]="{ draft: listing.id }">
+                  {{ language.copy().continueDraft }}
+                </a>
+                <button type="button" class="text-link" (click)="deleteDraft(listing.id)"
+                  [disabled]="!!deletingListingId()">
+                  {{ language.copy().deleteDraft }}
+                </button>
+              } @else if (listing.status === 'changes_requested') {
+                <a class="text-link" [routerLink]="['/listings/new']" [queryParams]="{ draft: listing.id }">
+                  {{ language.copy().updateListing }}
+                </a>
+              }
+            </div>
+          </article>
+        }
+      </div>
+    }
+  </section>
+</main>

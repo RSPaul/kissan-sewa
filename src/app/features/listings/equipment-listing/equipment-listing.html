@@ -1,0 +1,235 @@
+<main class="listing-page">
+  <a class="back-link" routerLink="/dashboard">‹ {{ language.copy().backToDashboard }}</a>
+
+  <header class="page-heading">
+    <p class="eyebrow">{{ language.copy().listOption }}</p>
+    <h1>{{ language.copy().listingTitle }}</h1>
+    <p>{{ language.copy().listingSubtitle }}</p>
+  </header>
+
+  <form class="listing-form" (ngSubmit)="sendForReview()" novalidate>
+    <section class="form-section">
+      <h2>{{ language.copy().equipmentDetails }}</h2>
+      <div class="field">
+        <label class="field-label" for="equipment-type">{{ language.copy().equipmentTypeLabel }}</label>
+        <input
+          class="text-input"
+          id="equipment-type"
+          name="equipmentType"
+          type="text"
+          maxlength="60"
+          [placeholder]="language.copy().equipmentTypePlaceholder"
+          [ngModel]="form().equipmentType"
+          (ngModelChange)="update('equipmentType', $event)">
+      </div>
+      <div class="field">
+        <label class="field-label" for="equipment-name">{{ language.copy().equipmentNameLabel }}</label>
+        <input
+          class="text-input"
+          id="equipment-name"
+          name="equipmentName"
+          type="text"
+          maxlength="80"
+          [placeholder]="language.copy().equipmentNamePlaceholder"
+          [ngModel]="form().equipmentName"
+          (ngModelChange)="update('equipmentName', $event)">
+      </div>
+      <div class="field-grid">
+        <div class="field">
+          <label class="field-label" for="brand-model">{{ language.copy().brandModelLabel }}</label>
+          <input
+            class="text-input"
+            id="brand-model"
+            name="brandModel"
+            type="text"
+            maxlength="80"
+            [ngModel]="form().brandModel"
+            (ngModelChange)="update('brandModel', $event)">
+        </div>
+        <div class="field">
+          <label class="field-label" for="equipment-year">{{ language.copy().yearLabel }}</label>
+          <input
+            class="text-input"
+            id="equipment-year"
+            name="equipmentYear"
+            type="text"
+            inputmode="numeric"
+            maxlength="4"
+            [ngModel]="form().year"
+            (ngModelChange)="update('year', $event)">
+        </div>
+      </div>
+      <div class="field">
+        <label class="field-label" for="horsepower">{{ language.copy().horsepowerLabel }}</label>
+        <input
+          class="text-input"
+          id="horsepower"
+          name="horsepower"
+          type="text"
+          inputmode="numeric"
+          maxlength="5"
+          [ngModel]="form().horsepower"
+          (ngModelChange)="update('horsepower', $event)">
+      </div>
+      <div class="field">
+        <label class="field-label" for="equipment-description">{{ language.copy().descriptionLabel }}</label>
+        <textarea
+          class="text-input text-area"
+          id="equipment-description"
+          name="description"
+          rows="3"
+          maxlength="500"
+          [ngModel]="form().description"
+          (ngModelChange)="update('description', $event)"></textarea>
+      </div>
+      <div class="field">
+        <label class="field-label" for="availability">{{ language.copy().availabilityLabel }}</label>
+        <input
+          class="text-input"
+          id="availability"
+          name="availability"
+          type="text"
+          maxlength="120"
+          [placeholder]="language.copy().availabilityPlaceholder"
+          [ngModel]="form().availabilityNote"
+          (ngModelChange)="update('availabilityNote', $event)">
+      </div>
+      <div class="field">
+        <label class="field-label" for="village">{{ language.copy().villageLabel }}</label>
+        <input
+          class="text-input"
+          id="village"
+          name="village"
+          type="text"
+          maxlength="80"
+          [placeholder]="language.copy().villagePlaceholder"
+          [ngModel]="form().village"
+          (ngModelChange)="update('village', $event)">
+      </div>
+    </section>
+
+    <section class="form-section">
+      <h2>{{ language.copy().rentalDetails }}</h2>
+      <div class="field-grid">
+        <div class="field">
+          <label class="field-label" for="hourly-rate">{{ language.copy().hourlyRateLabel }}</label>
+          <div class="number-field">
+            <span aria-hidden="true">₹</span>
+            <input
+              id="hourly-rate"
+              name="hourlyRate"
+              type="text"
+              inputmode="decimal"
+              [ngModel]="form().hourlyRate || ''"
+              (ngModelChange)="updateNumber('hourlyRate', $event)">
+          </div>
+        </div>
+        <div class="field">
+          <label class="field-label" for="minimum-hours">{{ language.copy().minimumHoursLabel }}</label>
+          <input
+            class="text-input"
+            id="minimum-hours"
+            name="minimumHours"
+            type="text"
+            inputmode="numeric"
+            [ngModel]="form().minimumHours || ''"
+            (ngModelChange)="updateNumber('minimumHours', $event)">
+        </div>
+      </div>
+
+      <fieldset class="choice-group">
+        <legend>{{ language.copy().rentalOptions }}</legend>
+        <label class="choice">
+          <input
+            type="checkbox"
+            name="withDriver"
+            [ngModel]="form().withDriver"
+            (ngModelChange)="update('withDriver', $event)">
+          <span>{{ language.copy().withDriverLabel }}</span>
+        </label>
+        <label class="choice">
+          <input
+            type="checkbox"
+            name="selfDrive"
+            [ngModel]="form().selfDrive"
+            (ngModelChange)="update('selfDrive', $event)">
+          <span>{{ language.copy().selfDriveLabel }}</span>
+        </label>
+      </fieldset>
+
+      <fieldset class="choice-group">
+        <legend>{{ language.copy().handoverOptions }}</legend>
+        <label class="choice">
+          <input
+            type="checkbox"
+            name="delivery"
+            [ngModel]="form().delivery"
+            (ngModelChange)="update('delivery', $event)">
+          <span>{{ language.copy().deliveryLabel }}</span>
+        </label>
+        <label class="choice">
+          <input
+            type="checkbox"
+            name="pickup"
+            [ngModel]="form().pickup"
+            (ngModelChange)="update('pickup', $event)">
+          <span>{{ language.copy().pickupLabel }}</span>
+        </label>
+      </fieldset>
+    </section>
+
+    <section class="form-section">
+      <h2>{{ language.copy().photosLabel }}</h2>
+      <p class="section-hint">{{ language.copy().photosHint }}</p>
+      <label class="upload-button" for="equipment-photos">
+        <span aria-hidden="true">＋</span>
+        {{ language.copy().addPhotos }}
+      </label>
+      <input
+        class="visually-hidden"
+        id="equipment-photos"
+        name="photos"
+        type="file"
+        accept="image/jpeg,image/png,image/webp"
+        multiple
+        (change)="addPhotos($event)">
+      @if (existingPhotos().length > 0 || pendingPhotos().length > 0) {
+        <div class="photo-grid">
+          @for (photo of existingPhotos(); track photo.id) {
+            <div class="photo-item">
+              <img [src]="photo.url" [alt]="language.copy().equipmentPhotoAlt">
+              <button type="button" class="remove-photo" (click)="removeExistingPhoto(photo.id)"
+                [attr.aria-label]="language.copy().removePhoto">×</button>
+            </div>
+          }
+          @for (photo of pendingPhotos(); track $index; let index = $index) {
+            <div class="photo-item">
+              <img [src]="photo.previewUrl" [alt]="language.copy().equipmentPhotoAlt">
+              <button type="button" class="remove-photo" (click)="removePendingPhoto(index)"
+                [attr.aria-label]="language.copy().removePhoto">×</button>
+            </div>
+          }
+        </div>
+      }
+    </section>
+
+    @if (error()) {
+      <p class="form-error" role="alert">{{ error() }}</p>
+    }
+
+    <div class="form-actions">
+      <button type="button" class="action-button secondary-action" (click)="saveDraft()"
+        [disabled]="isSaving() || loadingDraft()">
+        {{ language.copy().saveDraftLabel }}
+      </button>
+      <button type="submit" class="action-button primary-action"
+        [disabled]="!canSubmit() || isSaving() || loadingDraft()">
+        {{ language.copy().sendForReviewLabel }}
+      </button>
+      @if (isSaving() || loadingDraft()) {
+        <p class="review-hint" role="status">{{ language.copy().loading }}</p>
+      }
+      <p class="review-hint">{{ language.copy().reviewBeforePublish }}</p>
+    </div>
+  </form>
+</main>

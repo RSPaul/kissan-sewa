@@ -1,0 +1,236 @@
+openapi: 3.1.0
+info:
+  title: Kissan Sewa API
+  version: 1.0.0
+  description: Versioned marketplace API. Demo sign-in is development-only; OTP delivery is not implemented.
+servers:
+  - url: /api/v1
+security:
+  - sessionCookie: []
+paths:
+  /health/live:
+    get:
+      security: []
+      summary: Liveness probe
+      responses:
+        '200':
+          description: API process is running
+  /health/ready:
+    get:
+      security: []
+      summary: Database readiness probe
+      responses:
+        '200':
+          description: API and database are ready
+        '500':
+          description: Database is unavailable
+  /auth/demo-session:
+    post:
+      security: []
+      summary: Create a development demo session for a phone number
+      description: Available only when DEMO_AUTH_ENABLED=true outside production. It does not verify an OTP.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [phoneNumber]
+              properties:
+                phoneNumber:
+                  type: string
+                  pattern: '^[0-9]{10}$'
+      responses:
+        '200':
+          description: Session cookie created
+        '404':
+          description: Demo authentication is disabled
+  /auth/me:
+    get:
+      summary: Get the current user profile
+      responses:
+        '200':
+          description: Current user
+        '401':
+          description: Authentication required
+    patch:
+      summary: Update the current user's basic profile
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [fullName, village, preferredLanguage]
+              properties:
+                fullName:
+                  type: string
+                village:
+                  type: string
+                preferredLanguage:
+                  type: string
+                  enum: [pa, hi, en]
+      responses:
+        '200':
+          description: Updated user profile
+  /auth/logout:
+    post:
+      summary: Clear the current session cookie
+      responses:
+        '204':
+          description: Session cleared
+  /listings/mine:
+    get:
+      summary: List the current user's equipment listings
+      parameters:
+        - in: query
+          name: limit
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+        - in: query
+          name: offset
+          schema:
+            type: integer
+            minimum: 0
+      responses:
+        '200':
+          description: Paginated owner listing results
+  /listings:
+    post:
+      summary: Create a listing draft and upload photos
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required: [equipmentType, equipmentName, village, hourlyRate, minimumHours]
+              properties:
+                equipmentType:
+                  type: string
+                equipmentName:
+                  type: string
+                village:
+                  type: string
+                hourlyRate:
+                  type: string
+                minimumHours:
+                  type: string
+                photos:
+                  type: array
+                  maxItems: 3
+                  items:
+                    type: string
+                    format: binary
+      responses:
+        '201':
+          description: Draft created
+  /listings/{listingId}:
+    get:
+      summary: Get an owned listing
+      parameters:
+        - $ref: '#/components/parameters/listingId'
+      responses:
+        '200':
+          description: Listing
+    patch:
+      summary: Update an editable owned listing
+      parameters:
+        - $ref: '#/components/parameters/listingId'
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                photos:
+                  type: array
+                  maxItems: 3
+                  items:
+                    type: string
+                    format: binary
+      responses:
+        '200':
+          description: Updated listing
+    delete:
+      summary: Delete an owned draft or rejected listing
+      parameters:
+        - $ref: '#/components/parameters/listingId'
+      responses:
+        '204':
+          description: Listing deleted
+  /listings/{listingId}/submit:
+    post:
+      summary: Submit an owned listing for admin review
+      parameters:
+        - $ref: '#/components/parameters/listingId'
+      responses:
+        '200':
+          description: Listing marked pending_review
+  /listings/{listingId}/photos/{photoId}:
+    get:
+      summary: Read a photo belonging to an owned listing
+      parameters:
+        - $ref: '#/components/parameters/listingId'
+        - in: path
+          name: photoId
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Image bytes
+    delete:
+      summary: Remove a photo from an editable owned listing
+      parameters:
+        - $ref: '#/components/parameters/listingId'
+        - in: path
+          name: photoId
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '204':
+          description: Photo deleted
+  /admin/listings/{listingId}/review:
+    patch:
+      summary: Approve or return an equipment listing
+      parameters:
+        - $ref: '#/components/parameters/listingId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [decision]
+              properties:
+                decision:
+                  type: string
+                  enum: [verified, rejected, changes_requested]
+                reason:
+                  type: string
+      responses:
+        '204':
+          description: Review decision recorded
+        '403':
+          description: listings.review permission required
+components:
+  securitySchemes:
+    sessionCookie:
+      type: apiKey
+      in: cookie
+      name: ks_session
+  parameters:
+    listingId:
+      in: path
+      name: listingId
+      required: true
+      schema:
+        type: string
+        format: uuid

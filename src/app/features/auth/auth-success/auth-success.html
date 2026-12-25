@@ -1,0 +1,16 @@
+<app-auth-layout>
+  <div class="success-panel">
+    <span class="success-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none">
+        <path d="m5 12 4.5 4.5L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </span>
+    <h1>
+      {{ authFlow.mode() === 'signup' ? language.copy().successSignupTitle : language.copy().successLoginTitle }}
+    </h1>
+    <p class="auth-description">{{ language.copy().successMessage }}</p>
+    <button type="button" class="action-button primary-action form-action" (click)="continueToMarketplace()">
+      {{ language.copy().continueToMarketplace }}
+    </button>
+  </div>
+</app-auth-layout>

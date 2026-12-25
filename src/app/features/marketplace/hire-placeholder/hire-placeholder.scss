@@ -1,0 +1,64 @@
+.hire-placeholder {
+  width: min(100%, 560px);
+  margin: clamp(24px, 8vh, 68px) auto 0;
+  padding-bottom: 32px;
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  color: var(--ks-secondary);
+  font-size: .88rem;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.placeholder-card {
+  margin-top: 16px;
+  padding: 28px 22px;
+  border: 1px solid var(--ks-border);
+  border-radius: 22px;
+  background: #fff;
+  text-align: center;
+  box-shadow: 0 14px 40px rgba(31, 57, 39, .06);
+}
+
+.placeholder-icon {
+  width: 58px;
+  height: 58px;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 17px;
+  border-radius: 18px;
+  color: var(--ks-action);
+  background: var(--ks-soft);
+  font-size: 2rem;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  color: var(--ks-action);
+  font-size: .82rem;
+  font-weight: 750;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 0;
+  color: var(--ks-forest);
+  font-size: clamp(1.7rem, 7vw, 2.2rem);
+  line-height: 1.2;
+  letter-spacing: -.04em;
+}
+
+.placeholder-card > p:not(.eyebrow) {
+  margin: 12px 0 22px;
+  color: var(--ks-secondary);
+  line-height: 1.6;
+}
+
+.placeholder-card .action-button {
+  text-decoration: none;
+}

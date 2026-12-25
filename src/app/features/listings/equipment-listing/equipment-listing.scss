@@ -1,0 +1,281 @@
+.listing-page {
+  width: min(100%, 720px);
+  margin: clamp(18px, 5vh, 42px) auto 0;
+  padding-bottom: 32px;
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  color: var(--ks-secondary);
+  font-size: .88rem;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.page-heading {
+  margin: 18px 0 20px;
+}
+
+.eyebrow {
+  margin: 0 0 7px;
+  color: var(--ks-action);
+  font-size: .82rem;
+  font-weight: 750;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+h1,
+h2,
+p {
+  overflow-wrap: anywhere;
+}
+
+h1 {
+  margin: 0;
+  color: var(--ks-forest);
+  font-size: clamp(1.8rem, 8vw, 2.45rem);
+  line-height: 1.2;
+  letter-spacing: -.04em;
+}
+
+.page-heading > p:last-child {
+  margin: 9px 0 0;
+  color: var(--ks-secondary);
+  font-size: .92rem;
+  line-height: 1.55;
+}
+
+.listing-form {
+  display: grid;
+  gap: 14px;
+}
+
+.form-section {
+  padding: 18px 16px;
+  border: 1px solid var(--ks-border);
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(31, 57, 39, .04);
+}
+
+.form-section h2 {
+  margin: 0 0 16px;
+  color: var(--ks-forest);
+  font-size: 1.08rem;
+}
+
+.field {
+  min-width: 0;
+}
+
+.field + .field,
+.field-grid + .field,
+.field + .field-grid {
+  margin-top: 15px;
+}
+
+.field-label {
+  display: block;
+  margin: 0 0 7px;
+  color: var(--ks-ink);
+  font-size: .84rem;
+  font-weight: 680;
+}
+
+.text-input,
+.number-field {
+  width: 100%;
+  min-height: 50px;
+  border: 1px solid #cbd8cf;
+  border-radius: 13px;
+  color: var(--ks-ink);
+  background: #fff;
+  font: inherit;
+  font-size: .95rem;
+}
+
+.text-input {
+  padding: 0 13px;
+  outline: 0;
+}
+
+.text-input::placeholder {
+  color: #8a968e;
+}
+
+.text-input:focus,
+.number-field:focus-within {
+  border-color: var(--ks-action);
+  box-shadow: 0 0 0 3px rgba(36, 115, 79, .12);
+}
+
+.text-area {
+  min-height: 96px;
+  padding: 12px 13px;
+  resize: vertical;
+}
+
+.field-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  margin-top: 15px;
+}
+
+.number-field {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding-inline: 13px;
+  color: var(--ks-forest);
+  font-weight: 700;
+}
+
+.number-field input {
+  width: 100%;
+  min-width: 0;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  color: var(--ks-ink);
+  background: transparent;
+  font: inherit;
+  font-weight: 500;
+}
+
+.choice-group {
+  display: grid;
+  gap: 11px;
+  margin: 18px 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.choice-group legend {
+  margin-bottom: 10px;
+  color: var(--ks-ink);
+  font-size: .84rem;
+  font-weight: 680;
+}
+
+.choice {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ks-secondary);
+  font-size: .9rem;
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+.choice input {
+  width: 19px;
+  height: 19px;
+  margin: 0;
+  accent-color: var(--ks-action);
+}
+
+.section-hint {
+  margin: -7px 0 13px;
+  color: var(--ks-secondary);
+  font-size: .83rem;
+  line-height: 1.5;
+}
+
+.upload-button {
+  min-height: 46px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border: 1px dashed #9db9a5;
+  border-radius: 12px;
+  color: var(--ks-forest);
+  background: #f5faf6;
+  font-size: .87rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.upload-button span {
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+  margin-top: 13px;
+}
+
+.photo-item {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--ks-soft);
+}
+
+.photo-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.remove-photo {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 27px;
+  height: 27px;
+  border: 0;
+  border-radius: 50%;
+  color: #fff;
+  background: rgba(23, 35, 29, .72);
+  font-size: 1.15rem;
+  cursor: pointer;
+}
+
+.form-error {
+  margin: 0;
+  padding: 11px 13px;
+  border-radius: 12px;
+  color: #a4261a;
+  background: #fff0ee;
+  font-size: .84rem;
+  line-height: 1.5;
+}
+
+.form-actions {
+  padding: 4px 2px 0;
+}
+
+.form-actions .action-button:disabled {
+  box-shadow: none;
+  cursor: not-allowed;
+  opacity: .48;
+}
+
+.review-hint {
+  margin: 11px 4px 0;
+  color: var(--ks-secondary);
+  font-size: .79rem;
+  line-height: 1.5;
+  text-align: center;
+}
+
+@media (min-width: 560px) {
+  .form-section {
+    padding: 23px;
+  }
+
+  .field-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

@@ -1,0 +1,35 @@
+<app-auth-layout [backUrl]="backUrl()">
+  <span class="step-icon" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none">
+      <path d="M7 3h10a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="1.7" />
+      <path d="M10 17h4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+    </svg>
+  </span>
+  <h1>{{ language.copy().otpTitle }}</h1>
+  <p class="auth-description">
+    {{ language.copy().otpHelp }} <strong>+91 {{ authFlow.phoneNumber() }}</strong>
+  </p>
+
+  <form (ngSubmit)="verify()" novalidate>
+    <label class="field-label" for="otp-code">{{ language.copy().otpLabel }}</label>
+    <input
+      class="text-input otp-input"
+      id="otp-code"
+      name="otpCode"
+      type="text"
+      inputmode="numeric"
+      autocomplete="one-time-code"
+      maxlength="6"
+      [ngModel]="otp()"
+      (ngModelChange)="setOtp($event)"
+      [attr.aria-describedby]="error() ? 'otp-error' : 'otp-help'">
+    <p class="demo-hint" id="otp-help">{{ language.copy().demoOtpHint }}</p>
+    @if (error()) {
+      <p class="field-error" id="otp-error" role="alert">{{ error() }}</p>
+    }
+    <button type="submit" class="action-button primary-action form-action"
+      [disabled]="!canVerify() || isVerifying()">
+      {{ language.copy().verifyOtp }}
+    </button>
+  </form>
+</app-auth-layout>

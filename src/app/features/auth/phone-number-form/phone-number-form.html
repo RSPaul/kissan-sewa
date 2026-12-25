@@ -1,0 +1,23 @@
+<form (ngSubmit)="submit()" novalidate>
+  <label class="field-label" for="mobile-number">{{ language.copy().mobileLabel }}</label>
+  <div class="phone-input">
+    <span class="country-code" [attr.aria-label]="language.copy().countryCodeLabel">+91</span>
+    <input
+      id="mobile-number"
+      name="mobileNumber"
+      type="tel"
+      inputmode="numeric"
+      autocomplete="tel-national"
+      maxlength="10"
+      [ngModel]="phoneNumber()"
+      (ngModelChange)="updatePhoneNumber($event)"
+      [attr.aria-describedby]="'phone-help'">
+  </div>
+  <p class="field-hint" id="phone-help">{{ language.copy().phoneHelp }}</p>
+  <button type="submit" class="action-button primary-action form-action" [disabled]="!canContinue()">
+    {{ language.copy().continue }}
+    <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+      <path d="M4 10h11m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+  </button>
+</form>

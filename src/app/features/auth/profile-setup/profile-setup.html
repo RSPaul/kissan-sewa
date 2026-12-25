@@ -1,0 +1,38 @@
+<app-auth-layout [backUrl]="'/auth/verify'">
+  <p class="auth-step">{{ language.copy().register }}</p>
+  <h1>{{ language.copy().profileTitle }}</h1>
+  <p class="auth-description">{{ language.copy().profileSubtitle }}</p>
+
+  <form (ngSubmit)="finish()" novalidate>
+    <label class="field-label" for="profile-name">{{ language.copy().nameLabel }}</label>
+    <input
+      class="text-input"
+      id="profile-name"
+      name="profileName"
+      type="text"
+      autocomplete="given-name"
+      maxlength="60"
+      [ngModel]="name()"
+      (ngModelChange)="updateName($event)">
+
+    <label class="field-label village-label" for="profile-village">{{ language.copy().villageLabel }}</label>
+    <input
+      class="text-input"
+      id="profile-village"
+      name="profileVillage"
+      type="text"
+      autocomplete="address-level2"
+      maxlength="80"
+      [placeholder]="language.copy().villagePlaceholder"
+      [ngModel]="village()"
+      (ngModelChange)="updateVillage($event)">
+
+    @if (error()) {
+      <p class="field-error" role="alert">{{ error() }}</p>
+    }
+    <button type="submit" class="action-button primary-action form-action"
+      [disabled]="!canFinish() || isSaving()">
+      {{ language.copy().finishSignup }}
+    </button>
+  </form>
+</app-auth-layout>

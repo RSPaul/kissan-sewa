@@ -1,0 +1,112 @@
+@import '@ionic/angular/css/core.css';
+@import '@ionic/angular/css/normalize.css';
+@import '@ionic/angular/css/structure.css';
+@import '@ionic/angular/css/typography.css';
+@import '@ionic/angular/css/display.css';
+
+:root {
+  color-scheme: light;
+  --ks-forest: #174d38;
+  --ks-action: #24734f;
+  --ks-soft: #e8f2ec;
+  --ks-page: #f4f7f5;
+  --ks-ink: #17231d;
+  --ks-secondary: #5f6d65;
+  --ks-border: #dce5df;
+  --ion-font-family: 'Noto Sans Gurmukhi', 'Noto Sans Devanagari', 'Noto Sans',
+    system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+html,
+body {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+  background: var(--ks-page);
+}
+
+body {
+  color: var(--ks-ink);
+  font-family: var(--ion-font-family);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+button,
+select {
+  font: inherit;
+}
+
+.action-button {
+  width: 100%;
+  min-height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 18px;
+  border: 0;
+  border-radius: 15px;
+  color: #fff;
+  font: inherit;
+  font-size: .96rem;
+  font-weight: 650;
+  line-height: 1.4;
+  text-align: center;
+  cursor: pointer;
+}
+
+.action-button + .action-button {
+  margin-top: 10px;
+}
+
+.action-button.primary-action {
+  background: var(--ks-action);
+  box-shadow: 0 8px 18px rgba(36, 115, 79, .2);
+}
+
+.action-button.primary-action:hover {
+  background: var(--ks-forest);
+}
+
+.action-button.secondary-action {
+  border: 1.5px solid #c9d8cd;
+  color: var(--ks-forest);
+  background: rgba(255, 255, 255, .55);
+}
+
+.primary-action svg {
+  width: 19px;
+  height: 19px;
+}
+
+.text-link {
+  padding: 0;
+  border: 0;
+  color: var(--ks-forest);
+  background: transparent;
+  font: inherit;
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+:focus-visible {
+  outline: 3px solid #d3a344;
+  outline-offset: 3px;
+}

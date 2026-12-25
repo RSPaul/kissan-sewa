@@ -1,0 +1,258 @@
+.dashboard {
+  width: min(100%, 760px);
+  margin: clamp(24px, 6vh, 52px) auto 0;
+  padding-bottom: 30px;
+}
+
+.welcome-block {
+  margin-bottom: 24px;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  color: var(--ks-action);
+  font-size: .82rem;
+  font-weight: 750;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+h1,
+h2,
+h3,
+p {
+  overflow-wrap: anywhere;
+}
+
+h1 {
+  margin: 0;
+  color: var(--ks-forest);
+  font-size: clamp(1.9rem, 8vw, 2.6rem);
+  line-height: 1.2;
+  letter-spacing: -.04em;
+}
+
+.page-description {
+  margin: 10px 0 0;
+  color: var(--ks-secondary);
+  font-size: .96rem;
+  line-height: 1.6;
+}
+
+.action-grid {
+  display: grid;
+  gap: 13px;
+}
+
+.action-card {
+  min-height: 166px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 18px;
+  border: 1px solid var(--ks-border);
+  border-radius: 20px;
+  color: var(--ks-ink);
+  background: #fff;
+  text-decoration: none;
+  box-shadow: 0 10px 28px rgba(31, 57, 39, .05);
+  transition: transform .16s ease, box-shadow .16s ease;
+}
+
+.action-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 34px rgba(31, 57, 39, .1);
+}
+
+.list-card {
+  border-color: #bed6c4;
+  background: linear-gradient(145deg, #f3faf5, #fff 70%);
+}
+
+.card-icon {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 13px;
+  border-radius: 13px;
+  color: var(--ks-action);
+  background: var(--ks-soft);
+  font-size: 1.7rem;
+  line-height: 1;
+}
+
+.card-title {
+  color: var(--ks-forest);
+  font-size: 1.08rem;
+  font-weight: 750;
+}
+
+.card-description {
+  margin-top: 5px;
+  color: var(--ks-secondary);
+  font-size: .85rem;
+  line-height: 1.5;
+}
+
+.card-link {
+  margin-top: auto;
+  padding-top: 14px;
+  color: var(--ks-action);
+  font-size: .87rem;
+  font-weight: 700;
+}
+
+.listings-section {
+  margin-top: 30px;
+}
+
+.section-heading,
+.listing-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.section-heading {
+  margin-bottom: 13px;
+}
+
+.section-heading h2 {
+  margin: 0;
+  color: var(--ks-forest);
+  font-size: 1.2rem;
+}
+
+.section-heading .text-link {
+  flex: 0 0 auto;
+  font-size: .83rem;
+}
+
+.empty-state {
+  padding: 20px;
+  border: 1px dashed #cbd8cf;
+  border-radius: 17px;
+  background: rgba(255, 255, 255, .7);
+}
+
+.empty-state p {
+  margin: 0 0 14px;
+  color: var(--ks-secondary);
+  line-height: 1.55;
+}
+
+.empty-state .action-button {
+  text-decoration: none;
+}
+
+.listing-list {
+  display: grid;
+  gap: 12px;
+}
+
+.listing-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  padding: 14px;
+  border: 1px solid var(--ks-border);
+  border-radius: 17px;
+  background: #fff;
+}
+
+.listing-photo,
+.listing-placeholder {
+  width: 68px;
+  height: 68px;
+  flex: 0 0 68px;
+  border-radius: 13px;
+  object-fit: cover;
+}
+
+.listing-placeholder {
+  display: grid;
+  place-items: center;
+  color: var(--ks-action);
+  background: var(--ks-soft);
+  font-size: 1.6rem;
+}
+
+.listing-details {
+  min-width: 0;
+  flex: 1;
+}
+
+.listing-heading {
+  align-items: center;
+}
+
+.listing-heading h3 {
+  margin: 0;
+  color: var(--ks-ink);
+  font-size: .98rem;
+}
+
+.listing-details p {
+  margin: 5px 0 0;
+  color: var(--ks-secondary);
+  font-size: .82rem;
+  line-height: 1.45;
+}
+
+.listing-details .rate {
+  color: var(--ks-forest);
+  font-weight: 700;
+}
+
+.listing-details .review-note {
+  margin-top: 8px;
+  color: #825a12;
+}
+
+.status-pill {
+  flex: 0 0 auto;
+  padding: 5px 8px;
+  border-radius: 99px;
+  color: #59645d;
+  background: #edf0ed;
+  font-size: .7rem;
+  font-weight: 700;
+}
+
+.review-status {
+  color: #805912;
+  background: #fff3d9;
+}
+
+.verified-status {
+  color: #1d6845;
+  background: #e4f3e9;
+}
+
+.listing-details .text-link {
+  display: inline-block;
+  margin-top: 9px;
+  font-size: .83rem;
+}
+
+.storage-warning {
+  padding: 12px 14px;
+  border-radius: 12px;
+  color: #8b241a;
+  background: #fff0ee;
+  font-size: .86rem;
+  line-height: 1.5;
+}
+
+@media (min-width: 620px) {
+  .action-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .action-card {
+    min-height: 190px;
+    padding: 22px;
+  }
+}

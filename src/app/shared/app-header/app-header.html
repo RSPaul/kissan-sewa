@@ -1,0 +1,28 @@
+<header class="topbar">
+  <a class="brand" routerLink="/" [attr.aria-label]="language.copy().brandLabel">
+    <span class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 48 48" fill="none">
+        <path d="M8 34h32" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" />
+        <path d="M12 30V20h13l5 6h6v4" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" />
+        <path d="M17 20v-5h7v5M25 25h5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+        <circle cx="17" cy="33" r="3.5" fill="currentColor" />
+        <circle cx="33" cy="33" r="3.5" fill="currentColor" />
+        <path d="M9 14c4-5 9-7 15-6-2 5-6 8-12 8" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </span>
+    <span class="brand-name">Kissan Sewa</span>
+  </a>
+
+  <label class="language-picker">
+    <span class="visually-hidden">{{ language.copy().languageLabel }}</span>
+    <span class="language-globe" aria-hidden="true">文</span>
+    <select [value]="language.selectedLanguage()" (change)="changeLanguage($event)">
+      <option value="pa">ਪੰਜਾਬੀ</option>
+      <option value="hi">हिन्दी</option>
+      <option value="en">English</option>
+    </select>
+    <svg class="chevron" viewBox="0 0 16 16" aria-hidden="true">
+      <path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+  </label>
+</header>

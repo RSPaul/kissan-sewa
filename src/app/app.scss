@@ -1,0 +1,36 @@
+:host {
+  display: block;
+  min-height: 100%;
+}
+
+ion-content.welcome-scroll {
+  --background: var(--ks-page);
+}
+
+.welcome-page {
+  min-height: 100svh;
+  color: var(--ks-ink);
+  background:
+    radial-gradient(ellipse at 86% 37%, rgba(223, 236, 222, .5), transparent 35%),
+    var(--ks-page);
+}
+
+.page-frame {
+  width: min(100% - 40px, 1120px);
+  min-height: 100svh;
+  margin-inline: auto;
+  padding: 18px 0 calc(22px + env(safe-area-inset-bottom));
+}
+
+@media (min-width: 760px) {
+  .page-frame {
+    padding-top: 28px;
+    padding-bottom: 36px;
+  }
+}
+
+@media (max-width: 360px) {
+  .page-frame {
+    width: min(100% - 32px, 1120px);
+  }
+}

@@ -1,0 +1,10 @@
+<app-auth-layout>
+  <p class="auth-step">{{ language.copy().login }}</p>
+  <h1>{{ language.copy().phoneLoginTitle }}</h1>
+  <p class="auth-description">{{ language.copy().phoneDescription }}</p>
+  <app-phone-number-form (phoneSubmitted)="continueWithPhone($event)" />
+  <p class="auth-switch">
+    {{ language.copy().newAccount }}
+    <a class="text-link" routerLink="/signup">{{ language.copy().switchToSignup }}</a>
+  </p>
+</app-auth-layout>
