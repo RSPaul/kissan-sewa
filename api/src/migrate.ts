@@ -10,6 +10,7 @@ const connection = await mysql.createConnection({
   port: config.database.port,
   user: config.database.user,
   password: config.database.password,
+  allowPublicKeyRetrieval: config.database.allowPublicKeyRetrieval,
   database: config.database.name,
   multipleStatements: true,
   charset: 'utf8mb4',

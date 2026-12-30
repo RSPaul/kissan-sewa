@@ -107,6 +107,7 @@
     {{ copy.and }}
     <button type="button" class="text-link" (click)="showLegalNotice('privacy')">{{ copy.privacy }}</button>
   </p>
+  <a class="admin-link" routerLink="/admin/login">{{ copy.adminLogin }}</a>
 </section>
 
 <div class="prototype-toast" [class.visible]="toastOpen()" role="status" aria-live="polite">

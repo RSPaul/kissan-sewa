@@ -10,6 +10,13 @@
   gap: 16px;
 }
 
+.header-actions {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 8px;
+}
+
 .brand {
   display: inline-flex;
   align-items: center;
@@ -28,9 +35,11 @@
   background: var(--ks-forest);
 }
 
-.brand-mark svg {
-  width: 31px;
-  height: 31px;
+.brand-mark img {
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  object-fit: cover;
 }
 
 .brand-name {
@@ -90,6 +99,34 @@
 
 @media (max-width: 360px) {
   .brand-name {
-    font-size: 1rem;
+    font-size: .92rem;
+  }
+
+  .brand {
+    gap: 6px;
+  }
+
+  .brand-mark {
+    width: 42px;
+    height: 42px;
+    border-radius: 14px;
+  }
+
+  .topbar {
+    gap: 8px;
+  }
+
+  .header-actions {
+    gap: 5px;
+  }
+
+  .language-picker {
+    gap: 5px;
+    padding: 7px 8px;
+  }
+
+  .language-picker select {
+    max-width: 72px;
+    font-size: .78rem;
   }
 }

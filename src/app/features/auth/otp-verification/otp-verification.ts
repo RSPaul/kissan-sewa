@@ -41,7 +41,7 @@ export class OtpVerification {
     try {
       await firstValueFrom(this.api.demoSession(this.authFlow.phoneNumber()));
       this.authFlow.otp.set(this.otp());
-      const nextRoute = this.authFlow.mode() === 'signup' ? '/auth/profile' : '/auth/success';
+      const nextRoute = this.authFlow.mode() === 'signup' ? '/auth/profile' : '/dashboard';
       await this.router.navigateByUrl(nextRoute);
     } catch (error) {
       console.error('Unable to create the demo sign-in session.', error);

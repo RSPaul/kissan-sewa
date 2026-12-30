@@ -1,0 +1,13 @@
+ALTER TABLE users
+  MODIFY COLUMN phone_number VARCHAR(15) NULL;
+
+CREATE TABLE IF NOT EXISTS admin_accounts (
+  user_id CHAR(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  email VARCHAR(254) NOT NULL,
+  password_hash VARCHAR(180) NOT NULL,
+  created_at_utc DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+  updated_at_utc DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3) ON UPDATE CURRENT_TIMESTAMP(3),
+  PRIMARY KEY (user_id),
+  UNIQUE KEY uq_admin_accounts_email (email),
+  CONSTRAINT fk_admin_accounts_user FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;

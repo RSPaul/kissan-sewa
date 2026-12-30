@@ -3,6 +3,7 @@
 @import '@ionic/angular/css/structure.css';
 @import '@ionic/angular/css/typography.css';
 @import '@ionic/angular/css/display.css';
+@import 'leaflet/dist/leaflet.css';
 
 :root {
   color-scheme: light;
@@ -109,4 +110,74 @@ select {
 :focus-visible {
   outline: 3px solid #d3a344;
   outline-offset: 3px;
+}
+
+.ks-location-picker-pin {
+  border: 0;
+  background: transparent;
+}
+
+.ks-location-picker-pin span {
+  position: relative;
+  width: 28px;
+  height: 28px;
+  display: block;
+  border: 3px solid #fff;
+  border-radius: 50% 50% 50% 0;
+  background: var(--ks-action);
+  box-shadow: 0 2px 8px rgba(23, 35, 29, .35);
+  transform: rotate(-45deg);
+}
+
+.ks-location-picker-pin span::after {
+  position: absolute;
+  inset: 6px;
+  border-radius: 50%;
+  background: #fff;
+  content: '';
+}
+
+.ks-equipment-pin {
+  border: 0;
+  background: transparent;
+}
+
+.ks-equipment-pin span {
+  min-width: 52px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 8px;
+  border: 2px solid #fff;
+  border-radius: 10px 10px 10px 2px;
+  color: #fff;
+  background: var(--ks-action);
+  box-shadow: 0 2px 8px rgba(23, 35, 29, .35);
+  font-size: .72rem;
+  font-weight: 750;
+  white-space: nowrap;
+}
+
+.ks-equipment-pin.ks-equipment-group span {
+  min-width: 32px;
+  border-radius: 50%;
+  background: #b27819;
+}
+
+.ks-equipment-popup {
+  display: grid;
+  gap: 6px;
+}
+
+.ks-equipment-popup-item {
+  padding: 8px 10px;
+  border: 1px solid var(--ks-border);
+  border-radius: 8px;
+  color: var(--ks-forest);
+  background: #fff;
+  font: inherit;
+  font-size: .78rem;
+  text-align: left;
+  cursor: pointer;
 }

@@ -1,0 +1,78 @@
+<main class="hire-page">
+  <a class="back-link" routerLink="/dashboard">‹ {{ language.copy().backToDashboard }}</a>
+
+  <header class="page-heading">
+    <p class="eyebrow">{{ language.copy().hireOption }}</p>
+    <h1>{{ language.copy().hireTitle }}</h1>
+    <p>{{ language.copy().hireSubtitle }}</p>
+  </header>
+
+  @if (error()) {
+    <div class="page-error" role="alert">
+      <p>{{ error() }}</p>
+      <button type="button" class="text-link" (click)="loadListings()">{{ language.copy().retry }}</button>
+    </div>
+  }
+
+  <section class="map-section" aria-labelledby="hire-map-heading">
+    <div class="map-heading">
+      <h2 id="hire-map-heading">{{ language.copy().hireMapTitle }}</h2>
+      @if (!loading()) {
+        <span>{{ listings().length }} {{ language.copy().hireResultCount }}</span>
+      }
+    </div>
+    <div #mapElement class="hire-map" role="application" [attr.aria-label]="language.copy().hireMapTitle"></div>
+    @if (listingsWithoutLocation() > 0) {
+      <p class="map-notice" role="status">
+        {{ listingsWithoutLocation() }} {{ language.copy().hireListingsWithoutLocation }}
+      </p>
+    }
+  </section>
+
+  <section class="results-section" aria-labelledby="hire-results-heading">
+    <h2 id="hire-results-heading">{{ language.copy().hireResultsTitle }}</h2>
+    @if (loading()) {
+      <p class="loading-state" role="status">{{ language.copy().loading }}</p>
+    } @else if (listings().length === 0 && !error()) {
+      <div class="empty-state">
+        <p>{{ language.copy().hireNoListings }}</p>
+        <a class="action-button secondary-action" routerLink="/listings/new">
+          {{ language.copy().listOption }}
+        </a>
+      </div>
+    } @else {
+      <div class="results-list">
+        @for (listing of listings(); track listing.id) {
+          <article
+            class="result-card"
+            [id]="'hire-listing-' + listing.id"
+            [class.is-selected]="selectedListingId() === listing.id">
+            @if (listing.photos.length > 0) {
+              <img class="listing-photo" [src]="listing.photos[0].url" [alt]="listing.equipmentName">
+            } @else {
+              <span class="listing-photo listing-photo-empty" aria-hidden="true">✦</span>
+            }
+            <div class="listing-details">
+              <h3>{{ listing.equipmentName }}</h3>
+              <p class="equipment-type">{{ listing.equipmentType }} · {{ listing.village }}</p>
+              @if (listing.brandModel) {
+                <p>{{ listing.brandModel }}</p>
+              }
+              @if (listing.availabilityNote) {
+                <p>{{ listing.availabilityNote }}</p>
+              }
+              <p class="rate">₹{{ listing.hourlyRate }} / {{ language.copy().hour }}</p>
+              @if (hasLocation(listing)) {
+                <button type="button" class="map-focus" (click)="focusListing(listing)">
+                  {{ language.copy().showOnMap }}
+                </button>
+              } @else {
+                <span class="unlocated-label">{{ language.copy().mapLocationPending }}</span>
+              }
+            </div>
+          </article>
+        }
+      </div>
+    }
+  </section>
+</main>

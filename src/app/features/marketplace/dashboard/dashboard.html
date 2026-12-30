@@ -1,9 +1,41 @@
 <main class="dashboard">
-  <section class="welcome-block">
-    <p class="eyebrow">{{ language.copy().dashboardEyebrow }}</p>
-    <h1>{{ language.copy().dashboardTitle }}</h1>
-    <p class="page-description">{{ language.copy().dashboardSubtitle }}</p>
-  </section>
+  @if (!showingListingsOnly()) {
+    <section class="welcome-block">
+      <p class="eyebrow">{{ language.copy().dashboardEyebrow }}</p>
+      <p class="user-greeting">
+        {{ language.copy().userGreeting }},
+        {{ loadingUser() ? language.copy().loading : displayName() }}
+      </p>
+      <h1>{{ language.copy().dashboardTitle }}</h1>
+      <p class="page-description">{{ language.copy().dashboardSubtitle }}</p>
+    </section>
+
+    @if (accountError()) {
+      <div class="storage-warning" role="alert">
+        <p>{{ accountError() }}</p>
+        @if (userLoadFailed()) {
+          <button type="button" class="text-link" (click)="loadCurrentUser()">
+            {{ language.copy().retry }}
+          </button>
+        }
+      </div>
+    }
+
+    <section class="action-grid" aria-label="Marketplace options">
+      <a class="action-card hire-card" routerLink="/hire">
+        <span class="card-icon" aria-hidden="true">⌕</span>
+        <span class="card-title">{{ language.copy().hireOption }}</span>
+        <span class="card-description">{{ language.copy().hireOptionDescription }}</span>
+        <span class="card-link">{{ language.copy().browseEquipment }}</span>
+      </a>
+      <a class="action-card list-card" routerLink="/listings/new">
+        <span class="card-icon" aria-hidden="true">＋</span>
+        <span class="card-title">{{ language.copy().listOption }}</span>
+        <span class="card-description">{{ language.copy().listOptionDescription }}</span>
+        <span class="card-link">{{ language.copy().addEquipment }}</span>
+      </a>
+    </section>
+  }
 
   @if (error()) {
     <div class="storage-warning" role="alert">
@@ -12,24 +44,9 @@
     </div>
   }
 
-  <section class="action-grid" aria-label="Marketplace options">
-    <a class="action-card hire-card" routerLink="/hire">
-      <span class="card-icon" aria-hidden="true">⌕</span>
-      <span class="card-title">{{ language.copy().hireOption }}</span>
-      <span class="card-description">{{ language.copy().hireOptionDescription }}</span>
-      <span class="card-link">{{ language.copy().browseEquipment }}</span>
-    </a>
-    <a class="action-card list-card" routerLink="/listings/new">
-      <span class="card-icon" aria-hidden="true">＋</span>
-      <span class="card-title">{{ language.copy().listOption }}</span>
-      <span class="card-description">{{ language.copy().listOptionDescription }}</span>
-      <span class="card-link">{{ language.copy().addEquipment }}</span>
-    </a>
-  </section>
-
-  <section class="listings-section">
+  <section class="listings-section" [class.listings-only]="showingListingsOnly()">
     <div class="section-heading">
-      <h2>{{ language.copy().yourListings }}</h2>
+      <h2>{{ language.copy().userListings }}</h2>
       <a class="text-link" routerLink="/listings/new">{{ language.copy().addEquipment }}</a>
     </div>
 
@@ -79,6 +96,11 @@
                   {{ language.copy().updateListing }}
                 </a>
               }
+              <a class="text-link" [routerLink]="['/listings', listing.id, 'location']">
+                {{ listing.latitude === null || listing.longitude === null
+                  ? language.copy().setMapLocation
+                  : language.copy().updateMapLocation }}
+              </a>
             </div>
           </article>
         }

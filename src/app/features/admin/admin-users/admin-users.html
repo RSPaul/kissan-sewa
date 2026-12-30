@@ -1,0 +1,58 @@
+<div class="admin-layout">
+  <app-admin-menu />
+  <main class="admin-page">
+  <header class="page-header">
+    <div>
+      <p class="eyebrow">{{ language.copy().adminLogin }}</p>
+      <h1>{{ language.copy().adminUsersTitle }}</h1>
+      <p class="page-description">{{ language.copy().adminUsersSubtitle }}</p>
+    </div>
+  </header>
+
+  @if (error()) {
+    <div class="page-error" role="alert">
+      <p>{{ error() }}</p>
+      @if (loginRequired()) {
+        <a class="text-link" routerLink="/admin/login">{{ language.copy().adminSignIn }}</a>
+      } @else if (!loading()) {
+        <button type="button" class="text-link" (click)="loadUsers()">
+          {{ language.copy().retry }}
+        </button>
+      }
+    </div>
+  }
+
+  @if (loading()) {
+    <p class="loading-state" role="status">{{ language.copy().loading }}</p>
+  } @else if (users().length === 0 && !error()) {
+    <p class="empty-state">{{ language.copy().adminUsersEmpty }}</p>
+  } @else {
+    <section class="user-list" [attr.aria-label]="language.copy().adminUsersTitle">
+      @for (user of users(); track user.id) {
+        <article class="user-card">
+          <div class="user-heading">
+            <div>
+              <h2>{{ user.fullName || language.copy().adminUserNoName }}</h2>
+              <p class="user-phone">{{ user.phoneNumber }}</p>
+            </div>
+            <span class="status-pill" [class.status-inactive]="user.accountStatus !== 'active'">
+              {{ accountStatusLabel(user.accountStatus) }}
+            </span>
+          </div>
+          <div class="user-meta">
+            <span>{{ language.copy().villageLabel }}: {{ user.village || '—' }}</span>
+            <span>
+              {{ language.copy().adminUserVerification }}:
+              {{ verificationStatusLabel(user.verificationStatus) }}
+            </span>
+            <span>
+              {{ language.copy().adminUserJoined }}:
+              <time [attr.datetime]="user.createdAt">{{ user.createdAt | date: 'mediumDate' }}</time>
+            </span>
+          </div>
+        </article>
+      }
+    </section>
+  }
+</main>
+</div>

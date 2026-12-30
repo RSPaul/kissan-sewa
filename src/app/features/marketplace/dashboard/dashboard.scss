@@ -1,6 +1,6 @@
 .dashboard {
   width: min(100%, 760px);
-  margin: clamp(24px, 6vh, 52px) auto 0;
+  margin: 12px auto 0;
   padding-bottom: 30px;
 }
 
@@ -105,6 +105,10 @@ h1 {
 
 .listings-section {
   margin-top: 30px;
+}
+
+.listings-section.listings-only {
+  margin-top: 0;
 }
 
 .section-heading,

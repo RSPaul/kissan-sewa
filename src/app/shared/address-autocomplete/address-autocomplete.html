@@ -1,0 +1,34 @@
+<div class="address-search">
+  <label class="field-label" for="address-search">{{ label }}</label>
+  <input
+    class="text-input"
+    id="address-search"
+    type="search"
+    autocomplete="off"
+    role="combobox"
+    aria-autocomplete="list"
+    aria-controls="address-suggestions"
+    [attr.aria-expanded]="suggestions().length > 0"
+    [placeholder]="placeholder"
+    [ngModel]="query()"
+    (ngModelChange)="updateQuery($event)">
+  @if (loading()) {
+    <p class="search-status" role="status">{{ language.copy().addressSearchLoading }}</p>
+  } @else if (error()) {
+    <p class="search-error" role="alert">{{ language.copy().addressSearchError }}</p>
+  } @else if (!selectionMade() && suggestions().length === 0 && query().trim().length >= 3) {
+    <p class="search-status" role="status">{{ language.copy().addressSearchEmpty }}</p>
+  }
+  @if (suggestions().length > 0) {
+    <ul id="address-suggestions" class="suggestion-list" role="listbox">
+      @for (suggestion of suggestions(); track suggestion.latitude + ',' + suggestion.longitude) {
+        <li role="presentation">
+          <button type="button" role="option" class="suggestion" (click)="choose(suggestion)">
+            {{ suggestion.label }}
+          </button>
+        </li>
+      }
+    </ul>
+  }
+  <p class="attribution">{{ language.copy().addressSearchAttribution }}</p>
+</div>

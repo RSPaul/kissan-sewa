@@ -1,0 +1,50 @@
+<main class="listing-location-page">
+  <a class="back-link" routerLink="/dashboard" [queryParams]="{ view: 'listings' }">
+    ‹ {{ language.copy().backToDashboard }}
+  </a>
+
+  @if (loading()) {
+    <p class="loading-state" role="status">{{ language.copy().loading }}</p>
+  } @else if (listing()) {
+    <header class="page-heading">
+      <p class="eyebrow">{{ language.copy().listingLocationTitle }}</p>
+      <h1>{{ listing()!.equipmentName }}</h1>
+      <p>{{ listing()!.village }}</p>
+    </header>
+
+    <section class="location-card">
+      <p class="location-hint">{{ language.copy().listingLocationHint }}</p>
+      <p class="location-notice">{{ language.copy().locationVisibilityNotice }}</p>
+      <app-address-autocomplete
+        [label]="language.copy().addressSearchLabel"
+        [placeholder]="language.copy().addressSearchPlaceholder"
+        (inputChanged)="addressChanged()"
+        (selected)="selectAddress($event)">
+      </app-address-autocomplete>
+      <button type="button" class="location-button" (click)="useMyLocation()">
+        {{ language.copy().useMyLocation }}
+      </button>
+      <app-map-picker
+        [latitude]="latitude()"
+        [longitude]="longitude()"
+        [ariaLabel]="language.copy().mapPickerLabel"
+        (locationChange)="setLocation($event)">
+      </app-map-picker>
+      @if (locationError()) {
+        <p class="form-error" role="alert">{{ locationError() }}</p>
+      }
+      @if (error()) {
+        <p class="form-error" role="alert">{{ error() }}</p>
+      }
+      <button
+        type="button"
+        class="action-button primary-action"
+        (click)="saveLocation()"
+        [disabled]="saving() || latitude() === null || longitude() === null">
+        {{ saving() ? language.copy().loading : language.copy().saveMapLocation }}
+      </button>
+    </section>
+  } @else if (error()) {
+    <p class="form-error" role="alert">{{ error() }}</p>
+  }
+</main>

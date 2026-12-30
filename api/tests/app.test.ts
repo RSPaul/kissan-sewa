@@ -1,8 +1,31 @@
 import request from 'supertest';
-import { describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+
+const applicationOnline = vi.hoisted(() => vi.fn(async () => true));
+const marketplaceListings = vi.hoisted(() =>
+  vi.fn(async () => [] as Array<Record<string, unknown>>),
+);
+
+vi.mock('../src/modules/admin/admin-system.service.js', async (importOriginal) => {
+  const original =
+    await importOriginal<typeof import('../src/modules/admin/admin-system.service.js')>();
+  return { ...original, getApplicationOnline: applicationOnline };
+});
+
+vi.mock('../src/modules/listings/listing.service.js', async (importOriginal) => {
+  const original =
+    await importOriginal<typeof import('../src/modules/listings/listing.service.js')>();
+  return { ...original, listMarketplaceListings: marketplaceListings };
+});
+
 import { app } from '../src/app.js';
 
 describe('API application', () => {
+  beforeEach(() => {
+    applicationOnline.mockResolvedValue(true);
+    marketplaceListings.mockResolvedValue([]);
+  });
+
   it('returns a live health response with a correlation id', async () => {
     const response = await request(app).get('/api/v1/health/live');
 
@@ -18,10 +41,103 @@ describe('API application', () => {
     expect(response.body.error.code).toBe('AUTHENTICATION_REQUIRED');
   });
 
+  it('serves approved marketplace listings without requiring a session', async () => {
+    const listing = {
+      id: 'listing-id',
+      status: 'verified',
+      latitude: 30.9,
+      longitude: 76.8,
+      photos: [],
+    };
+    marketplaceListings.mockResolvedValue([listing]);
+
+    const response = await request(app).get('/api/v1/marketplace/listings');
+
+    expect(response.status).toBe(200);
+    expect(response.body.data.listings).toEqual([listing]);
+    expect(marketplaceListings).toHaveBeenCalledWith(100, 0);
+  });
+
+  it('requires an owner session to update a listing map location', async () => {
+    const response = await request(app)
+      .put('/api/v1/listings/listing-id/location')
+      .send({ latitude: 30.9, longitude: 76.8 });
+
+    expect(response.status).toBe(401);
+    expect(response.body.error.code).toBe('AUTHENTICATION_REQUIRED');
+  });
+
+  it('requires an authenticated user to update their name', async () => {
+    const response = await request(app)
+      .patch('/api/v1/auth/me/name')
+      .send({ fullName: 'Aman Singh' });
+
+    expect(response.status).toBe(401);
+    expect(response.body.error.code).toBe('AUTHENTICATION_REQUIRED');
+  });
+
   it('validates demo phone input before touching the database', async () => {
     const response = await request(app)
       .post('/api/v1/auth/demo-session')
       .send({ phoneNumber: '123' });
+
+    expect(response.status).toBe(400);
+    expect(response.body.error.code).toBe('VALIDATION_ERROR');
+  });
+
+  it('requires an authenticated administrator to view pending listings', async () => {
+    const response = await request(app).get('/api/v1/admin/listings/pending');
+
+    expect(response.status).toBe(401);
+    expect(response.body.error.code).toBe('AUTHENTICATION_REQUIRED');
+  });
+
+  it('requires an authenticated administrator to view approved listings', async () => {
+    const response = await request(app).get('/api/v1/admin/listings/approved');
+
+    expect(response.status).toBe(401);
+    expect(response.body.error.code).toBe('AUTHENTICATION_REQUIRED');
+  });
+
+  it('requires an authenticated administrator to view users and settings', async () => {
+    const usersResponse = await request(app).get('/api/v1/admin/users');
+    const settingsResponse = await request(app).get('/api/v1/admin/settings');
+
+    expect(usersResponse.status).toBe(401);
+    expect(usersResponse.body.error.code).toBe('AUTHENTICATION_REQUIRED');
+    expect(settingsResponse.status).toBe(401);
+    expect(settingsResponse.body.error.code).toBe('AUTHENTICATION_REQUIRED');
+  });
+
+  it('blocks public API requests while offline and leaves admin access available', async () => {
+    applicationOnline.mockResolvedValue(false);
+
+    const publicResponse = await request(app).get('/api/v1/marketplace/listings');
+    const adminLoginResponse = await request(app)
+      .post('/api/v1/admin/auth/login')
+      .send({});
+    const logoutResponse = await request(app).post('/api/v1/auth/logout');
+
+    expect(publicResponse.status).toBe(503);
+    expect(publicResponse.body.error.code).toBe('APPLICATION_OFFLINE');
+    expect(adminLoginResponse.status).toBe(400);
+    expect(adminLoginResponse.body.error.code).toBe('VALIDATION_ERROR');
+    expect(logoutResponse.status).toBe(204);
+  });
+
+  it('does not expose administrator photo files without a session', async () => {
+    const response = await request(app).get(
+      '/api/v1/admin/listings/listing-id/photos/photo-id',
+    );
+
+    expect(response.status).toBe(401);
+    expect(response.body.error.code).toBe('AUTHENTICATION_REQUIRED');
+  });
+
+  it('validates administrator credentials before accessing account storage', async () => {
+    const response = await request(app)
+      .post('/api/v1/admin/auth/login')
+      .send({ email: 'not-an-email', password: '' });
 
     expect(response.status).toBe(400);
     expect(response.body.error.code).toBe('VALIDATION_ERROR');

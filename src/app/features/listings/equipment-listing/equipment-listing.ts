@@ -1,4 +1,4 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, inject, signal, ViewChild } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
@@ -10,6 +10,9 @@ import {
 } from '../../../core/api/marketplace-api.service';
 import { AuthFlowService } from '../../auth/auth-flow';
 import { LanguageService } from '../../../shared/language';
+import { MapCoordinates, MapPicker } from '../../../shared/map-picker/map-picker';
+import { AddressAutocomplete } from '../../../shared/address-autocomplete/address-autocomplete';
+import { AddressSuggestion } from '../../../core/api/geocoding.service';
 
 interface PendingPhoto {
   file: File;
@@ -25,6 +28,8 @@ const emptyListing = (): ListingFormData => ({
   description: '',
   availabilityNote: '',
   village: '',
+  latitude: null,
+  longitude: null,
   hourlyRate: 0,
   minimumHours: 1,
   withDriver: true,
@@ -37,11 +42,14 @@ type NumericField = 'hourlyRate' | 'minimumHours';
 
 @Component({
   selector: 'app-equipment-listing',
-  imports: [FormsModule, RouterLink],
+  imports: [FormsModule, RouterLink, MapPicker, AddressAutocomplete],
   templateUrl: './equipment-listing.html',
   styleUrl: './equipment-listing.scss',
 })
 export class EquipmentListingForm {
+  @ViewChild(MapPicker) private readonly locationMap?: MapPicker;
+  @ViewChild(AddressAutocomplete) private readonly addressAutocomplete?: AddressAutocomplete;
+
   protected readonly language = inject(LanguageService);
   protected readonly form = signal<ListingFormData>(emptyListing());
   protected readonly error = signal('');
@@ -50,12 +58,15 @@ export class EquipmentListingForm {
   protected readonly isSaving = signal(false);
   protected readonly existingPhotos = signal<ListingPhoto[]>([]);
   protected readonly pendingPhotos = signal<PendingPhoto[]>([]);
+  protected readonly locationError = signal('');
   protected readonly canSubmit = computed(() => {
     const listing = this.form();
     return (
       listing.equipmentType.trim().length > 0 &&
       listing.equipmentName.trim().length > 0 &&
       listing.village.trim().length > 0 &&
+      listing.latitude !== null &&
+      listing.longitude !== null &&
       listing.hourlyRate > 0 &&
       listing.minimumHours > 0 &&
       this.existingPhotos().length + this.pendingPhotos().length > 0 &&
@@ -92,6 +103,49 @@ export class EquipmentListingForm {
   protected updateNumber(key: NumericField, value: string): void {
     const numericValue = Number(value);
     this.update(key, Number.isFinite(numericValue) ? numericValue : 0);
+  }
+
+  protected setLocation(location: MapCoordinates): void {
+    this.form.update((listing) => ({
+      ...listing,
+      latitude: location.latitude,
+      longitude: location.longitude,
+    }));
+    this.locationError.set('');
+  }
+
+  protected addressChanged(): void {
+    this.form.update((listing) => ({ ...listing, latitude: null, longitude: null }));
+  }
+
+  protected selectAddress(suggestion: AddressSuggestion): void {
+    this.form.update((listing) => ({
+      ...listing,
+      village: suggestion.locality ?? listing.village,
+      latitude: suggestion.latitude,
+      longitude: suggestion.longitude,
+    }));
+    this.locationError.set('');
+  }
+
+  protected useMyLocation(): void {
+    if (!navigator.geolocation) {
+      this.locationError.set(this.language.copy().locationUnavailable);
+      return;
+    }
+
+    navigator.geolocation.getCurrentPosition(
+      (position) => {
+        this.addressAutocomplete?.clear();
+        this.locationMap?.setLocation(position.coords.latitude, position.coords.longitude);
+        this.locationError.set('');
+      },
+      (error) => {
+        console.error('Unable to access the equipment location from the device.', error);
+        this.locationError.set(this.language.copy().locationPermissionError);
+      },
+      { enableHighAccuracy: true, maximumAge: 30_000, timeout: 15_000 },
+    );
   }
 
   protected async addPhotos(event: Event): Promise<void> {
@@ -175,6 +229,8 @@ export class EquipmentListingForm {
       description: listing.description ?? '',
       availabilityNote: listing.availabilityNote ?? '',
       village: listing.village,
+      latitude: listing.latitude,
+      longitude: listing.longitude,
       hourlyRate: listing.hourlyRate,
       minimumHours: listing.minimumHours,
       withDriver: listing.withDriver,

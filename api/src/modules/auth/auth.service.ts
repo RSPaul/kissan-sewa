@@ -5,7 +5,7 @@ import { HttpError } from '../../errors/http-error.js';
 
 export interface AuthenticatedUser {
   id: string;
-  phoneNumber: string;
+  phoneNumber: string | null;
   accountStatus: 'active' | 'suspended' | 'closed';
   fullName: string | null;
   village: string | null;
@@ -14,7 +14,7 @@ export interface AuthenticatedUser {
 
 interface UserRow extends RowDataPacket {
   id: string;
-  phone_number: string;
+  phone_number: string | null;
   account_status: AuthenticatedUser['accountStatus'];
   full_name: string | null;
   village_name: string | null;
@@ -84,6 +84,16 @@ export async function updateUserProfile(
        village_name = VALUES(village_name),
        preferred_language = VALUES(preferred_language)`,
     [userId, profile.fullName, profile.village, profile.preferredLanguage],
+  );
+  return getUser(userId);
+}
+
+export async function updateUserName(userId: string, fullName: string): Promise<AuthenticatedUser> {
+  await pool.execute(
+    `INSERT INTO user_profiles (user_id, full_name)
+     VALUES (?, ?)
+     ON DUPLICATE KEY UPDATE full_name = VALUES(full_name)`,
+    [userId, fullName],
   );
   return getUser(userId);
 }

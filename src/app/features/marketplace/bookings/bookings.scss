@@ -1,6 +1,6 @@
-.hire-placeholder {
+.bookings-page {
   width: min(100%, 560px);
-  margin: clamp(24px, 8vh, 68px) auto 0;
+  margin: 12px auto 0;
   padding-bottom: 32px;
 }
 
@@ -14,26 +14,13 @@
   text-decoration: none;
 }
 
-.placeholder-card {
+.bookings-card {
   margin-top: 16px;
-  padding: 28px 22px;
+  padding: 26px 22px;
   border: 1px solid var(--ks-border);
   border-radius: 22px;
   background: #fff;
-  text-align: center;
   box-shadow: 0 14px 40px rgba(31, 57, 39, .06);
-}
-
-.placeholder-icon {
-  width: 58px;
-  height: 58px;
-  display: grid;
-  place-items: center;
-  margin: 0 auto 17px;
-  border-radius: 18px;
-  color: var(--ks-action);
-  background: var(--ks-soft);
-  font-size: 2rem;
 }
 
 .eyebrow {
@@ -53,12 +40,15 @@ h1 {
   letter-spacing: -.04em;
 }
 
-.placeholder-card > p:not(.eyebrow) {
-  margin: 12px 0 22px;
+.bookings-card > p:not(.eyebrow) {
+  margin: 10px 0 0;
   color: var(--ks-secondary);
+  font-size: .94rem;
   line-height: 1.6;
 }
 
-.placeholder-card .action-button {
-  text-decoration: none;
+@media (max-width: 600px) {
+  .bookings-page {
+    width: min(100% - 32px, 560px);
+  }
 }

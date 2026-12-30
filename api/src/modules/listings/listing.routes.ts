@@ -11,6 +11,7 @@ import {
   listOwnerListings,
   saveOwnerListing,
   submitOwnerListing,
+  updateOwnerListingLocation,
 } from './listing.service.js';
 
 export const listingRouter = Router();
@@ -27,6 +28,16 @@ const numericField = z
   .regex(/^\d+(?:\.\d{1,2})?$/)
   .transform(Number)
   .pipe(z.number().positive());
+const coordinateField = (minimum: number, maximum: number) =>
+  z
+    .string()
+    .regex(/^(?:-?\d+(?:\.\d{1,7})?)?$/)
+    .transform((value) => (value ? Number(value) : null))
+    .refine((value) => value === null || (value >= minimum && value <= maximum));
+const coordinateSchema = z.object({
+  latitude: z.number().min(-90).max(90),
+  longitude: z.number().min(-180).max(180),
+});
 
 const listingFormSchema = z.object({
   equipmentType: z.string().trim().min(1).max(100),
@@ -37,6 +48,8 @@ const listingFormSchema = z.object({
   description: z.string().trim().max(4000).transform((value) => value || null),
   availabilityNote: z.string().trim().max(255).transform((value) => value || null),
   village: z.string().trim().min(1).max(120),
+  latitude: coordinateField(-90, 90),
+  longitude: coordinateField(-180, 180),
   hourlyRate: numericField,
   minimumHours: numericField,
   withDriver: booleanField,
@@ -69,6 +82,21 @@ listingRouter.post('/', receivePhotos, async (request, response, next) => {
     const input = listingFormSchema.parse(request.body);
     const listing = await saveOwnerListing(request.auth!.userId, input, uploadedFiles(request));
     response.status(201).json({ data: { listing } });
+  } catch (error) {
+    next(error);
+  }
+});
+
+listingRouter.put('/:listingId/location', async (request, response, next) => {
+  try {
+    const coordinates = coordinateSchema.parse(request.body);
+    const listing = await updateOwnerListingLocation(
+      request.auth!.userId,
+      request.params['listingId']!,
+      coordinates.latitude,
+      coordinates.longitude,
+    );
+    response.json({ data: { listing } });
   } catch (error) {
     next(error);
   }

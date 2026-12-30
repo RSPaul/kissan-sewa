@@ -1,0 +1,107 @@
+<div class="admin-layout">
+  <app-admin-menu />
+  <main class="admin-page">
+  <header class="page-header">
+    <div>
+      <p class="eyebrow">{{ language.copy().adminLogin }}</p>
+      <h1>{{ language.copy().adminSettingsTitle }}</h1>
+      <p class="page-description">{{ language.copy().adminSettingsSubtitle }}</p>
+    </div>
+  </header>
+
+  @if (error()) {
+    <div class="page-error" role="alert">
+      <p>{{ error() }}</p>
+      @if (loginRequired()) {
+        <a class="text-link" routerLink="/admin/login">{{ language.copy().adminSignIn }}</a>
+      } @else if (!loading()) {
+        <button type="button" class="text-link" (click)="loadSettings()">
+          {{ language.copy().retry }}
+        </button>
+      }
+    </div>
+  }
+
+  @if (loading()) {
+    <p class="loading-state" role="status">{{ language.copy().loading }}</p>
+  } @else if (settings(); as currentSettings) {
+    <section class="settings-section" [attr.aria-labelledby]="'availability-title'">
+      <div class="section-heading">
+        <div>
+          <h2 id="availability-title">{{ language.copy().adminAvailabilityTitle }}</h2>
+          <p>{{ language.copy().adminAvailabilityDescription }}</p>
+        </div>
+        <span class="availability-pill" [class.availability-offline]="!currentSettings.online">
+          {{ currentSettings.online
+            ? language.copy().adminApplicationOnline
+            : language.copy().adminApplicationOffline }}
+        </span>
+      </div>
+      @if (!currentSettings.online) {
+        <p class="offline-notice">{{ language.copy().adminOfflineNotice }}</p>
+      }
+      <button
+        type="button"
+        class="action-button"
+        [class.primary-action]="!currentSettings.online"
+        [class.secondary-action]="currentSettings.online"
+        [disabled]="savingAvailability()"
+        (click)="toggleApplicationAvailability()">
+        {{ savingAvailability()
+          ? language.copy().loading
+          : currentSettings.online
+            ? language.copy().adminSetOffline
+            : language.copy().adminSetOnline }}
+      </button>
+    </section>
+
+    <section class="settings-section commission-section" [attr.aria-labelledby]="'commission-title'">
+      <div class="section-heading">
+        <div>
+          <h2 id="commission-title">{{ language.copy().adminCommissionTitle }}</h2>
+          <p>{{ language.copy().adminCommissionDescription }}</p>
+        </div>
+      </div>
+
+      @if (currentSettings.commissions.length === 0) {
+        <p class="empty-state">{{ language.copy().adminCommissionEmpty }}</p>
+      } @else {
+        <div class="commission-list">
+          @for (commission of currentSettings.commissions; track commission.equipmentType) {
+            <form class="commission-row" (submit)="$event.preventDefault(); saveCommission(commission)">
+              <div class="commission-type">
+                <h3>{{ commission.equipmentType }}</h3>
+                <p>{{ language.copy().adminCommissionUnit }}</p>
+              </div>
+              <label class="commission-field">
+                <span>{{ language.copy().adminCommissionPercent }}</span>
+                <span class="percent-input">
+                  <input
+                    type="number"
+                    min="0"
+                    max="100"
+                    step="0.01"
+                    inputmode="decimal"
+                    required
+                    [attr.aria-label]="language.copy().adminCommissionPercent + ': ' + commission.equipmentType"
+                    [value]="commissionDrafts()[commission.equipmentType]"
+                    (input)="updateCommissionDraft(commission.equipmentType, $event)">
+                  <span aria-hidden="true">%</span>
+                </span>
+              </label>
+              <button
+                type="submit"
+                class="action-button primary-action save-button"
+                [disabled]="savingEquipmentType() === commission.equipmentType">
+                {{ savingEquipmentType() === commission.equipmentType
+                  ? language.copy().loading
+                  : language.copy().adminSaveCommission }}
+              </button>
+            </form>
+          }
+        </div>
+      }
+    </section>
+  }
+</main>
+</div>

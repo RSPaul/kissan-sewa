@@ -1,0 +1,47 @@
+<app-auth-layout>
+  <p class="auth-step">{{ language.copy().adminLogin }}</p>
+  <h1>{{ language.copy().adminLoginTitle }}</h1>
+  <p class="auth-description">{{ language.copy().adminLoginSubtitle }}</p>
+
+  <form (ngSubmit)="signIn()">
+    <div class="field">
+      <label class="field-label" for="admin-email">{{ language.copy().adminEmailLabel }}</label>
+      <input
+        class="text-input"
+        id="admin-email"
+        name="email"
+        type="email"
+        autocomplete="username"
+        required
+        maxlength="254"
+        [ngModel]="email()"
+        (ngModelChange)="email.set($event)">
+    </div>
+    <div class="field password-field">
+      <label class="field-label" for="admin-password">{{ language.copy().adminPasswordLabel }}</label>
+      <input
+        class="text-input"
+        id="admin-password"
+        name="password"
+        type="password"
+        autocomplete="current-password"
+        required
+        maxlength="128"
+        [ngModel]="password()"
+        (ngModelChange)="password.set($event)">
+    </div>
+
+    @if (error()) {
+      <p class="field-error" role="alert">{{ error() }}</p>
+    }
+
+    <button class="action-button primary-action form-action" type="submit"
+      [disabled]="isSigningIn() || !email().trim() || !password()">
+      {{ isSigningIn() ? language.copy().loading : language.copy().adminSignIn }}
+    </button>
+  </form>
+
+  <p class="auth-switch">
+    <a class="text-link" routerLink="/">{{ language.copy().back }}</a>
+  </p>
+</app-auth-layout>

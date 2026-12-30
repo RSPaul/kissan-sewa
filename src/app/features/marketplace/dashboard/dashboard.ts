@@ -1,7 +1,14 @@
-import { Component, inject, OnInit, signal } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { HttpErrorResponse } from '@angular/common/http';
+import { Component, computed, inject, OnInit, signal } from '@angular/core';
+import { Router, RouterLink, ActivatedRoute } from '@angular/router';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { LanguageService } from '../../../shared/language';
-import { EquipmentListing, ListingStatus, MarketplaceApiService } from '../../../core/api/marketplace-api.service';
+import {
+  ApiUser,
+  EquipmentListing,
+  ListingStatus,
+  MarketplaceApiService,
+} from '../../../core/api/marketplace-api.service';
 
 @Component({
   selector: 'app-dashboard',
@@ -11,14 +18,55 @@ import { EquipmentListing, ListingStatus, MarketplaceApiService } from '../../..
 })
 export class Dashboard implements OnInit {
   protected readonly language = inject(LanguageService);
+  protected readonly user = signal<ApiUser | null>(null);
   protected readonly listings = signal<EquipmentListing[]>([]);
   protected readonly loading = signal(true);
+  protected readonly loadingUser = signal(true);
+  protected readonly showingListingsOnly = signal(false);
   protected readonly error = signal('');
+  protected readonly accountError = signal('');
+  protected readonly userLoadFailed = signal(false);
   protected readonly deletingListingId = signal('');
+  protected readonly displayName = computed(() => {
+    const user = this.user();
+    return user?.fullName?.trim() || user?.phoneNumber || this.language.copy().userGreetingFallback;
+  });
   private readonly api = inject(MarketplaceApiService);
+  private readonly router = inject(Router);
+  private readonly route = inject(ActivatedRoute);
+
+  constructor() {
+    this.showingListingsOnly.set(this.route.snapshot.queryParamMap.get('view') === 'listings');
+    this.route.queryParamMap
+      .pipe(takeUntilDestroyed())
+      .subscribe((params) => this.showingListingsOnly.set(params.get('view') === 'listings'));
+  }
 
   ngOnInit(): void {
     this.loadListings();
+    this.loadCurrentUser();
+  }
+
+  protected loadCurrentUser(): void {
+    this.loadingUser.set(true);
+    this.userLoadFailed.set(false);
+    this.accountError.set('');
+    this.api.currentUser().subscribe({
+      next: (user) => {
+        this.user.set(user);
+        this.loadingUser.set(false);
+      },
+      error: (error: unknown) => {
+        console.error('Unable to load the signed-in user for the dashboard.', error);
+        this.loadingUser.set(false);
+        if (error instanceof HttpErrorResponse && error.status === 401) {
+          void this.router.navigateByUrl('/login');
+          return;
+        }
+        this.userLoadFailed.set(true);
+        this.accountError.set(this.language.copy().userProfileLoadError);
+      },
+    });
   }
 
   protected loadListings(): void {

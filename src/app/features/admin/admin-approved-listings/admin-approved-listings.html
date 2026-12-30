@@ -1,0 +1,73 @@
+<div class="admin-layout">
+  <app-admin-menu />
+  <main class="approved-page">
+  <header class="approved-header">
+    <div>
+      <p class="eyebrow">{{ language.copy().adminLogin }}</p>
+      <h1>{{ language.copy().approvedQueueTitle }}</h1>
+      <p class="page-description">{{ language.copy().approvedQueueSubtitle }}</p>
+    </div>
+  </header>
+
+  <nav class="admin-page-tabs" [attr.aria-label]="language.copy().adminLogin">
+    <a routerLink="/admin/reviews">{{ language.copy().reviewPendingTab }}</a>
+    <a routerLink="/admin/approved" aria-current="page">{{ language.copy().reviewApprovedTab }}</a>
+  </nav>
+
+  @if (error()) {
+    <div class="approved-error" role="alert">
+      <p>{{ error() }}</p>
+      @if (loginRequired()) {
+        <a class="text-link" routerLink="/admin/login">{{ language.copy().adminSignIn }}</a>
+      } @else if (!loading()) {
+        <button type="button" class="text-link" (click)="loadListings()">
+          {{ language.copy().retry }}
+        </button>
+      }
+    </div>
+  }
+
+  @if (loading()) {
+    <p class="loading-state" role="status">{{ language.copy().loading }}</p>
+  } @else if (listings().length === 0 && !error()) {
+    <p class="empty-state">{{ language.copy().approvedQueueEmpty }}</p>
+  } @else {
+    <section class="approved-list" [attr.aria-label]="language.copy().approvedQueueTitle">
+      @for (listing of listings(); track listing.id) {
+        <article class="approved-card">
+          @if (listing.photos.length > 0) {
+            <div class="photo-strip">
+              @for (photo of listing.photos; track photo.id) {
+                <img [src]="photo.url" [alt]="listing.equipmentName">
+              }
+            </div>
+          }
+          <div class="listing-content">
+            <div class="listing-heading">
+              <div>
+                <p class="equipment-type">{{ listing.equipmentType }}</p>
+                <h2>{{ listing.equipmentName }}</h2>
+              </div>
+              <span class="status-pill">{{ language.copy().listingStatusVerified }}</span>
+            </div>
+            @if (listing.brandModel) {
+              <p class="detail">{{ listing.brandModel }}@if (listing.year) { · {{ listing.year }}}</p>
+            }
+            <p class="detail">{{ listing.village }} · ₹{{ listing.hourlyRate }} / {{ language.copy().hour }}</p>
+            @if (listing.description) {
+              <p class="description">{{ listing.description }}</p>
+            }
+            <div class="owner-details">
+              <strong>{{ language.copy().reviewOwner }}:</strong>
+              <span>{{ listing.ownerName || listing.ownerPhoneNumber || '—' }}</span>
+              @if (listing.ownerName && listing.ownerPhoneNumber) {
+                <span>· {{ listing.ownerPhoneNumber }}</span>
+              }
+            </div>
+          </div>
+        </article>
+      }
+    </section>
+  }
+</main>
+</div>

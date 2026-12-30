@@ -186,6 +186,59 @@ h1 {
   line-height: 1.5;
 }
 
+.location-picker-section {
+  margin-top: 20px;
+}
+
+.location-picker-section h3 {
+  margin: 0 0 8px;
+  color: var(--ks-forest);
+  font-size: .96rem;
+}
+
+.location-picker-section .section-hint {
+  margin: 0 0 12px;
+}
+
+.location-visibility-notice {
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  border-radius: 11px;
+  color: #805912;
+  background: #fff6e3;
+  font-size: .79rem;
+  line-height: 1.5;
+}
+
+.location-button {
+  min-height: 42px;
+  margin-bottom: 12px;
+  padding: 8px 13px;
+  border: 1px solid #c9d8cd;
+  border-radius: 12px;
+  color: var(--ks-forest);
+  background: #f5faf6;
+  font: inherit;
+  font-size: .86rem;
+  font-weight: 680;
+  cursor: pointer;
+}
+
+.location-status,
+.location-error {
+  margin: 9px 0 0;
+  font-size: .8rem;
+  line-height: 1.45;
+}
+
+.location-status {
+  color: var(--ks-action);
+}
+
+.location-error {
+  color: #a4261a;
+}
+
 .upload-button {
   min-height: 46px;
   display: inline-flex;

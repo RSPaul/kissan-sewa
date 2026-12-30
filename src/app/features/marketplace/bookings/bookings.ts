@@ -3,11 +3,11 @@ import { RouterLink } from '@angular/router';
 import { LanguageService } from '../../../shared/language';
 
 @Component({
-  selector: 'app-hire-placeholder',
+  selector: 'app-bookings',
   imports: [RouterLink],
-  templateUrl: './hire-placeholder.html',
-  styleUrl: './hire-placeholder.scss',
+  templateUrl: './bookings.html',
+  styleUrl: './bookings.scss',
 })
-export class HirePlaceholder {
+export class Bookings {
   protected readonly language = inject(LanguageService);
 }

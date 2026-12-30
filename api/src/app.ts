@@ -12,6 +12,9 @@ import { requestContext } from './middleware/request-context.js';
 import { authRouter } from './modules/auth/auth.routes.js';
 import { listingRouter } from './modules/listings/listing.routes.js';
 import { adminRouter } from './modules/admin/admin.routes.js';
+import { marketplaceRouter } from './modules/marketplace/marketplace.routes.js';
+import { getApplicationOnline } from './modules/admin/admin-system.service.js';
+import { enforceApplicationAvailability } from './middleware/application-availability.js';
 
 await mkdir(config.uploadDirectory, { recursive: true });
 
@@ -45,6 +48,16 @@ app.get('/api/v1/health/ready', async (_request, response, next) => {
     next(error);
   }
 });
+app.get('/api/v1/system/status', async (_request, response, next) => {
+  try {
+    const online = await getApplicationOnline();
+    response.json({ data: { online } });
+  } catch (error) {
+    next(error);
+  }
+});
+
+app.use('/api/v1', enforceApplicationAvailability);
 
 const demoAuthLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
@@ -54,6 +67,7 @@ const demoAuthLimiter = rateLimit({
 });
 app.use('/api/v1/auth/demo-session', demoAuthLimiter);
 app.use('/api/v1/auth', authRouter);
+app.use('/api/v1/marketplace', marketplaceRouter);
 app.use('/api/v1/listings', listingRouter);
 app.use('/api/v1/admin', adminRouter);
 

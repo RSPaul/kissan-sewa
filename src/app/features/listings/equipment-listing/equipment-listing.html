@@ -106,6 +106,32 @@
           [ngModel]="form().village"
           (ngModelChange)="update('village', $event)">
       </div>
+      <div class="location-picker-section">
+        <h3>{{ language.copy().listingLocationTitle }}</h3>
+        <p class="section-hint">{{ language.copy().listingLocationHint }}</p>
+        <p class="location-visibility-notice">{{ language.copy().locationVisibilityNotice }}</p>
+        <app-address-autocomplete
+          [label]="language.copy().addressSearchLabel"
+          [placeholder]="language.copy().addressSearchPlaceholder"
+          (inputChanged)="addressChanged()"
+          (selected)="selectAddress($event)">
+        </app-address-autocomplete>
+        <button type="button" class="location-button" (click)="useMyLocation()">
+          {{ language.copy().useMyLocation }}
+        </button>
+        <app-map-picker
+          [latitude]="form().latitude"
+          [longitude]="form().longitude"
+          [ariaLabel]="language.copy().mapPickerLabel"
+          (locationChange)="setLocation($event)">
+        </app-map-picker>
+        @if (form().latitude !== null && form().longitude !== null) {
+          <p class="location-status" role="status">{{ language.copy().locationSelected }}</p>
+        }
+        @if (locationError()) {
+          <p class="location-error" role="alert">{{ locationError() }}</p>
+        }
+      </div>
     </section>
 
     <section class="form-section">

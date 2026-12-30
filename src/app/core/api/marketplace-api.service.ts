@@ -1,14 +1,34 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
-import { Observable, map } from 'rxjs';
+import { EMPTY, Observable, expand, map, reduce } from 'rxjs';
 
 export interface ApiUser {
   id: string;
-  phoneNumber: string;
+  phoneNumber: string | null;
   accountStatus: 'active' | 'suspended' | 'closed';
   fullName: string | null;
   village: string | null;
   preferredLanguage: 'pa' | 'hi' | 'en';
+}
+
+export interface AdminUser {
+  id: string;
+  phoneNumber: string;
+  accountStatus: 'active' | 'suspended' | 'closed';
+  verificationStatus: 'unverified' | 'pending' | 'verified' | 'rejected';
+  fullName: string | null;
+  village: string | null;
+  createdAt: string;
+}
+
+export interface EquipmentTypeCommission {
+  equipmentType: string;
+  percentage: number | null;
+}
+
+export interface AdminSettings {
+  online: boolean;
+  commissions: EquipmentTypeCommission[];
 }
 
 export interface ListingFormData {
@@ -20,6 +40,8 @@ export interface ListingFormData {
   description: string;
   availabilityNote: string;
   village: string;
+  latitude: number | null;
+  longitude: number | null;
   hourlyRate: number;
   minimumHours: number;
   withDriver: boolean;
@@ -44,14 +66,19 @@ export type ListingStatus =
   | 'changes_requested'
   | 'deactivated';
 
-export interface EquipmentListing extends Omit<ListingFormData, 'year' | 'horsepower'> {
+export interface EquipmentListing
+  extends Omit<ListingFormData, 'year' | 'horsepower' | 'description' | 'availabilityNote'> {
   id: string;
   year: number | null;
   horsepower: number | null;
+  description: string | null;
+  availabilityNote: string | null;
   status: ListingStatus;
   reviewReason: string | null;
   updatedAt: string;
   photos: ListingPhoto[];
+  ownerName?: string | null;
+  ownerPhoneNumber?: string | null;
 }
 
 interface ApiEnvelope<T> {
@@ -85,14 +112,105 @@ export class MarketplaceApiService {
       .pipe(map((response) => response.data.user));
   }
 
+  updateUserName(fullName: string): Observable<ApiUser> {
+    return this.http
+      .patch<ApiEnvelope<{ user: ApiUser }>>(`${this.apiUrl}/auth/me/name`, { fullName })
+      .pipe(map((response) => response.data.user));
+  }
+
   logout(): Observable<void> {
     return this.http.post<void>(`${this.apiUrl}/auth/logout`, {});
+  }
+
+  adminLogin(email: string, password: string): Observable<void> {
+    return this.http.post<void>(`${this.apiUrl}/admin/auth/login`, { email, password });
+  }
+
+  listPendingReviewEquipment(): Observable<EquipmentListing[]> {
+    return this.http
+      .get<ApiEnvelope<{ listings: EquipmentListing[] }>>(`${this.apiUrl}/admin/listings/pending`)
+      .pipe(map((response) => response.data.listings));
+  }
+
+  listApprovedEquipment(): Observable<EquipmentListing[]> {
+    return this.http
+      .get<ApiEnvelope<{ listings: EquipmentListing[] }>>(`${this.apiUrl}/admin/listings/approved`)
+      .pipe(map((response) => response.data.listings));
+  }
+
+  listAdminUsers(): Observable<AdminUser[]> {
+    return this.http
+      .get<ApiEnvelope<{ users: AdminUser[] }>>(`${this.apiUrl}/admin/users?limit=100`)
+      .pipe(map((response) => response.data.users));
+  }
+
+  getAdminSettings(): Observable<AdminSettings> {
+    return this.http
+      .get<ApiEnvelope<AdminSettings>>(`${this.apiUrl}/admin/settings`)
+      .pipe(map((response) => response.data));
+  }
+
+  updateApplicationAvailability(online: boolean): Observable<void> {
+    return this.http.put<void>(`${this.apiUrl}/admin/settings/application`, { online });
+  }
+
+  updateEquipmentTypeCommission(equipmentType: string, percentage: number): Observable<void> {
+    return this.http.put<void>(`${this.apiUrl}/admin/settings/commissions`, {
+      equipmentType,
+      percentage,
+    });
+  }
+
+  applicationStatus(): Observable<{ online: boolean }> {
+    return this.http
+      .get<ApiEnvelope<{ online: boolean }>>(`${this.apiUrl}/system/status`)
+      .pipe(map((response) => response.data));
+  }
+
+  reviewEquipmentListing(
+    id: string,
+    decision: 'verified' | 'rejected',
+    reason?: string,
+  ): Observable<void> {
+    return this.http.patch<void>(`${this.apiUrl}/admin/listings/${encodeURIComponent(id)}/review`, {
+      decision,
+      reason,
+    });
   }
 
   listMyEquipment(): Observable<EquipmentListing[]> {
     return this.http
       .get<ApiEnvelope<{ listings: EquipmentListing[] }>>(`${this.apiUrl}/listings/mine`)
       .pipe(map((response) => response.data.listings));
+  }
+
+  listMarketplaceEquipment(): Observable<EquipmentListing[]> {
+    const limit = 100;
+    const fetchPage = (offset: number) =>
+      this.http.get<
+        ApiEnvelope<{ listings: EquipmentListing[]; limit: number; offset: number }>
+      >(`${this.apiUrl}/marketplace/listings`, { params: { limit, offset } });
+
+    return fetchPage(0).pipe(
+      expand((page) =>
+        page.data.listings.length < limit
+          ? EMPTY
+          : fetchPage(page.data.offset + limit),
+      ),
+      reduce((listings, page) => [...listings, ...page.data.listings], [] as EquipmentListing[]),
+    );
+  }
+
+  updateEquipmentLocation(
+    id: string,
+    coordinates: { latitude: number; longitude: number },
+  ): Observable<EquipmentListing> {
+    return this.http
+      .put<ApiEnvelope<{ listing: EquipmentListing }>>(
+        `${this.apiUrl}/listings/${encodeURIComponent(id)}/location`,
+        coordinates,
+      )
+      .pipe(map((response) => response.data.listing));
   }
 
   getEquipmentListing(id: string): Observable<EquipmentListing> {
@@ -155,6 +273,8 @@ export class MarketplaceApiService {
     formData.append('description', listing.description);
     formData.append('availabilityNote', listing.availabilityNote);
     formData.append('village', listing.village);
+    formData.append('latitude', listing.latitude === null ? '' : String(listing.latitude));
+    formData.append('longitude', listing.longitude === null ? '' : String(listing.longitude));
     formData.append('hourlyRate', String(listing.hourlyRate));
     formData.append('minimumHours', String(listing.minimumHours));
     formData.append('withDriver', String(listing.withDriver));

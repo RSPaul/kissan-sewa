@@ -1,0 +1,20 @@
+<main class="maintenance-page">
+  <div class="maintenance-icon" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none">
+      <path d="M12 3 19 6v5c0 4.7-3 8-7 10-4-2-7-5.3-7-10V6l7-3Z" stroke="currentColor"
+        stroke-width="1.7" stroke-linejoin="round" />
+      <path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="1.7"
+        stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+  </div>
+  <p class="eyebrow">{{ language.copy().brandLabel }}</p>
+  <h1>{{ language.copy().maintenanceTitle }}</h1>
+  <p class="maintenance-message">{{ language.copy().maintenanceMessage }}</p>
+  @if (unavailable()) {
+    <p class="availability-error" role="alert">{{ language.copy().maintenanceStatusError }}</p>
+  }
+  <button type="button" class="action-button primary-action" (click)="checkAvailability()"
+    [disabled]="checking()">
+    {{ checking() ? language.copy().loading : language.copy().maintenanceRetry }}
+  </button>
+</main>

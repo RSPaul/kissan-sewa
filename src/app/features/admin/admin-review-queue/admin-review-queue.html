@@ -1,0 +1,157 @@
+<div class="admin-layout">
+  <app-admin-menu />
+  <main class="review-page">
+  <header class="review-header">
+    <div>
+      <p class="eyebrow">{{ language.copy().adminLogin }}</p>
+      <h1>{{ language.copy().reviewQueueTitle }}</h1>
+      <p class="page-description">{{ language.copy().reviewQueueSubtitle }}</p>
+    </div>
+  </header>
+
+  <nav class="admin-page-tabs" [attr.aria-label]="language.copy().adminLogin">
+    <a routerLink="/admin/reviews" aria-current="page">{{ language.copy().reviewPendingTab }}</a>
+    <a routerLink="/admin/approved">{{ language.copy().reviewApprovedTab }}</a>
+  </nav>
+
+  @if (error()) {
+    <div class="review-error" role="alert">
+      <p>{{ error() }}</p>
+      @if (loginRequired()) {
+        <a class="text-link" routerLink="/admin/login">{{ language.copy().adminSignIn }}</a>
+      } @else if (!loading()) {
+        <button type="button" class="text-link" (click)="loadListings()">
+          {{ language.copy().retry }}
+        </button>
+      }
+    </div>
+  }
+
+  @if (loading()) {
+    <p class="loading-state" role="status">{{ language.copy().loading }}</p>
+  } @else if (listings().length === 0 && !error()) {
+    <p class="empty-state">{{ language.copy().reviewQueueEmpty }}</p>
+  } @else {
+    <section class="review-list" [attr.aria-label]="language.copy().reviewQueueTitle">
+      @for (listing of listings(); track listing.id) {
+        <article class="review-card">
+          <div class="photo-strip">
+            @for (photo of listing.photos; track photo.id) {
+              <img [src]="photo.url" [alt]="listing.equipmentName">
+            }
+          </div>
+
+          <div class="listing-content">
+            <div class="listing-heading">
+              <div>
+                <p class="equipment-type">{{ listing.equipmentType }}</p>
+                <h2>{{ listing.equipmentName }}</h2>
+              </div>
+              <span class="status-pill">{{ language.copy().listingStatusReview }}</span>
+            </div>
+
+            @if (listing.brandModel) {
+              <p class="detail">{{ listing.brandModel }}@if (listing.year) { · {{ listing.year }}}</p>
+            }
+            <p class="detail">{{ listing.village }} · ₹{{ listing.hourlyRate }} / {{ language.copy().hour }}</p>
+            @if (listing.description) {
+              <p class="description">{{ listing.description }}</p>
+            }
+            @if (listing.availabilityNote) {
+              <p class="detail">{{ listing.availabilityNote }}</p>
+            }
+
+            <div class="owner-details">
+              <strong>{{ language.copy().reviewOwner }}:</strong>
+              <span>{{ listing.ownerName || listing.ownerPhoneNumber || '—' }}</span>
+              @if (listing.ownerName && listing.ownerPhoneNumber) {
+                <span>· {{ listing.ownerPhoneNumber }}</span>
+              }
+            </div>
+
+            <div class="listing-options">
+              @if (listing.withDriver) { <span>{{ language.copy().withDriverLabel }}</span> }
+              @if (listing.selfDrive) { <span>{{ language.copy().selfDriveLabel }}</span> }
+              @if (listing.delivery) { <span>{{ language.copy().deliveryLabel }}</span> }
+              @if (listing.pickup) { <span>{{ language.copy().pickupLabel }}</span> }
+            </div>
+
+            <div class="decision-actions">
+              <button type="button" class="action-button primary-action approve-listing"
+                (click)="requestDecision(listing, 'verified')" [disabled]="!!savingId()">
+                {{ language.copy().reviewApprove }}
+              </button>
+              <button type="button" class="action-button reject-action reject-listing"
+                (click)="requestDecision(listing, 'rejected')" [disabled]="!!savingId()">
+                {{ language.copy().reviewReject }}
+              </button>
+            </div>
+          </div>
+        </article>
+      }
+    </section>
+  }
+</main>
+</div>
+
+@if (confirmation(); as confirmation) {
+  <div class="confirmation-backdrop" (click)="cancelConfirmation()">
+    <section
+      class="confirmation-dialog"
+      role="alertdialog"
+      aria-modal="true"
+      aria-labelledby="decision-dialog-title"
+      aria-describedby="decision-dialog-message"
+      tabindex="-1"
+      (click)="$event.stopPropagation()"
+      (keydown.escape)="cancelConfirmation()">
+      <div class="confirmation-icon" [class.reject-icon]="confirmation.decision === 'rejected'"
+        aria-hidden="true">
+        {{ confirmation.decision === 'verified' ? '✓' : '!' }}
+      </div>
+      <h2 id="decision-dialog-title">
+        {{ confirmation.decision === 'verified'
+          ? language.copy().confirmApproveTitle
+          : language.copy().confirmRejectTitle }}
+      </h2>
+      <p id="decision-dialog-message">
+        <strong>{{ confirmation.listing.equipmentName }}</strong>
+        {{ confirmation.decision === 'verified'
+          ? language.copy().confirmApproveMessage
+          : language.copy().confirmRejectMessage }}
+      </p>
+
+      @if (confirmation.decision === 'rejected') {
+        <label class="field-label" for="decision-reason">
+          {{ language.copy().reviewRejectReason }}
+        </label>
+        <textarea
+          class="text-input"
+          id="decision-reason"
+          rows="3"
+          maxlength="1000"
+          required
+          [placeholder]="language.copy().reviewRejectPlaceholder"
+          [value]="confirmationReason()"
+          (input)="updateConfirmationReason($event)"></textarea>
+      }
+
+      <div class="confirmation-actions">
+        <button type="button" class="action-button secondary-action"
+          (click)="cancelConfirmation()" [disabled]="!!savingId()">
+          {{ language.copy().reviewCancel }}
+        </button>
+        <button type="button"
+          class="action-button confirm-decision"
+          [class.reject-action]="confirmation.decision === 'rejected'"
+          [class.primary-action]="confirmation.decision === 'verified'"
+          [disabled]="!!savingId() || (confirmation.decision === 'rejected' && !confirmationReason().trim())"
+          (click)="confirmDecision()">
+          {{ confirmation.decision === 'verified'
+            ? language.copy().confirmApprove
+            : language.copy().reviewConfirmReject }}
+        </button>
+      </div>
+    </section>
+  </div>
+}

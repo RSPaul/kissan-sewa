@@ -1,0 +1,94 @@
+<button
+  type="button"
+  class="menu-toggle"
+  [attr.aria-expanded]="expanded()"
+  [attr.aria-controls]="expanded() ? 'user-menu-drawer' : null"
+  [attr.aria-label]="expanded() ? language.copy().userMenuClose : language.copy().userMenuOpen"
+  [class.menu-open]="expanded()"
+  (click)="toggleMenu()">
+  @if (expanded()) {
+    <img class="tractor-icon tractor-running" src="/icons/tractor-running.gif" alt="">
+  } @else {
+    <svg class="tractor-icon tractor-idle" viewBox="0 0 64 48" fill="none" aria-hidden="true">
+      <path class="tractor-fender" d="M7 30c2-7 6-10 11-10s10 3 12 10h-5a8 8 0 0 0-15 0z" />
+      <path class="tractor-body" d="M28 22h18l5 7h5v4h-3a6 6 0 0 0-12 0H28a11 11 0 0 0-21 0H6v-4h20l2-7Z" />
+      <path class="tractor-cab" d="M21 24V10h13v14m-17-14h20" />
+      <path class="tractor-window" d="M24 13h7v8h-7z" />
+      <path class="tractor-seat" d="M17 19h4v5h4" />
+      <path class="tractor-exhaust" d="M43 22V8h4" />
+      <path class="tractor-grille" d="M52 24v5m3-5v5" />
+      <circle class="tractor-wheel" cx="18" cy="34" r="9" />
+      <circle class="tractor-wheel-inner" cx="18" cy="34" r="5" />
+      <circle class="tractor-wheel-center" cx="18" cy="34" r="2" />
+      <circle class="tractor-wheel" cx="47" cy="35" r="6" />
+      <circle class="tractor-wheel-inner" cx="47" cy="35" r="3.2" />
+      <circle class="tractor-wheel-center" cx="47" cy="35" r="1.2" />
+      <path class="tractor-ground" d="M4 45h56" />
+    </svg>
+  }
+  <span class="menu-button-label">{{ language.copy().userMenuButtonLabel }}</span>
+</button>
+
+@if (expanded()) {
+  <button
+    type="button"
+    class="menu-backdrop"
+    [attr.aria-label]="language.copy().userMenuClose"
+    (click)="closeMenu()"></button>
+  <aside id="user-menu-drawer" class="user-menu-drawer">
+    <nav [attr.aria-label]="language.copy().userMenuLabel">
+      <a routerLink="/dashboard" [class.active]="isDashboardActive()"
+        [attr.aria-current]="isDashboardActive() ? 'page' : null"
+        (click)="closeMenu()">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1V10Z"
+            stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" />
+        </svg>
+        <span>{{ language.copy().userMenuDashboard }}</span>
+      </a>
+      <a routerLink="/bookings" [class.active]="isBookingsActive()"
+        [attr.aria-current]="isBookingsActive() ? 'page' : null"
+        (click)="closeMenu()">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect x="4" y="5" width="16" height="16" rx="2" stroke="currentColor"
+            stroke-width="1.7" />
+          <path d="M8 3v4M16 3v4M4 10h16M8 14h3M8 17h3" stroke="currentColor"
+            stroke-width="1.7" stroke-linecap="round" />
+        </svg>
+        <span>{{ language.copy().userBookings }}</span>
+      </a>
+      <a routerLink="/dashboard" [queryParams]="{ view: 'listings' }"
+        [class.active]="isListingsActive()"
+        [attr.aria-current]="isListingsActive() ? 'page' : null"
+        (click)="closeMenu()">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M7 3h7l5 5v13H5V3h2Z" stroke="currentColor" stroke-width="1.7"
+            stroke-linejoin="round" />
+          <path d="M14 3v5h5M8 13h8M8 17h8" stroke="currentColor" stroke-width="1.7"
+            stroke-linecap="round" />
+        </svg>
+        <span>{{ language.copy().userListings }}</span>
+      </a>
+      <a routerLink="/profile" [class.active]="isProfileActive()"
+        [attr.aria-current]="isProfileActive() ? 'page' : null"
+        (click)="closeMenu()">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle cx="12" cy="8" r="3.5" stroke="currentColor" stroke-width="1.7" />
+          <path d="M4.5 20v-1.5a5 5 0 0 1 5-5h5a5 5 0 0 1 5 5V20h-15Z"
+            stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" />
+        </svg>
+        <span>{{ language.copy().userProfile }}</span>
+      </a>
+      <button type="button" class="logout-button" (click)="signOut()" [disabled]="signingOut()">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M10 5H5v14h5M14 8l4 4-4 4M8 12h10" stroke="currentColor" stroke-width="1.7"
+            stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span>{{ signingOut() ? language.copy().loading : language.copy().userSignOut }}</span>
+      </button>
+    </nav>
+    @if (error()) {
+      <p class="menu-error" role="alert">{{ error() }}</p>
+    }
+  </aside>
+}

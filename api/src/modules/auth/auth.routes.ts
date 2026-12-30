@@ -5,7 +5,12 @@ import { z } from 'zod';
 import { config } from '../../config.js';
 import { HttpError } from '../../errors/http-error.js';
 import { authenticate } from '../../middleware/authenticate.js';
-import { getOrCreateDemoUser, getUser, updateUserProfile } from './auth.service.js';
+import {
+  getOrCreateDemoUser,
+  getUser,
+  updateUserName,
+  updateUserProfile,
+} from './auth.service.js';
 
 export const authRouter = Router();
 const sessionCookie = 'ks_session';
@@ -19,6 +24,10 @@ const profileSchema = z.object({
   fullName: z.string().trim().min(1).max(80),
   village: z.string().trim().min(1).max(120),
   preferredLanguage: z.enum(['pa', 'hi', 'en']),
+});
+
+const userNameSchema = z.object({
+  fullName: z.string().trim().min(1).max(80),
 });
 
 const profileLimiter = rateLimit({
@@ -69,6 +78,16 @@ authRouter.patch('/me', authenticate, profileLimiter, async (request, response, 
   try {
     const profile = profileSchema.parse(request.body);
     const user = await updateUserProfile(request.auth!.userId, profile);
+    response.json({ data: { user } });
+  } catch (error) {
+    next(error);
+  }
+});
+
+authRouter.patch('/me/name', authenticate, profileLimiter, async (request, response, next) => {
+  try {
+    const { fullName } = userNameSchema.parse(request.body);
+    const user = await updateUserName(request.auth!.userId, fullName);
     response.json({ data: { user } });
   } catch (error) {
     next(error);

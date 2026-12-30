@@ -13,6 +13,8 @@ export interface ListingInput {
   description: string | null;
   availabilityNote: string | null;
   village: string;
+  latitude: number | null;
+  longitude: number | null;
   hourlyRate: number;
   minimumHours: number;
   withDriver: boolean;
@@ -39,6 +41,8 @@ export interface EquipmentListing {
   description: string | null;
   availabilityNote: string | null;
   village: string;
+  latitude: number | null;
+  longitude: number | null;
   hourlyRate: number;
   minimumHours: number;
   withDriver: boolean;
@@ -49,6 +53,8 @@ export interface EquipmentListing {
   reviewReason: string | null;
   updatedAt: string;
   photos: ListingPhoto[];
+  ownerName?: string | null;
+  ownerPhoneNumber?: string | null;
 }
 
 interface ListingRow extends RowDataPacket {
@@ -62,6 +68,8 @@ interface ListingRow extends RowDataPacket {
   description: string | null;
   availability_note: string | null;
   village_name: string;
+  latitude: number | string | null;
+  longitude: number | string | null;
   hourly_rate: number;
   minimum_hours: number;
   with_driver_available: number;
@@ -71,6 +79,8 @@ interface ListingRow extends RowDataPacket {
   status: string;
   review_reason: string | null;
   updated_at_utc: Date;
+  owner_full_name: string | null;
+  owner_phone_number: string | null;
 }
 
 interface PhotoRow extends RowDataPacket {
@@ -83,16 +93,24 @@ interface PhotoRow extends RowDataPacket {
 
 const listingSelect = `
   SELECT e.id, e.equipment_type_label, e.title, t.make, t.model, t.model_year, t.horsepower,
-         e.description, e.availability_note, e.village_name, r.hourly_rate, r.minimum_hours,
+         e.description, e.availability_note, e.village_name, e.latitude, e.longitude,
+         r.hourly_rate, r.minimum_hours,
          c.with_driver_available, c.self_drive_available, c.owner_delivery_available,
-         c.renter_pickup_available, e.status, e.review_reason, e.updated_at_utc
+         c.renter_pickup_available, e.status, e.review_reason, e.updated_at_utc,
+         p.full_name AS owner_full_name, u.phone_number AS owner_phone_number
   FROM equipment_listings e
   LEFT JOIN tractor_details t ON t.equipment_id = e.id
   LEFT JOIN equipment_rates r ON r.equipment_id = e.id AND r.is_active = TRUE
   LEFT JOIN equipment_capabilities c ON c.equipment_id = e.id
+  JOIN users u ON u.id = e.owner_user_id
+  LEFT JOIN user_profiles p ON p.user_id = u.id
 `;
 
-function mapListing(row: ListingRow, photos: ListingPhoto[] = []): EquipmentListing {
+function mapListing(
+  row: ListingRow,
+  photos: ListingPhoto[] = [],
+  includeOwner = false,
+): EquipmentListing {
   return {
     id: row.id,
     equipmentType: row.equipment_type_label,
@@ -103,6 +121,8 @@ function mapListing(row: ListingRow, photos: ListingPhoto[] = []): EquipmentList
     description: row.description,
     availabilityNote: row.availability_note,
     village: row.village_name,
+    latitude: row.latitude === null ? null : Number(row.latitude),
+    longitude: row.longitude === null ? null : Number(row.longitude),
     hourlyRate: row.hourly_rate,
     minimumHours: row.minimum_hours,
     withDriver: Boolean(row.with_driver_available),
@@ -113,6 +133,9 @@ function mapListing(row: ListingRow, photos: ListingPhoto[] = []): EquipmentList
     reviewReason: row.review_reason,
     updatedAt: row.updated_at_utc.toISOString(),
     photos,
+    ...(includeOwner
+      ? { ownerName: row.owner_full_name, ownerPhoneNumber: row.owner_phone_number }
+      : {}),
   };
 }
 
@@ -126,7 +149,10 @@ async function categoryFor(equipmentType: string): Promise<{ id: number | null; 
     : { id: null, code: null };
 }
 
-async function getPhotos(equipmentIds: string[]): Promise<Map<string, ListingPhoto[]>> {
+async function getPhotos(
+  equipmentIds: string[],
+  routePrefix = 'listings',
+): Promise<Map<string, ListingPhoto[]>> {
   const result = new Map<string, ListingPhoto[]>();
   if (!equipmentIds.length) return result;
 
@@ -140,7 +166,7 @@ async function getPhotos(equipmentIds: string[]): Promise<Map<string, ListingPho
     const listingPhotos = result.get(row.equipment_id) ?? [];
     listingPhotos.push({
       id: row.id,
-      url: `/api/v1/listings/${encodeURIComponent(row.equipment_id)}/photos/${encodeURIComponent(row.id)}`,
+      url: `/api/v1/${routePrefix}/${encodeURIComponent(row.equipment_id)}/photos/${encodeURIComponent(row.id)}`,
       contentType: row.content_type,
       fileSizeBytes: row.file_size_bytes,
       sortOrder: row.sort_order,
@@ -159,6 +185,69 @@ export async function listOwnerListings(ownerId: string, limit: number, offset: 
   return rows.map((row) => mapListing(row, photos.get(row.id)));
 }
 
+async function listAdminListings(
+  status: 'pending_review' | 'verified',
+  limit: number,
+  offset: number,
+): Promise<EquipmentListing[]> {
+  const orderBy =
+    status === 'pending_review'
+      ? 'e.submitted_at_utc ASC, e.id ASC'
+      : 'e.reviewed_at_utc DESC, e.id ASC';
+  const [rows] = await pool.execute<ListingRow[]>(
+    `${listingSelect}
+     WHERE e.status = ?
+     ORDER BY ${orderBy}
+     LIMIT ? OFFSET ?`,
+    [status, limit, offset],
+  );
+  const photos = await getPhotos(rows.map((row) => row.id), 'admin/listings');
+  return rows.map((row) => mapListing(row, photos.get(row.id), true));
+}
+
+export function listPendingReviewListings(limit: number, offset: number): Promise<EquipmentListing[]> {
+  return listAdminListings('pending_review', limit, offset);
+}
+
+export function listApprovedListings(limit: number, offset: number): Promise<EquipmentListing[]> {
+  return listAdminListings('verified', limit, offset);
+}
+
+export async function listMarketplaceListings(
+  limit: number,
+  offset: number,
+): Promise<EquipmentListing[]> {
+  const [rows] = await pool.execute<ListingRow[]>(
+    `${listingSelect}
+     WHERE e.status = 'verified' AND u.account_status = 'active'
+     ORDER BY e.reviewed_at_utc DESC, e.id ASC
+     LIMIT ? OFFSET ?`,
+    [limit, offset],
+  );
+  const photos = await getPhotos(rows.map((row) => row.id), 'marketplace/listings');
+  return rows.map((row) => mapListing(row, photos.get(row.id)));
+}
+
+export async function getMarketplacePhoto(
+  listingId: string,
+  photoId: string,
+): Promise<{ path: string; contentType: string }> {
+  const [rows] = await pool.execute<RowDataPacket[]>(
+    `SELECT p.storage_key, p.content_type
+     FROM equipment_photos p
+     JOIN equipment_listings e ON e.id = p.equipment_id
+     JOIN users u ON u.id = e.owner_user_id
+     WHERE p.id = ? AND e.id = ? AND e.status = 'verified' AND u.account_status = 'active'
+     LIMIT 1`,
+    [photoId, listingId],
+  );
+  if (!rows[0]) throw new HttpError(404, 'PHOTO_NOT_FOUND', 'This photo could not be found.');
+  return {
+    path: photoPath(String(rows[0]['storage_key'])),
+    contentType: String(rows[0]['content_type']),
+  };
+}
+
 export async function getOwnerListing(ownerId: string, listingId: string): Promise<EquipmentListing> {
   const [rows] = await pool.execute<ListingRow[]>(
     `${listingSelect} WHERE e.owner_user_id = ? AND e.id = ? LIMIT 1`,
@@ -167,6 +256,25 @@ export async function getOwnerListing(ownerId: string, listingId: string): Promi
   if (!rows[0]) throw new HttpError(404, 'LISTING_NOT_FOUND', 'This listing could not be found.');
   const photos = await getPhotos([listingId]);
   return mapListing(rows[0], photos.get(listingId));
+}
+
+export async function updateOwnerListingLocation(
+  ownerId: string,
+  listingId: string,
+  latitude: number,
+  longitude: number,
+): Promise<EquipmentListing> {
+  const [rows] = await pool.execute<RowDataPacket[]>(
+    'SELECT id FROM equipment_listings WHERE id = ? AND owner_user_id = ? LIMIT 1',
+    [listingId, ownerId],
+  );
+  if (!rows[0]) throw new HttpError(404, 'LISTING_NOT_FOUND', 'This listing could not be found.');
+
+  await pool.execute(
+    'UPDATE equipment_listings SET latitude = ?, longitude = ? WHERE id = ? AND owner_user_id = ?',
+    [latitude, longitude, listingId, ownerId],
+  );
+  return getOwnerListing(ownerId, listingId);
 }
 
 export async function saveOwnerListing(
@@ -201,7 +309,8 @@ export async function saveOwnerListing(
 
         await connection.execute(
           `UPDATE equipment_listings SET category_id = ?, equipment_type_label = ?, village_name = ?,
-           title = ?, description = ?, availability_note = ?, review_reason = NULL WHERE id = ?`,
+           title = ?, description = ?, availability_note = ?, latitude = ?, longitude = ?,
+           review_reason = NULL WHERE id = ?`,
           [
             category.id,
             input.equipmentType,
@@ -209,14 +318,17 @@ export async function saveOwnerListing(
             input.equipmentName,
             input.description,
             input.availabilityNote,
+            input.latitude,
+            input.longitude,
             listingId,
           ],
         );
       } else {
         await connection.execute(
           `INSERT INTO equipment_listings
-           (id, owner_user_id, category_id, equipment_type_label, village_name, title, description, availability_note)
-           VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
+           (id, owner_user_id, category_id, equipment_type_label, village_name, title, description,
+            availability_note, latitude, longitude)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
           [
             id,
             ownerId,
@@ -226,6 +338,8 @@ export async function saveOwnerListing(
             input.equipmentName,
             input.description,
             input.availabilityNote,
+            input.latitude,
+            input.longitude,
           ],
         );
       }
@@ -280,7 +394,8 @@ export async function saveOwnerListing(
 export async function submitOwnerListing(ownerId: string, listingId: string): Promise<EquipmentListing> {
   await inTransaction(async (connection) => {
     const [rows] = await connection.execute<RowDataPacket[]>(
-      `SELECT e.status, e.title, e.equipment_type_label, e.village_name, r.hourly_rate, r.minimum_hours,
+      `SELECT e.status, e.title, e.equipment_type_label, e.village_name, e.latitude, e.longitude,
+              r.hourly_rate, r.minimum_hours,
               c.with_driver_available, c.self_drive_available, c.owner_delivery_available, c.renter_pickup_available,
               (SELECT COUNT(*) FROM equipment_photos p WHERE p.equipment_id = e.id) AS photo_count
        FROM equipment_listings e
@@ -298,6 +413,8 @@ export async function submitOwnerListing(ownerId: string, listingId: string): Pr
       !listing['title'] ||
       !listing['equipment_type_label'] ||
       !listing['village_name'] ||
+      listing['latitude'] === null ||
+      listing['longitude'] === null ||
       Number(listing['hourly_rate']) <= 0 ||
       Number(listing['minimum_hours']) <= 0 ||
       Number(listing['photo_count']) < 1 ||
@@ -371,6 +488,25 @@ export async function getOwnerPhoto(
      JOIN equipment_listings e ON e.id = p.equipment_id
      WHERE p.id = ? AND e.id = ? AND e.owner_user_id = ? LIMIT 1`,
     [photoId, listingId, ownerId],
+  );
+  if (!rows[0]) throw new HttpError(404, 'PHOTO_NOT_FOUND', 'This photo could not be found.');
+  return {
+    path: photoPath(String(rows[0]['storage_key'])),
+    contentType: String(rows[0]['content_type']),
+  };
+}
+
+export async function getAdminListingPhoto(
+  listingId: string,
+  photoId: string,
+): Promise<{ path: string; contentType: string }> {
+  const [rows] = await pool.execute<RowDataPacket[]>(
+    `SELECT p.storage_key, p.content_type
+     FROM equipment_photos p
+     JOIN equipment_listings e ON e.id = p.equipment_id
+     WHERE p.id = ? AND e.id = ? AND e.status IN ('pending_review', 'verified')
+     LIMIT 1`,
+    [photoId, listingId],
   );
   if (!rows[0]) throw new HttpError(404, 'PHOTO_NOT_FOUND', 'This photo could not be found.');
   return {

@@ -1,5 +1,5 @@
 import { Component, inject, signal } from '@angular/core';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { AuthFlowService } from '../../auth/auth-flow';
 import { AuthMode, LanguageService } from '../../../shared/language';
 
@@ -7,7 +7,7 @@ type LegalNotice = 'terms' | 'privacy';
 
 @Component({
   selector: 'app-welcome',
-  imports: [],
+  imports: [RouterLink],
   templateUrl: './welcome.html',
   styleUrl: './welcome.scss',
 })

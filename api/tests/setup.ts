@@ -7,5 +7,7 @@ process.env['DATABASE_NAME'] = 'kissan_sewa_test';
 process.env['DATABASE_USER'] = 'test_user';
 process.env['DATABASE_PASSWORD'] = 'test_password';
 process.env['JWT_SECRET'] = 'test-only-secret-that-is-long-enough-for-api-tests';
+delete process.env['ADMIN_EMAIL'];
+delete process.env['ADMIN_PASSWORD'];
 process.env['DEMO_AUTH_ENABLED'] = 'true';
 process.env['UPLOAD_DIRECTORY'] = './test-uploads';

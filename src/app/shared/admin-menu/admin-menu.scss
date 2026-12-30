@@ -1,0 +1,166 @@
+:host {
+  display: block;
+  min-width: 0;
+  align-self: stretch;
+  position: sticky;
+  top: 24px;
+}
+
+.admin-sidebar {
+  display: flex;
+  min-height: min(620px, calc(100vh - 48px));
+  flex-direction: column;
+  padding: 18px 12px 12px;
+  border: 1px solid var(--ks-border);
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 10px 28px rgba(31, 57, 39, .055);
+}
+
+.sidebar-heading {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 2px 6px 20px;
+  border-bottom: 1px solid var(--ks-border);
+}
+
+.sidebar-mark {
+  display: inline-flex;
+  width: 40px;
+  height: 40px;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  border-radius: 13px;
+  color: #fff;
+  background: var(--ks-forest);
+  font-size: .82rem;
+  font-weight: 800;
+  letter-spacing: -.03em;
+}
+
+.sidebar-heading p {
+  margin: 0 0 3px;
+  color: var(--ks-secondary);
+  font-size: .72rem;
+  font-weight: 650;
+}
+
+.sidebar-heading h2 {
+  margin: 0;
+  color: var(--ks-forest);
+  font-size: .98rem;
+}
+
+.admin-menu {
+  display: grid;
+  gap: 5px;
+  padding: 18px 0;
+}
+
+.admin-menu a,
+.logout-button {
+  display: flex;
+  min-height: 46px;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 12px;
+  color: var(--ks-secondary);
+  background: transparent;
+  font: inherit;
+  font-size: .88rem;
+  font-weight: 680;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.admin-menu a svg,
+.logout-button svg {
+  width: 20px;
+  height: 20px;
+  flex: 0 0 auto;
+}
+
+.admin-menu a.active {
+  color: var(--ks-forest);
+  background: var(--ks-soft);
+}
+
+.sidebar-footer {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid var(--ks-border);
+}
+
+.logout-button {
+  width: 100%;
+  color: #8d2b20;
+  text-align: left;
+}
+
+.logout-button:disabled {
+  cursor: wait;
+  opacity: .65;
+}
+
+.admin-menu-error {
+  margin: 10px 5px 0;
+  color: #8b241a;
+  font-size: .86rem;
+}
+
+.admin-menu a:hover,
+.logout-button:hover:not(:disabled) {
+  background: var(--ks-soft);
+}
+
+@media (max-width: 760px) {
+  :host {
+    position: static;
+  }
+
+  .admin-sidebar {
+    min-height: 0;
+    margin-bottom: 20px;
+    padding: 12px;
+  }
+
+  .sidebar-heading {
+    padding: 2px 4px 12px;
+  }
+
+  .admin-menu {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    padding: 12px 0;
+  }
+
+  .admin-menu a,
+  .logout-button {
+    justify-content: center;
+    gap: 7px;
+    padding-inline: 6px;
+    font-size: .8rem;
+  }
+
+  .logout-button {
+    justify-content: flex-start;
+  }
+
+  .sidebar-footer {
+    padding-top: 8px;
+  }
+}
+
+@media (max-width: 390px) {
+  .admin-menu {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-menu a {
+    justify-content: flex-start;
+  }
+}

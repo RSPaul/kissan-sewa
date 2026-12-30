@@ -7,7 +7,7 @@ import { AuthFlowService } from '../auth-flow';
 import { OtpVerification } from './otp-verification';
 
 describe('OtpVerification', () => {
-  it('should accept any six-digit demo code and continue login', async () => {
+  it('sends a returning user directly to the dashboard after login', async () => {
     await TestBed.configureTestingModule({
       imports: [OtpVerification],
       providers: [
@@ -30,6 +30,6 @@ describe('OtpVerification', () => {
     (fixture.nativeElement.querySelector('button[type="submit"]') as HTMLButtonElement).click();
     await fixture.whenStable();
 
-    expect(navigate).toHaveBeenCalledOnceWith('/auth/success');
+    expect(navigate).toHaveBeenCalledOnceWith('/dashboard');
   });
 });

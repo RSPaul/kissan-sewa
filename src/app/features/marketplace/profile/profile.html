@@ -1,0 +1,42 @@
+<main class="profile-page">
+  <a class="back-link" routerLink="/dashboard">‹ {{ language.copy().backToDashboard }}</a>
+
+  <section class="profile-card">
+    <p class="eyebrow">{{ language.copy().dashboardEyebrow }}</p>
+    <h1>{{ language.copy().profilePageTitle }}</h1>
+    <p class="profile-description">{{ language.copy().profilePageSubtitle }}</p>
+
+    @if (loading()) {
+      <p class="loading-state" role="status">{{ language.copy().loading }}</p>
+    } @else if (loadError()) {
+      <div class="profile-error" role="alert">
+        <p>{{ loadError() }}</p>
+        <button type="button" class="retry-button" (click)="loadProfile()">
+          {{ language.copy().retry }}
+        </button>
+      </div>
+    } @else if (user()) {
+      <form class="profile-form" (submit)="$event.preventDefault(); saveProfile()">
+        <label for="profile-full-name">{{ language.copy().userNameLabel }}</label>
+        <input
+          id="profile-full-name"
+          type="text"
+          autocomplete="name"
+          maxlength="80"
+          required
+          [value]="nameDraft()"
+          [disabled]="saving()"
+          (input)="updateNameDraft($event)">
+        @if (nameError()) {
+          <p class="profile-error" role="alert">{{ nameError() }}</p>
+        }
+        @if (saved()) {
+          <p class="profile-success" role="status">{{ language.copy().profileSaved }}</p>
+        }
+        <button type="submit" class="save-profile-button" [disabled]="saving()">
+          {{ saving() ? language.copy().loading : language.copy().userSaveName }}
+        </button>
+      </form>
+    }
+  </section>
+</main>

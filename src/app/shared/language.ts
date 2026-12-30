@@ -17,6 +17,80 @@ export interface AppCopy {
   illustrationDescription: string;
   artCaption: string;
   login: string;
+  adminLogin: string;
+  adminLoginTitle: string;
+  adminLoginSubtitle: string;
+  adminEmailLabel: string;
+  adminPasswordLabel: string;
+  adminSignIn: string;
+  adminLoginError: string;
+  adminSignOut: string;
+  adminMenuLabel: string;
+  adminMenuListings: string;
+  adminMenuUsers: string;
+  adminMenuSettings: string;
+  adminMenuSignOutError: string;
+  adminUsersTitle: string;
+  adminUsersSubtitle: string;
+  adminUsersEmpty: string;
+  adminUsersLoadError: string;
+  adminUsersAccessDenied: string;
+  adminUserNoName: string;
+  adminUserVerification: string;
+  adminUserJoined: string;
+  userStatusActive: string;
+  userStatusSuspended: string;
+  userStatusClosed: string;
+  userVerificationUnverified: string;
+  userVerificationPending: string;
+  userVerificationVerified: string;
+  userVerificationRejected: string;
+  adminSettingsTitle: string;
+  adminSettingsSubtitle: string;
+  adminSettingsLoadError: string;
+  adminSettingsSaveError: string;
+  adminAvailabilityTitle: string;
+  adminAvailabilityDescription: string;
+  adminApplicationOnline: string;
+  adminApplicationOffline: string;
+  adminOfflineNotice: string;
+  adminSetOnline: string;
+  adminSetOffline: string;
+  adminCommissionTitle: string;
+  adminCommissionDescription: string;
+  adminCommissionUnit: string;
+  adminCommissionPercent: string;
+  adminSaveCommission: string;
+  adminCommissionEmpty: string;
+  adminCommissionValidation: string;
+  maintenanceTitle: string;
+  maintenanceMessage: string;
+  maintenanceRetry: string;
+  maintenanceStatusError: string;
+  reviewQueueTitle: string;
+  reviewQueueSubtitle: string;
+  reviewQueueLoadError: string;
+  reviewQueueEmpty: string;
+  reviewPendingTab: string;
+  reviewApprovedTab: string;
+  approvedQueueTitle: string;
+  approvedQueueSubtitle: string;
+  approvedQueueLoadError: string;
+  approvedQueueEmpty: string;
+  reviewOwner: string;
+  reviewApprove: string;
+  reviewReject: string;
+  confirmApproveTitle: string;
+  confirmApproveMessage: string;
+  confirmRejectTitle: string;
+  confirmRejectMessage: string;
+  confirmApprove: string;
+  reviewRejectReason: string;
+  reviewRejectPlaceholder: string;
+  reviewCancel: string;
+  reviewConfirmReject: string;
+  reviewAccessDenied: string;
+  reviewActionError: string;
   register: string;
   termsLead: string;
   terms: string;
@@ -50,6 +124,27 @@ export interface AppCopy {
   successMessage: string;
   continueToMarketplace: string;
   dashboardEyebrow: string;
+  profilePageTitle: string;
+  profilePageSubtitle: string;
+  profileSaved: string;
+  userGreeting: string;
+  userGreetingFallback: string;
+  userSignOut: string;
+  userSignOutError: string;
+  userMenuLabel: string;
+  userMenuOpen: string;
+  userMenuClose: string;
+  userMenuButtonLabel: string;
+  userMenuDashboard: string;
+  userBookings: string;
+  userListings: string;
+  userBookingsSubtitle: string;
+  userProfileLoadError: string;
+  userProfile: string;
+  userNameLabel: string;
+  userSaveName: string;
+  userNameRequired: string;
+  userNameUpdateError: string;
   dashboardTitle: string;
   dashboardSubtitle: string;
   hireOption: string;
@@ -108,8 +203,35 @@ export interface AppCopy {
   listingValidationError: string;
   photoError: string;
   draftNotFound: string;
-  hireComingSoonTitle: string;
-  hireComingSoonMessage: string;
+  listingLocationTitle: string;
+  listingLocationHint: string;
+  locationVisibilityNotice: string;
+  mapPickerLabel: string;
+  useMyLocation: string;
+  locationSelected: string;
+  locationPermissionError: string;
+  locationUnavailable: string;
+  locationRequired: string;
+  locationSaveError: string;
+  addressSearchLabel: string;
+  addressSearchPlaceholder: string;
+  addressSearchLoading: string;
+  addressSearchError: string;
+  addressSearchEmpty: string;
+  addressSearchAttribution: string;
+  saveMapLocation: string;
+  setMapLocation: string;
+  updateMapLocation: string;
+  hireTitle: string;
+  hireSubtitle: string;
+  hireMapTitle: string;
+  hireResultCount: string;
+  hireListingsWithoutLocation: string;
+  hireResultsTitle: string;
+  hireNoListings: string;
+  hireLoadError: string;
+  showOnMap: string;
+  mapLocationPending: string;
   back: string;
   phoneError: string;
   otpError: string;
@@ -139,6 +261,80 @@ const translations: Record<LanguageCode, AppCopy> = {
     illustrationDescription: 'ਖੇਤਾਂ ਵਿੱਚ ਹਰੀ ਖੇਤੀ ਮਸ਼ੀਨਰੀ',
     artCaption: 'ਪਿੰਡ ਦੀ ਮਸ਼ੀਨਰੀ, ਸੌਖੀ ਪਹੁੰਚ',
     login: 'ਮੋਬਾਈਲ ਨੰਬਰ ਨਾਲ ਜਾਰੀ ਰੱਖੋ',
+    adminLogin: 'ਐਡਮਿਨ ਲਾਗਇਨ',
+    adminLoginTitle: 'ਐਡਮਿਨ ਵਜੋਂ ਲਾਗਇਨ ਕਰੋ',
+    adminLoginSubtitle: 'ਲਿਸਟ ਕੀਤੇ ਸੰਦਾਂ ਦੀ ਜਾਂਚ ਲਈ ਆਪਣਾ ਐਡਮਿਨ ਈਮੇਲ ਅਤੇ ਪਾਸਵਰਡ ਦਰਜ ਕਰੋ।',
+    adminEmailLabel: 'ਐਡਮਿਨ ਈਮੇਲ',
+    adminPasswordLabel: 'ਪਾਸਵਰਡ',
+    adminSignIn: 'ਲਾਗਇਨ ਕਰੋ',
+    adminLoginError: 'ਈਮੇਲ ਜਾਂ ਪਾਸਵਰਡ ਠੀਕ ਨਹੀਂ ਹੈ, ਜਾਂ ਐਡਮਿਨ ਲਾਗਇਨ ਸੈੱਟ ਨਹੀਂ ਹੈ।',
+    adminSignOut: 'ਲਾਗਆਉਟ',
+    adminMenuLabel: 'ਐਡਮਿਨ ਮੀਨੂ',
+    adminMenuListings: 'ਲਿਸਟਿੰਗਾਂ',
+    adminMenuUsers: 'ਯੂਜ਼ਰ',
+    adminMenuSettings: 'ਸੈਟਿੰਗਾਂ',
+    adminMenuSignOutError: 'ਲਾਗਆਉਟ ਨਹੀਂ ਹੋ ਸਕਿਆ। ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।',
+    adminUsersTitle: 'ਯੂਜ਼ਰ',
+    adminUsersSubtitle: 'Kissan Sewa ’ਤੇ ਰਜਿਸਟਰ ਹੋਏ ਮੈਂਬਰ ਖਾਤੇ ਵੇਖੋ।',
+    adminUsersEmpty: 'ਹਾਲੇ ਕੋਈ ਮੈਂਬਰ ਖਾਤਾ ਨਹੀਂ ਹੈ।',
+    adminUsersLoadError: 'ਯੂਜ਼ਰ ਲੋਡ ਨਹੀਂ ਹੋ ਸਕੇ। ਦੁਬਾਰਾ ਲਾਗਇਨ ਕਰੋ ਜਾਂ ਫਿਰ ਕੋਸ਼ਿਸ਼ ਕਰੋ।',
+    adminUsersAccessDenied: 'ਤੁਹਾਨੂੰ ਯੂਜ਼ਰ ਵੇਖਣ ਦੀ ਇਜਾਜ਼ਤ ਨਹੀਂ ਹੈ।',
+    adminUserNoName: 'ਨਾਮ ਸ਼ਾਮਲ ਨਹੀਂ',
+    adminUserVerification: 'ਤਸਦੀਕ',
+    adminUserJoined: 'ਸ਼ਾਮਲ ਹੋਏ',
+    userStatusActive: 'ਚਾਲੂ',
+    userStatusSuspended: 'ਮੁਅੱਤਲ',
+    userStatusClosed: 'ਬੰਦ',
+    userVerificationUnverified: 'ਤਸਦੀਕ ਨਹੀਂ ਹੋਈ',
+    userVerificationPending: 'ਤਸਦੀਕ ਬਾਕੀ',
+    userVerificationVerified: 'ਤਸਦੀਕ ਕੀਤੀ',
+    userVerificationRejected: 'ਰੱਦ ਕੀਤੀ',
+    adminSettingsTitle: 'ਸੈਟਿੰਗਾਂ',
+    adminSettingsSubtitle: 'ਐਪ ਦੀ ਉਪਲਬਧਤਾ ਅਤੇ ਸੰਦਾਂ ਦੇ ਕਮਿਸ਼ਨ ਸੰਭਾਲੋ।',
+    adminSettingsLoadError: 'ਐਡਮਿਨ ਸੈਟਿੰਗਾਂ ਲੋਡ ਨਹੀਂ ਹੋਈਆਂ। ਦੁਬਾਰਾ ਲਾਗਇਨ ਕਰੋ ਜਾਂ ਫਿਰ ਕੋਸ਼ਿਸ਼ ਕਰੋ।',
+    adminSettingsSaveError: 'ਸੈਟਿੰਗ ਸੰਭਾਲੀ ਨਹੀਂ ਜਾ ਸਕੀ। ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।',
+    adminAvailabilityTitle: 'ਐਪ ਦੀ ਉਪਲਬਧਤਾ',
+    adminAvailabilityDescription: 'ਆਫਲਾਈਨ ਕਰਨ ’ਤੇ ਗੈਰ-ਐਡਮਿਨ ਲੋਕਾਂ ਨੂੰ ਰਖ-ਰਖਾਅ ਵਾਲਾ ਪੰਨਾ ਦਿਖੇਗਾ।',
+    adminApplicationOnline: 'ਆਨਲਾਈਨ',
+    adminApplicationOffline: 'ਆਫਲਾਈਨ',
+    adminOfflineNotice: 'ਜਨਤਕ ਐਪ ਬੰਦ ਹੈ। ਐਡਮਿਨ ਪੰਨੇ ਚਾਲੂ ਰਹਿਣਗੇ।',
+    adminSetOnline: 'ਐਪ ਆਨਲਾਈਨ ਕਰੋ',
+    adminSetOffline: 'ਐਪ ਆਫਲਾਈਨ ਕਰੋ',
+    adminCommissionTitle: 'ਸੰਦ ਦੀ ਕਿਸਮ ਅਨੁਸਾਰ ਕਮਿਸ਼ਨ',
+    adminCommissionDescription: 'ਹਰ ਸੰਦ ਦੀ ਕਿਸਮ ਲਈ ਕਿਰਾਏ ਦੀ ਰਕਮ ਦਾ ਪ੍ਰਤੀਸ਼ਤ ਸੈੱਟ ਕਰੋ।',
+    adminCommissionUnit: 'ਕਿਰਾਏ ਦੀ ਰਕਮ ’ਤੇ',
+    adminCommissionPercent: 'ਕਮਿਸ਼ਨ',
+    adminSaveCommission: 'ਕਮਿਸ਼ਨ ਸੰਭਾਲੋ',
+    adminCommissionEmpty: 'ਕਮਿਸ਼ਨ ਸੈੱਟ ਕਰਨ ਲਈ ਪਹਿਲਾਂ ਸੰਦ ਦੀ ਲਿਸਟਿੰਗ ਹੋਣੀ ਚਾਹੀਦੀ ਹੈ।',
+    adminCommissionValidation: 'ਕਮਿਸ਼ਨ 0 ਤੋਂ 100 ਪ੍ਰਤੀਸ਼ਤ ਦੇ ਵਿਚਕਾਰ ਦਰਜ ਕਰੋ।',
+    maintenanceTitle: 'ਸੇਵਾ ਕੁਝ ਸਮੇਂ ਲਈ ਬੰਦ ਹੈ',
+    maintenanceMessage: 'ਅਸੀਂ Kissan Sewa ’ਤੇ ਰਖ-ਰਖਾਅ ਕਰ ਰਹੇ ਹਾਂ। ਕਿਰਪਾ ਕਰਕੇ ਥੋੜ੍ਹੀ ਦੇਰ ਬਾਅਦ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।',
+    maintenanceRetry: 'ਦੁਬਾਰਾ ਜਾਂਚੋ',
+    maintenanceStatusError: 'ਸੇਵਾ ਦੀ ਹਾਲਤ ਜਾਂਚੀ ਨਹੀਂ ਜਾ ਸਕੀ। ਇੰਟਰਨੈੱਟ ਜਾਂਚ ਕੇ ਫਿਰ ਕੋਸ਼ਿਸ਼ ਕਰੋ।',
+    reviewQueueTitle: 'ਜਾਂਚ ਲਈ ਸੰਦ',
+    reviewQueueSubtitle: 'ਕਿਰਾਏ ਲਈ ਦਿਖਾਉਣ ਤੋਂ ਪਹਿਲਾਂ ਨਵੀਆਂ ਲਿਸਟਿੰਗਾਂ ਦੀ ਜਾਂਚ ਕਰੋ।',
+    reviewQueueLoadError: 'ਜਾਂਚ ਵਾਲੀਆਂ ਲਿਸਟਿੰਗਾਂ ਲੋਡ ਨਹੀਂ ਹੋ ਸਕੀਆਂ। ਦੁਬਾਰਾ ਲਾਗਇਨ ਕਰੋ ਜਾਂ ਫਿਰ ਕੋਸ਼ਿਸ਼ ਕਰੋ।',
+    reviewQueueEmpty: 'ਜਾਂਚ ਲਈ ਕੋਈ ਲਿਸਟਿੰਗ ਨਹੀਂ ਹੈ।',
+    reviewPendingTab: 'ਜਾਂਚ ਲਈ ਬਾਕੀ',
+    reviewApprovedTab: 'ਮਨਜ਼ੂਰ ਕੀਤੀਆਂ',
+    approvedQueueTitle: 'ਮਨਜ਼ੂਰ ਕੀਤੇ ਸੰਦ',
+    approvedQueueSubtitle: 'ਇਹ ਸੰਦ ਜਾਂਚ ਤੋਂ ਬਾਅਦ ਕਿਰਾਏ ਲਈ ਮਨਜ਼ੂਰ ਕੀਤੇ ਗਏ ਹਨ।',
+    approvedQueueLoadError: 'ਮਨਜ਼ੂਰ ਕੀਤੀਆਂ ਲਿਸਟਿੰਗਾਂ ਲੋਡ ਨਹੀਂ ਹੋਈਆਂ। ਦੁਬਾਰਾ ਲਾਗਇਨ ਕਰੋ ਜਾਂ ਫਿਰ ਕੋਸ਼ਿਸ਼ ਕਰੋ।',
+    approvedQueueEmpty: 'ਹਾਲੇ ਕੋਈ ਲਿਸਟਿੰਗ ਮਨਜ਼ੂਰ ਨਹੀਂ ਕੀਤੀ ਗਈ।',
+    reviewOwner: 'ਮਾਲਕ',
+    reviewApprove: 'ਮਨਜ਼ੂਰ ਕਰੋ',
+    reviewReject: 'ਰੱਦ ਕਰੋ',
+    confirmApproveTitle: 'ਲਿਸਟਿੰਗ ਮਨਜ਼ੂਰ ਕਰਨੀ ਹੈ?',
+    confirmApproveMessage: 'ਮਨਜ਼ੂਰੀ ਤੋਂ ਬਾਅਦ ਇਹ ਸੰਦ ਕਿਰਾਏ ਲਈ ਦਿਖਾਇਆ ਜਾਵੇਗਾ।',
+    confirmRejectTitle: 'ਲਿਸਟਿੰਗ ਰੱਦ ਕਰਨੀ ਹੈ?',
+    confirmRejectMessage: 'ਰੱਦ ਕਰਨ ਦਾ ਕਾਰਨ ਮਾਲਕ ਨੂੰ ਦਿਖਾਇਆ ਜਾਵੇਗਾ।',
+    confirmApprove: 'ਹਾਂ, ਮਨਜ਼ੂਰ ਕਰੋ',
+    reviewRejectReason: 'ਰੱਦ ਕਰਨ ਦਾ ਕਾਰਨ',
+    reviewRejectPlaceholder: 'ਮਾਲਕ ਨੂੰ ਦੱਸੋ ਕਿ ਲਿਸਟਿੰਗ ਕਿਉਂ ਰੱਦ ਕੀਤੀ ਗਈ ਹੈ।',
+    reviewCancel: 'ਵਾਪਸ',
+    reviewConfirmReject: 'ਰੱਦ ਕਰਨ ਦੀ ਪੁਸ਼ਟੀ ਕਰੋ',
+    reviewAccessDenied: 'ਤੁਹਾਨੂੰ ਲਿਸਟਿੰਗਾਂ ਦੀ ਜਾਂਚ ਕਰਨ ਦੀ ਇਜਾਜ਼ਤ ਨਹੀਂ ਹੈ।',
+    reviewActionError: 'ਫੈਸਲਾ ਸੰਭਾਲਿਆ ਨਹੀਂ ਜਾ ਸਕਿਆ। ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।',
     register: 'ਨਵਾਂ ਖਾਤਾ ਬਣਾਓ',
     termsLead: 'ਜਾਰੀ ਰੱਖ ਕੇ ਤੁਸੀਂ ਸਹਿਮਤ ਹੋ',
     terms: 'ਵਰਤੋਂ ਦੀਆਂ ਸ਼ਰਤਾਂ',
@@ -172,6 +368,27 @@ const translations: Record<LanguageCode, AppCopy> = {
     successMessage: 'ਤੁਹਾਡਾ ਖਾਤਾ ਸਰਵਰ ’ਤੇ ਸੰਭਾਲਿਆ ਗਿਆ ਹੈ। OTP ਦੀ ਪੁਸ਼ਟੀ ਹਾਲੇ ਡੈਮੋ ਹੈ।',
     continueToMarketplace: 'ਅੱਗੇ ਵਧੋ',
     dashboardEyebrow: 'ਕਿਸਾਨ ਸੇਵਾ',
+    profilePageTitle: 'ਪ੍ਰੋਫ਼ਾਈਲ',
+    profilePageSubtitle: 'ਆਪਣੇ ਖਾਤੇ ਵਿੱਚ ਦਿਖਾਇਆ ਜਾਣ ਵਾਲਾ ਨਾਮ ਅੱਪਡੇਟ ਕਰੋ।',
+    profileSaved: 'ਤੁਹਾਡੀ ਪ੍ਰੋਫ਼ਾਈਲ ਅੱਪਡੇਟ ਹੋ ਗਈ ਹੈ।',
+    userGreeting: 'ਸਤ ਸ੍ਰੀ ਅਕਾਲ',
+    userGreetingFallback: 'ਦੋਸਤ',
+    userSignOut: 'ਲਾਗਆਉਟ',
+    userSignOutError: 'ਲਾਗਆਉਟ ਨਹੀਂ ਹੋ ਸਕਿਆ। ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।',
+    userMenuLabel: 'ਉਪਭੋਗਤਾ ਮੀਨੂ',
+    userMenuOpen: 'ਮੀਨੂ ਖੋਲ੍ਹੋ',
+    userMenuClose: 'ਮੀਨੂ ਬੰਦ ਕਰੋ',
+    userMenuButtonLabel: 'ਮੀਨੂ',
+    userMenuDashboard: 'ਡੈਸ਼ਬੋਰਡ',
+    userBookings: 'ਮੇਰੀਆਂ ਬੁਕਿੰਗਾਂ',
+    userListings: 'ਮੇਰੀਆਂ ਲਿਸਟਿੰਗਾਂ',
+    userBookingsSubtitle: 'ਬੁਕਿੰਗ ਦੀ ਸਹੂਲਤ ਉਪਲਬਧ ਹੋਣ ’ਤੇ ਤੁਹਾਡੀਆਂ ਬੁਕਿੰਗਾਂ ਇੱਥੇ ਦਿਖਾਈਆਂ ਜਾਣਗੀਆਂ।',
+    userProfileLoadError: 'ਤੁਹਾਡੀ ਜਾਣਕਾਰੀ ਲੋਡ ਨਹੀਂ ਹੋ ਸਕੀ। ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।',
+    userProfile: 'ਪ੍ਰੋਫ਼ਾਈਲ',
+    userNameLabel: 'ਤੁਹਾਡਾ ਨਾਮ',
+    userSaveName: 'ਨਾਂ ਸੰਭਾਲੋ',
+    userNameRequired: 'ਕਿਰਪਾ ਕਰਕੇ ਆਪਣਾ ਨਾਮ ਦਰਜ ਕਰੋ।',
+    userNameUpdateError: 'ਨਾਮ ਅੱਪਡੇਟ ਨਹੀਂ ਹੋ ਸਕਿਆ। ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।',
     dashboardTitle: 'ਤੁਸੀਂ ਕੀ ਕਰਨਾ ਚਾਹੁੰਦੇ ਹੋ?',
     dashboardSubtitle: 'ਕਿਰਾਏ ’ਤੇ ਸੰਦ ਲਵੋ ਜਾਂ ਆਪਣੇ ਸੰਦ ਕਿਰਾਏ ਲਈ ਦਿਓ—ਦੋਵੇਂ ਚੋਣਾਂ ਤੁਹਾਡੇ ਲਈ ਹਨ।',
     hireOption: 'ਕਿਰਾਏ ’ਤੇ ਲਵੋ',
@@ -227,11 +444,38 @@ const translations: Record<LanguageCode, AppCopy> = {
     saveDraftLabel: 'ਡਰਾਫਟ ਸੰਭਾਲੋ',
     sendForReviewLabel: 'ਜਾਂਚ ਲਈ ਭੇਜੋ',
     reviewBeforePublish: 'ਜਾਂਚ ਪੂਰੀ ਹੋਣ ਤੋਂ ਬਾਅਦ ਹੀ ਸੰਦ ਕਿਰਾਏ ਲਈ ਦਿਖੇਗਾ।',
-    listingValidationError: 'ਜਾਂਚ ਲਈ ਭੇਜਣ ਤੋਂ ਪਹਿਲਾਂ ਸੰਦ ਦੀ ਕਿਸਮ, ਨਾਮ, ਪਿੰਡ, ਕਿਰਾਇਆ, ਤਸਵੀਰ ਅਤੇ ਕਿਰਾਏ ਦੇ ਵਿਕਲਪ ਭਰੋ।',
+    listingValidationError: 'ਜਾਂਚ ਲਈ ਭੇਜਣ ਤੋਂ ਪਹਿਲਾਂ ਸੰਦ ਦੀ ਕਿਸਮ, ਨਾਮ, ਪਿੰਡ, ਨਕਸ਼ੇ ਦਾ ਪਿਨ, ਕਿਰਾਇਆ, ਤਸਵੀਰ ਅਤੇ ਕਿਰਾਏ ਦੇ ਵਿਕਲਪ ਭਰੋ।',
     photoError: '3 ਤੱਕ ਤਸਵੀਰਾਂ ਚੁਣੋ। ਸਿਰਫ਼ ਤਸਵੀਰਾਂ ਵਰਤੋ ਅਤੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।',
     draftNotFound: 'ਇਹ ਡਰਾਫਟ ਨਹੀਂ ਮਿਲਿਆ। ਤੁਹਾਡੀਆਂ ਲਿਸਟਿੰਗਾਂ ਤੋਂ ਦੁਬਾਰਾ ਖੋਲ੍ਹੋ।',
-    hireComingSoonTitle: 'ਸੰਦ ਲੱਭਣ ਦੀ ਸਹੂਲਤ ਜਲਦੀ ਆ ਰਹੀ ਹੈ',
-    hireComingSoonMessage: 'ਤੁਸੀਂ ਹੁਣ ਵੀ ਆਪਣੇ ਸੰਦ ਲਿਸਟ ਕਰ ਸਕਦੇ ਹੋ। ਨੇੜਲੇ ਸੰਦ ਲੱਭਣ ਦੀ ਸਹੂਲਤ ਅਗਲੇ ਪੜਾਅ ਵਿੱਚ ਆਵੇਗੀ।',
+    listingLocationTitle: 'ਸੰਦ ਦਾ ਨਕਸ਼ੇ ’ਤੇ ਸਥਾਨ',
+    listingLocationHint: 'ਨਕਸ਼ੇ ’ਤੇ ਟੈਪ ਕਰੋ ਜਾਂ ਪਿਨ ਖਿੱਚ ਕੇ ਸੰਦ ਦਾ ਸਥਾਨ ਚੁਣੋ।',
+    locationVisibilityNotice: 'ਇਹ ਪਿਨ ਸੰਦ ਖੋਜਣ ਵਾਲੇ ਹਰ ਵਿਅਕਤੀ ਨੂੰ ਨਕਸ਼ੇ ’ਤੇ ਦਿਖੇਗਾ। ਗੋਪਨੀਯਤਾ ਲਈ ਸੁਰੱਖਿਅਤ ਮਿਲਣ ਵਾਲੀ ਥਾਂ ਚੁਣੋ।',
+    mapPickerLabel: 'ਸੰਦ ਦਾ ਸਥਾਨ ਚੁਣਨ ਲਈ ਨਕਸ਼ਾ',
+    useMyLocation: 'ਮੇਰੀ ਮੌਜੂਦਾ ਥਾਂ ਵਰਤੋ',
+    locationSelected: 'ਨਕਸ਼ੇ ’ਤੇ ਪਿਨ ਚੁਣਿਆ ਗਿਆ।',
+    locationPermissionError: 'ਤੁਹਾਡੀ ਮੌਜੂਦਾ ਥਾਂ ਨਹੀਂ ਮਿਲੀ। ਇਜਾਜ਼ਤ ਦਿਓ ਜਾਂ ਨਕਸ਼ੇ ’ਤੇ ਪਿਨ ਖਿੱਚੋ।',
+    locationUnavailable: 'ਇਸ ਡਿਵਾਈਸ ’ਤੇ ਥਾਂ ਦੀ ਸਹੂਲਤ ਉਪਲਬਧ ਨਹੀਂ। ਨਕਸ਼ੇ ’ਤੇ ਪਿਨ ਚੁਣੋ।',
+    locationRequired: 'ਸੰਦ ਕਿਰਾਏ ਲਈ ਭੇਜਣ ਤੋਂ ਪਹਿਲਾਂ ਨਕਸ਼ੇ ’ਤੇ ਥਾਂ ਚੁਣੋ।',
+    locationSaveError: 'ਨਕਸ਼ੇ ਦਾ ਸਥਾਨ ਸੰਭਾਲਿਆ ਨਹੀਂ ਜਾ ਸਕਿਆ। ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।',
+    addressSearchLabel: 'ਪਤਾ ਲੱਭੋ',
+    addressSearchPlaceholder: 'ਪਿੰਡ, ਪਤਾ ਜਾਂ ਥਾਂ ਲਿਖੋ',
+    addressSearchLoading: 'ਪਤਾ ਲੱਭ ਰਹੇ ਹਾਂ…',
+    addressSearchError: 'ਪਤੇ ਦੀ ਖੋਜ ਹੁਣ ਉਪਲਬਧ ਨਹੀਂ। ਨਕਸ਼ੇ ’ਤੇ ਪਿਨ ਚੁਣੋ।',
+    addressSearchEmpty: 'ਕੋਈ ਸੁਝਾਅ ਨਹੀਂ ਮਿਲਿਆ। ਨਕਸ਼ੇ ’ਤੇ ਪਿਨ ਚੁਣੋ।',
+    addressSearchAttribution: 'ਸੁਝਾਅ Photon ਅਤੇ OpenStreetMap ਤੋਂ ਹਨ; ਖੋਜ ਲਈ ਲਿਖਿਆ ਪਤਾ ਉਨ੍ਹਾਂ ਨੂੰ ਭੇਜਿਆ ਜਾਂਦਾ ਹੈ।',
+    saveMapLocation: 'ਸਥਾਨ ਸੰਭਾਲੋ',
+    setMapLocation: 'ਨਕਸ਼ੇ ’ਤੇ ਪਿਨ ਜੋੜੋ',
+    updateMapLocation: 'ਨਕਸ਼ੇ ਦਾ ਪਿਨ ਬਦਲੋ',
+    hireTitle: 'ਕਿਰਾਏ ਲਈ ਸੰਦ ਲੱਭੋ',
+    hireSubtitle: 'ਨੇੜਲੇ ਮਨਜ਼ੂਰਸ਼ੁਦਾ ਸੰਦ ਨਕਸ਼ੇ ਅਤੇ ਸੂਚੀ ਵਿੱਚ ਵੇਖੋ।',
+    hireMapTitle: 'ਸੰਦਾਂ ਦਾ ਨਕਸ਼ਾ',
+    hireResultCount: 'ਸੰਦ',
+    hireListingsWithoutLocation: 'ਲਿਸਟਿੰਗਾਂ ਦਾ ਨਕਸ਼ੇ ’ਤੇ ਪਿਨ ਨਹੀਂ ਹੈ।',
+    hireResultsTitle: 'ਉਪਲਬਧ ਸੰਦ',
+    hireNoListings: 'ਇਸ ਵੇਲੇ ਕਿਰਾਏ ਲਈ ਕੋਈ ਮਨਜ਼ੂਰਸ਼ੁਦਾ ਸੰਦ ਨਹੀਂ ਹੈ।',
+    hireLoadError: 'ਕਿਰਾਏ ਲਈ ਸੰਦ ਲੋਡ ਨਹੀਂ ਹੋ ਸਕੇ। ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।',
+    showOnMap: 'ਨਕਸ਼ੇ ’ਤੇ ਵੇਖੋ',
+    mapLocationPending: 'ਨਕਸ਼ੇ ਦਾ ਪਿਨ ਬਾਕੀ',
     back: 'ਪਿੱਛੇ',
     phoneError: 'ਕਿਰਪਾ ਕਰਕੇ 10 ਅੰਕਾਂ ਦਾ ਮੋਬਾਈਲ ਨੰਬਰ ਦਰਜ ਕਰੋ।',
     otpError: 'ਕਿਰਪਾ ਕਰਕੇ 6 ਅੰਕਾਂ ਦਾ ਕੋਡ ਦਰਜ ਕਰੋ।',
@@ -259,6 +503,80 @@ const translations: Record<LanguageCode, AppCopy> = {
     illustrationDescription: 'खेतों में हरी कृषि मशीनरी',
     artCaption: 'गाँव की मशीनें, अब आसानी से उपलब्ध',
     login: 'मोबाइल नंबर से आगे बढ़ें',
+    adminLogin: 'एडमिन लॉगिन',
+    adminLoginTitle: 'एडमिन के रूप में लॉगिन करें',
+    adminLoginSubtitle: 'लिस्ट किए गए उपकरणों की जाँच के लिए अपना एडमिन ईमेल और पासवर्ड दर्ज करें।',
+    adminEmailLabel: 'एडमिन ईमेल',
+    adminPasswordLabel: 'पासवर्ड',
+    adminSignIn: 'लॉगिन करें',
+    adminLoginError: 'ईमेल या पासवर्ड सही नहीं है, या एडमिन लॉगिन सेट नहीं है।',
+    adminSignOut: 'लॉगआउट',
+    adminMenuLabel: 'एडमिन मेनू',
+    adminMenuListings: 'लिस्टिंग',
+    adminMenuUsers: 'यूज़र',
+    adminMenuSettings: 'सेटिंग्स',
+    adminMenuSignOutError: 'लॉगआउट नहीं हो सका। फिर कोशिश करें।',
+    adminUsersTitle: 'यूज़र',
+    adminUsersSubtitle: 'Kissan Sewa पर पंजीकृत सदस्य खातों को देखें।',
+    adminUsersEmpty: 'अभी कोई सदस्य खाता नहीं है।',
+    adminUsersLoadError: 'यूज़र लोड नहीं हो सके। फिर लॉगिन करें या दोबारा कोशिश करें।',
+    adminUsersAccessDenied: 'आपको यूज़र देखने की अनुमति नहीं है।',
+    adminUserNoName: 'नाम उपलब्ध नहीं',
+    adminUserVerification: 'सत्यापन',
+    adminUserJoined: 'जुड़े',
+    userStatusActive: 'सक्रिय',
+    userStatusSuspended: 'निलंबित',
+    userStatusClosed: 'बंद',
+    userVerificationUnverified: 'सत्यापित नहीं',
+    userVerificationPending: 'सत्यापन बाकी',
+    userVerificationVerified: 'सत्यापित',
+    userVerificationRejected: 'अस्वीकृत',
+    adminSettingsTitle: 'सेटिंग्स',
+    adminSettingsSubtitle: 'ऐप की उपलब्धता और उपकरण कमीशन नियंत्रित करें।',
+    adminSettingsLoadError: 'एडमिन सेटिंग्स लोड नहीं हो सकीं। फिर लॉगिन करें या दोबारा कोशिश करें।',
+    adminSettingsSaveError: 'सेटिंग सेव नहीं हो सकी। फिर कोशिश करें।',
+    adminAvailabilityTitle: 'ऐप की उपलब्धता',
+    adminAvailabilityDescription: 'ऑफ़लाइन करने पर गैर-एडमिन लोगों को रखरखाव पेज दिखेगा।',
+    adminApplicationOnline: 'ऑनलाइन',
+    adminApplicationOffline: 'ऑफ़लाइन',
+    adminOfflineNotice: 'सार्वजनिक ऐप बंद है। एडमिन पेज उपलब्ध रहेंगे।',
+    adminSetOnline: 'ऐप ऑनलाइन करें',
+    adminSetOffline: 'ऐप ऑफ़लाइन करें',
+    adminCommissionTitle: 'उपकरण के प्रकार के अनुसार कमीशन',
+    adminCommissionDescription: 'हर उपकरण प्रकार के लिए किराये की राशि का प्रतिशत सेट करें।',
+    adminCommissionUnit: 'किराये की राशि पर',
+    adminCommissionPercent: 'कमीशन',
+    adminSaveCommission: 'कमीशन सेव करें',
+    adminCommissionEmpty: 'कमीशन सेट करने के लिए पहले एक उपकरण लिस्ट करें।',
+    adminCommissionValidation: 'कमीशन 0 से 100 प्रतिशत के बीच दर्ज करें।',
+    maintenanceTitle: 'सेवा कुछ समय के लिए उपलब्ध नहीं है',
+    maintenanceMessage: 'हम Kissan Sewa का रखरखाव कर रहे हैं। कृपया थोड़ी देर बाद फिर कोशिश करें।',
+    maintenanceRetry: 'फिर जाँचें',
+    maintenanceStatusError: 'सेवा की स्थिति नहीं जाँची जा सकी। इंटरनेट जाँचकर फिर कोशिश करें।',
+    reviewQueueTitle: 'जाँच के लिए उपकरण',
+    reviewQueueSubtitle: 'किराये के लिए दिखाने से पहले नई लिस्टिंग की जाँच करें।',
+    reviewQueueLoadError: 'जाँच वाली लिस्टिंग लोड नहीं हो सकीं। फिर लॉगिन करें या दोबारा कोशिश करें।',
+    reviewQueueEmpty: 'जाँच के लिए कोई लिस्टिंग नहीं है।',
+    reviewPendingTab: 'जाँच बाकी',
+    reviewApprovedTab: 'मंज़ूर की गई',
+    approvedQueueTitle: 'मंज़ूर किए गए उपकरण',
+    approvedQueueSubtitle: 'जाँच के बाद इन उपकरणों को किराये के लिए मंज़ूरी मिली है।',
+    approvedQueueLoadError: 'मंज़ूर लिस्टिंग लोड नहीं हो सकीं। फिर लॉगिन करें या दोबारा कोशिश करें।',
+    approvedQueueEmpty: 'अभी कोई लिस्टिंग मंज़ूर नहीं हुई है।',
+    reviewOwner: 'मालिक',
+    reviewApprove: 'मंज़ूर करें',
+    reviewReject: 'अस्वीकार करें',
+    confirmApproveTitle: 'लिस्टिंग मंज़ूर करें?',
+    confirmApproveMessage: 'मंज़ूरी के बाद यह उपकरण किराये के लिए दिखेगा।',
+    confirmRejectTitle: 'लिस्टिंग अस्वीकार करें?',
+    confirmRejectMessage: 'अस्वीकार करने का कारण मालिक को दिखाया जाएगा।',
+    confirmApprove: 'हाँ, मंज़ूर करें',
+    reviewRejectReason: 'अस्वीकार करने का कारण',
+    reviewRejectPlaceholder: 'मालिक को बताएँ कि लिस्टिंग क्यों अस्वीकार की गई।',
+    reviewCancel: 'वापस',
+    reviewConfirmReject: 'अस्वीकृति की पुष्टि करें',
+    reviewAccessDenied: 'आपको लिस्टिंग की जाँच करने की अनुमति नहीं है।',
+    reviewActionError: 'निर्णय सेव नहीं हो सका। फिर कोशिश करें।',
     register: 'नया खाता बनाएँ',
     termsLead: 'आगे बढ़कर आप सहमत हैं',
     terms: 'उपयोग की शर्तों',
@@ -292,6 +610,27 @@ const translations: Record<LanguageCode, AppCopy> = {
     successMessage: 'आपका खाता सर्वर पर सेव हुआ है। OTP की पुष्टि अभी डेमो है।',
     continueToMarketplace: 'आगे बढ़ें',
     dashboardEyebrow: 'किसान सेवा',
+    profilePageTitle: 'प्रोफ़ाइल',
+    profilePageSubtitle: 'अपने खाते में दिखने वाला नाम अपडेट करें।',
+    profileSaved: 'आपकी प्रोफ़ाइल अपडेट हो गई है।',
+    userGreeting: 'नमस्ते',
+    userGreetingFallback: 'दोस्त',
+    userSignOut: 'लॉगआउट',
+    userSignOutError: 'लॉगआउट नहीं हो सका। फिर कोशिश करें।',
+    userMenuLabel: 'उपयोगकर्ता मेनू',
+    userMenuOpen: 'मेनू खोलें',
+    userMenuClose: 'मेनू बंद करें',
+    userMenuButtonLabel: 'मेनू',
+    userMenuDashboard: 'डैशबोर्ड',
+    userBookings: 'मेरी बुकिंग',
+    userListings: 'मेरी लिस्टिंग',
+    userBookingsSubtitle: 'बुकिंग की सुविधा उपलब्ध होने पर आपकी बुकिंग यहाँ दिखाई देंगी।',
+    userProfileLoadError: 'आपकी जानकारी लोड नहीं हो सकी। फिर कोशिश करें।',
+    userProfile: 'प्रोफ़ाइल',
+    userNameLabel: 'आपका नाम',
+    userSaveName: 'नाम सेव करें',
+    userNameRequired: 'कृपया अपना नाम दर्ज करें।',
+    userNameUpdateError: 'नाम अपडेट नहीं हो सका। फिर कोशिश करें।',
     dashboardTitle: 'आप क्या करना चाहते हैं?',
     dashboardSubtitle: 'किराये पर उपकरण लें या अपना उपकरण किराये पर दें—दोनों विकल्प आपके लिए हैं।',
     hireOption: 'किराये पर लें',
@@ -347,11 +686,38 @@ const translations: Record<LanguageCode, AppCopy> = {
     saveDraftLabel: 'ड्राफ़्ट सेव करें',
     sendForReviewLabel: 'जाँच के लिए भेजें',
     reviewBeforePublish: 'जाँच पूरी होने के बाद ही उपकरण किराये के लिए दिखेगा।',
-    listingValidationError: 'जाँच के लिए भेजने से पहले उपकरण का प्रकार, नाम, गाँव, किराया, तस्वीर और किराये के विकल्प भरें।',
+    listingValidationError: 'जाँच के लिए भेजने से पहले उपकरण का प्रकार, नाम, गाँव, नक्शे का पिन, किराया, तस्वीर और किराये के विकल्प भरें।',
     photoError: 'अधिकतम 3 तस्वीरें चुनें। केवल तस्वीरें चुनें और फिर कोशिश करें।',
     draftNotFound: 'यह ड्राफ़्ट नहीं मिला। अपनी लिस्टिंग से इसे फिर खोलें।',
-    hireComingSoonTitle: 'उपकरण खोजना जल्द उपलब्ध होगा',
-    hireComingSoonMessage: 'आप अभी अपना उपकरण सूचीबद्ध कर सकते हैं। आस-पास उपकरण खोजने की सुविधा अगले चरण में आएगी।',
+    listingLocationTitle: 'उपकरण का नक्शे पर स्थान',
+    listingLocationHint: 'नक्शे पर टैप करें या पिन खींचकर उपकरण का स्थान चुनें।',
+    locationVisibilityNotice: 'यह पिन उपकरण खोजने वाले सभी लोगों को नक्शे पर दिखेगा। गोपनीयता के लिए मिलने की सुरक्षित जगह चुनें।',
+    mapPickerLabel: 'उपकरण का स्थान चुनने के लिए नक्शा',
+    useMyLocation: 'मेरी मौजूदा जगह इस्तेमाल करें',
+    locationSelected: 'नक्शे पर पिन चुन लिया गया है।',
+    locationPermissionError: 'मौजूदा जगह नहीं मिल सकी। अनुमति दें या नक्शे पर पिन खींचें।',
+    locationUnavailable: 'इस डिवाइस पर स्थान की सुविधा उपलब्ध नहीं है। नक्शे पर पिन चुनें।',
+    locationRequired: 'उपकरण किराये के लिए भेजने से पहले नक्शे पर स्थान चुनें।',
+    locationSaveError: 'नक्शे का स्थान सेव नहीं हो सका। फिर कोशिश करें।',
+    addressSearchLabel: 'पता खोजें',
+    addressSearchPlaceholder: 'गाँव, पता या जगह लिखें',
+    addressSearchLoading: 'पते खोज रहे हैं…',
+    addressSearchError: 'पते की खोज अभी उपलब्ध नहीं है। नक्शे पर पिन चुनें।',
+    addressSearchEmpty: 'कोई सुझाव नहीं मिला। नक्शे पर पिन चुनें।',
+    addressSearchAttribution: 'सुझाव Photon और OpenStreetMap से हैं; खोज का पता उस सेवा को भेजा जाता है।',
+    saveMapLocation: 'स्थान सेव करें',
+    setMapLocation: 'नक्शे पर पिन जोड़ें',
+    updateMapLocation: 'नक्शे का पिन बदलें',
+    hireTitle: 'किराये के लिए उपकरण खोजें',
+    hireSubtitle: 'आस-पास के स्वीकृत उपकरण नक्शे और सूची में देखें।',
+    hireMapTitle: 'उपकरण का नक्शा',
+    hireResultCount: 'उपकरण',
+    hireListingsWithoutLocation: 'लिस्टिंग का नक्शे पर पिन नहीं है।',
+    hireResultsTitle: 'उपलब्ध उपकरण',
+    hireNoListings: 'अभी किराये के लिए कोई स्वीकृत उपकरण नहीं है।',
+    hireLoadError: 'किराये के उपकरण लोड नहीं हो सके। फिर कोशिश करें।',
+    showOnMap: 'नक्शे पर देखें',
+    mapLocationPending: 'नक्शे का पिन बाकी है',
     back: 'वापस',
     phoneError: 'कृपया 10 अंकों का मोबाइल नंबर दर्ज करें।',
     otpError: 'कृपया 6 अंकों का कोड दर्ज करें।',
@@ -379,6 +745,80 @@ const translations: Record<LanguageCode, AppCopy> = {
     illustrationDescription: 'Green farm equipment beside fields',
     artCaption: 'Local equipment, within easy reach',
     login: 'Continue with mobile number',
+    adminLogin: 'Admin sign in',
+    adminLoginTitle: 'Admin sign in',
+    adminLoginSubtitle: 'Enter your administrator email and password to review equipment listings.',
+    adminEmailLabel: 'Admin email',
+    adminPasswordLabel: 'Password',
+    adminSignIn: 'Sign in',
+    adminLoginError: 'The email or password is incorrect, or admin sign-in is not configured.',
+    adminSignOut: 'Sign out',
+    adminMenuLabel: 'Admin menu',
+    adminMenuListings: 'Listings',
+    adminMenuUsers: 'Users',
+    adminMenuSettings: 'Settings',
+    adminMenuSignOutError: 'Could not sign out. Please try again.',
+    adminUsersTitle: 'Users',
+    adminUsersSubtitle: 'View member accounts registered with Kissan Sewa.',
+    adminUsersEmpty: 'There are no member accounts yet.',
+    adminUsersLoadError: 'Could not load users. Sign in again or retry.',
+    adminUsersAccessDenied: 'You do not have permission to view users.',
+    adminUserNoName: 'Name not provided',
+    adminUserVerification: 'Verification',
+    adminUserJoined: 'Joined',
+    userStatusActive: 'Active',
+    userStatusSuspended: 'Suspended',
+    userStatusClosed: 'Closed',
+    userVerificationUnverified: 'Unverified',
+    userVerificationPending: 'Pending',
+    userVerificationVerified: 'Verified',
+    userVerificationRejected: 'Rejected',
+    adminSettingsTitle: 'Settings',
+    adminSettingsSubtitle: 'Manage application availability and equipment commissions.',
+    adminSettingsLoadError: 'Could not load admin settings. Sign in again or retry.',
+    adminSettingsSaveError: 'Could not save this setting. Please try again.',
+    adminAvailabilityTitle: 'Application availability',
+    adminAvailabilityDescription: 'Offline mode shows a maintenance page to non-admin visitors.',
+    adminApplicationOnline: 'Online',
+    adminApplicationOffline: 'Offline',
+    adminOfflineNotice: 'The public app is offline. Admin pages remain available.',
+    adminSetOnline: 'Set app online',
+    adminSetOffline: 'Set app offline',
+    adminCommissionTitle: 'Commission by equipment type',
+    adminCommissionDescription: 'Set the percentage of rental amount for each equipment type.',
+    adminCommissionUnit: 'Of the rental amount',
+    adminCommissionPercent: 'Commission',
+    adminSaveCommission: 'Save commission',
+    adminCommissionEmpty: 'Create an equipment listing before setting its commission.',
+    adminCommissionValidation: 'Enter a commission between 0 and 100 percent.',
+    maintenanceTitle: 'Service is temporarily unavailable',
+    maintenanceMessage: 'Kissan Sewa is under maintenance. Please check back in a little while.',
+    maintenanceRetry: 'Check again',
+    maintenanceStatusError: 'Could not check the service status. Check your connection and retry.',
+    reviewQueueTitle: 'Equipment awaiting review',
+    reviewQueueSubtitle: 'Review new listings before they appear for rent.',
+    reviewQueueLoadError: 'Could not load listings for review. Sign in again or retry.',
+    reviewQueueEmpty: 'There are no listings waiting for review.',
+    reviewPendingTab: 'Pending',
+    reviewApprovedTab: 'Approved',
+    approvedQueueTitle: 'Approved equipment',
+    approvedQueueSubtitle: 'These listings passed review and were approved for rent.',
+    approvedQueueLoadError: 'Could not load approved listings. Sign in again or retry.',
+    approvedQueueEmpty: 'No listings have been approved yet.',
+    reviewOwner: 'Owner',
+    reviewApprove: 'Approve',
+    reviewReject: 'Reject',
+    confirmApproveTitle: 'Approve this listing?',
+    confirmApproveMessage: 'Once approved, this equipment will be shown as available for rent.',
+    confirmRejectTitle: 'Reject this listing?',
+    confirmRejectMessage: 'The rejection reason will be shared with the owner.',
+    confirmApprove: 'Yes, approve',
+    reviewRejectReason: 'Reason for rejection',
+    reviewRejectPlaceholder: 'Tell the owner why this listing is being rejected.',
+    reviewCancel: 'Cancel',
+    reviewConfirmReject: 'Confirm rejection',
+    reviewAccessDenied: 'You do not have permission to review listings.',
+    reviewActionError: 'The decision could not be saved. Please try again.',
     register: 'Create a new account',
     termsLead: 'By continuing, you agree to our',
     terms: 'Terms of Use',
@@ -412,6 +852,27 @@ const translations: Record<LanguageCode, AppCopy> = {
     successMessage: 'Your account is saved on the server. OTP verification is still demo-only.',
     continueToMarketplace: 'Continue',
     dashboardEyebrow: 'Kissan Sewa',
+    profilePageTitle: 'Profile',
+    profilePageSubtitle: 'Update the name shown on your account.',
+    profileSaved: 'Your profile has been updated.',
+    userGreeting: 'Hi',
+    userGreetingFallback: 'there',
+    userSignOut: 'Logout',
+    userSignOutError: 'Could not sign out. Please try again.',
+    userMenuLabel: 'User menu',
+    userMenuOpen: 'Open menu',
+    userMenuClose: 'Close menu',
+    userMenuButtonLabel: 'Menu',
+    userMenuDashboard: 'Dashboard',
+    userBookings: 'My Bookings',
+    userListings: 'My Listings',
+    userBookingsSubtitle: 'Your bookings will appear here once booking is available.',
+    userProfileLoadError: 'Could not load your account details. Please retry.',
+    userProfile: 'Profile',
+    userNameLabel: 'Your name',
+    userSaveName: 'Save name',
+    userNameRequired: 'Enter your name to continue.',
+    userNameUpdateError: 'Could not update your name. Please try again.',
     dashboardTitle: 'What would you like to do?',
     dashboardSubtitle: 'Rent equipment for your farm or list equipment you own—both options are available to you.',
     hireOption: 'Hire equipment',
@@ -467,11 +928,38 @@ const translations: Record<LanguageCode, AppCopy> = {
     saveDraftLabel: 'Save draft',
     sendForReviewLabel: 'Send for review',
     reviewBeforePublish: 'Equipment will appear for rent after it passes review.',
-    listingValidationError: 'Enter the equipment type, name, village, rental rate, at least one photo, and rental options before sending for review.',
+    listingValidationError: 'Enter the equipment type, name, village, map pin, rental rate, at least one photo, and rental options before sending for review.',
     photoError: 'Choose up to 3 image files and try again.',
     draftNotFound: 'This draft could not be found. Open it again from your listings.',
-    hireComingSoonTitle: 'Equipment hire is coming soon',
-    hireComingSoonMessage: 'You can list your equipment now. Finding nearby equipment will be available in a later step.',
+    listingLocationTitle: 'Equipment map location',
+    listingLocationHint: 'Tap the map or drag the pin to choose where the equipment is located.',
+    locationVisibilityNotice: 'This pin is visible on the public equipment map. Choose a safe meeting point if you do not want to share a precise home location.',
+    mapPickerLabel: 'Map for choosing the equipment location',
+    useMyLocation: 'Use my current location',
+    locationSelected: 'Map pin selected.',
+    locationPermissionError: 'Could not get your current location. Allow location access or place the pin on the map.',
+    locationUnavailable: 'Location is not available on this device. Place the pin on the map.',
+    locationRequired: 'Choose a map location before sending this equipment for review.',
+    locationSaveError: 'Could not save the map location. Please try again.',
+    addressSearchLabel: 'Search address',
+    addressSearchPlaceholder: 'Enter a village, address or place',
+    addressSearchLoading: 'Searching addresses…',
+    addressSearchError: 'Address search is unavailable right now. Place the pin on the map instead.',
+    addressSearchEmpty: 'No suggestions found. Place the pin on the map instead.',
+    addressSearchAttribution: 'Suggestions use Photon and OpenStreetMap. Search text is sent to that service.',
+    saveMapLocation: 'Save location',
+    setMapLocation: 'Add map pin',
+    updateMapLocation: 'Update map pin',
+    hireTitle: 'Find equipment to hire',
+    hireSubtitle: 'Browse approved equipment on the map and in the list.',
+    hireMapTitle: 'Equipment map',
+    hireResultCount: 'items',
+    hireListingsWithoutLocation: 'listings do not have a map pin yet.',
+    hireResultsTitle: 'Available equipment',
+    hireNoListings: 'There is no approved equipment available to hire right now.',
+    hireLoadError: 'Could not load equipment for hire. Please try again.',
+    showOnMap: 'Show on map',
+    mapLocationPending: 'Map pin not added',
     back: 'Back',
     phoneError: 'Enter a 10-digit mobile number to continue.',
     otpError: 'Enter any 6-digit code to continue.',

@@ -22,6 +22,23 @@ ion-content.welcome-scroll {
   padding: 18px 0 calc(22px + env(safe-area-inset-bottom));
 }
 
+.admin-layout {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  align-items: start;
+  gap: 24px;
+  width: 100%;
+  margin: clamp(24px, 6vh, 52px) auto 32px;
+}
+
+.user-greeting {
+  margin: 0;
+  color: var(--ks-forest);
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
 @media (min-width: 760px) {
   .page-frame {
     padding-top: 28px;
@@ -32,5 +49,13 @@ ion-content.welcome-scroll {
 @media (max-width: 360px) {
   .page-frame {
     width: min(100% - 32px, 1120px);
+  }
+}
+
+@media (max-width: 760px) {
+  .admin-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    margin-top: 20px;
   }
 }

@@ -1,0 +1,120 @@
+.profile-page {
+  width: min(100%, 560px);
+  margin: 12px auto 0;
+  padding-bottom: 32px;
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  color: var(--ks-secondary);
+  font-size: .88rem;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.profile-card {
+  margin-top: 16px;
+  padding: 26px 22px;
+  border: 1px solid var(--ks-border);
+  border-radius: 22px;
+  background: #fff;
+  box-shadow: 0 14px 40px rgba(31, 57, 39, .06);
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  color: var(--ks-action);
+  font-size: .82rem;
+  font-weight: 750;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 0;
+  color: var(--ks-forest);
+  font-size: clamp(1.7rem, 7vw, 2.2rem);
+  line-height: 1.2;
+  letter-spacing: -.04em;
+}
+
+.profile-description {
+  margin: 10px 0 22px;
+  color: var(--ks-secondary);
+  font-size: .94rem;
+  line-height: 1.6;
+}
+
+.profile-form {
+  display: grid;
+  gap: 9px;
+}
+
+.profile-form label {
+  color: var(--ks-ink);
+  font-size: .88rem;
+  font-weight: 700;
+}
+
+.profile-form input {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 12px;
+  border: 1px solid var(--ks-border);
+  border-radius: 11px;
+  color: var(--ks-ink);
+  background: #fff;
+  font: inherit;
+}
+
+.save-profile-button,
+.retry-button {
+  min-height: 44px;
+  padding: 10px 15px;
+  border: 1px solid var(--ks-forest);
+  border-radius: 11px;
+  color: #fff;
+  background: var(--ks-forest);
+  font: inherit;
+  font-size: .88rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.save-profile-button {
+  justify-self: start;
+  margin-top: 5px;
+}
+
+.save-profile-button:disabled {
+  cursor: wait;
+  opacity: .65;
+}
+
+.profile-error,
+.profile-success,
+.loading-state {
+  margin: 5px 0;
+  font-size: .86rem;
+  line-height: 1.5;
+}
+
+.profile-error {
+  color: #8b241a;
+}
+
+.profile-success {
+  color: #1d6845;
+}
+
+.retry-button {
+  margin-top: 6px;
+}
+
+@media (max-width: 600px) {
+  .profile-page {
+    width: min(100% - 32px, 560px);
+  }
+}
