@@ -1,6 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import type { RowDataPacket } from 'mysql2';
 import { pool, inTransaction } from '../../database/pool.js';
+import { paginationSql } from '../../database/pagination.js';
 import { HttpError } from '../../errors/http-error.js';
 import { encodePhotos, photoPath, readLegacyPhoto, removePhotos } from './photo-storage.js';
 
@@ -199,8 +200,8 @@ async function getPhotos(
 
 export async function listOwnerListings(ownerId: string, limit: number, offset: number): Promise<EquipmentListing[]> {
   const [rows] = await pool.execute<ListingRow[]>(
-    `${listingSelect} WHERE e.owner_user_id = ? ORDER BY e.updated_at_utc DESC LIMIT ? OFFSET ?`,
-    [ownerId, limit, offset],
+    `${listingSelect} WHERE e.owner_user_id = ? ORDER BY e.updated_at_utc DESC ${paginationSql(limit, offset)}`,
+    [ownerId],
   );
   const photos = await getPhotos(rows.map((row) => row.id));
   return rows.map((row) => mapListing(row, photos.get(row.id)));
@@ -219,8 +220,8 @@ async function listAdminListings(
     `${listingSelect}
      WHERE e.status = ?
      ORDER BY ${orderBy}
-     LIMIT ? OFFSET ?`,
-    [status, limit, offset],
+     ${paginationSql(limit, offset)}`,
+    [status],
   );
   const photos = await getPhotos(rows.map((row) => row.id), 'admin/listings');
   return rows.map((row) => mapListing(row, photos.get(row.id), true));
@@ -242,8 +243,8 @@ export async function listMarketplaceListings(
     `${listingSelect}
      WHERE e.status = 'verified' AND u.account_status = 'active'
      ORDER BY e.reviewed_at_utc DESC, e.id ASC
-     LIMIT ? OFFSET ?`,
-    [limit, offset],
+     ${paginationSql(limit, offset)}`,
+    [],
   );
   const photos = await getPhotos(rows.map((row) => row.id), 'marketplace/listings');
   return rows.map((row) => mapListing(row, photos.get(row.id)));

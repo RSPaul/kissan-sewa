@@ -1,6 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import type { ResultSetHeader, RowDataPacket } from 'mysql2';
 import { pool, inTransaction } from '../../database/pool.js';
+import { paginationSql } from '../../database/pagination.js';
 import { HttpError } from '../../errors/http-error.js';
 
 export interface AdminUser {
@@ -42,8 +43,8 @@ export async function listAdminUsers(limit: number, offset: number): Promise<Adm
      LEFT JOIN admin_accounts a ON a.user_id = u.id
      WHERE a.user_id IS NULL AND u.phone_number IS NOT NULL
      ORDER BY u.created_at_utc DESC, u.id
-     LIMIT ? OFFSET ?`,
-    [limit, offset],
+     ${paginationSql(limit, offset)}`,
+    [],
   );
   return rows.map((row) => ({
     id: row.id,

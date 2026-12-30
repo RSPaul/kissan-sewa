@@ -7,7 +7,10 @@ vi.mock('../src/database/pool.js', () => ({
   inTransaction: vi.fn(),
 }));
 
-import { getMarketplacePhoto } from '../src/modules/listings/listing.service.js';
+import {
+  getMarketplacePhoto,
+  listOwnerListings,
+} from '../src/modules/listings/listing.service.js';
 
 describe('marketplace photo retrieval', () => {
   beforeEach(() => {
@@ -25,5 +28,16 @@ describe('marketplace photo retrieval', () => {
       data,
       contentType: 'image/png',
     });
+  });
+
+  it('uses numeric LIMIT and OFFSET literals for owner listing queries', async () => {
+    execute.mockResolvedValue([[], []]);
+
+    await expect(listOwnerListings('owner-id', 50, 0)).resolves.toEqual([]);
+
+    expect(execute).toHaveBeenCalledWith(
+      expect.stringContaining('LIMIT 50 OFFSET 0'),
+      ['owner-id'],
+    );
   });
 });
