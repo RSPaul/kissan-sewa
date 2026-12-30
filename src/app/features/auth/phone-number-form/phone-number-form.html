@@ -14,8 +14,12 @@
       [attr.aria-describedby]="'phone-help'">
   </div>
   <p class="field-hint" id="phone-help">{{ language.copy().phoneHelp }}</p>
-  <button type="submit" class="action-button primary-action form-action" [disabled]="!canContinue()">
-    {{ language.copy().continue }}
+  <button
+    type="submit"
+    class="action-button primary-action form-action"
+    [disabled]="!canContinue()"
+    [appTractorSubmit]="false">
+    <span class="tractor-submit-label">{{ language.copy().continue }}</span>
     <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
       <path d="M4 10h11m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
     </svg>

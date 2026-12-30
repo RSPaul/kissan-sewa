@@ -1,10 +1,11 @@
 import { Component, EventEmitter, Output, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { LanguageService } from '../../../shared/language';
+import { TractorSubmitDirective } from '../../../shared/tractor-submit/tractor-submit.directive';
 
 @Component({
   selector: 'app-phone-number-form',
-  imports: [FormsModule],
+  imports: [FormsModule, TractorSubmitDirective],
   templateUrl: './phone-number-form.html',
   styleUrl: './phone-number-form.scss',
 })

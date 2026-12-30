@@ -9,10 +9,11 @@ import {
 } from '../../../core/api/marketplace-api.service';
 import { AdminMenu } from '../../../shared/admin-menu/admin-menu';
 import { LanguageService } from '../../../shared/language';
+import { TractorSubmitDirective } from '../../../shared/tractor-submit/tractor-submit.directive';
 
 @Component({
   selector: 'app-admin-settings',
-  imports: [AdminMenu, RouterLink],
+  imports: [AdminMenu, RouterLink, TractorSubmitDirective],
   templateUrl: './admin-settings.html',
   styleUrl: './admin-settings.scss',
 })

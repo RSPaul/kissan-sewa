@@ -12,6 +12,7 @@ import { AuthFlowService } from '../../auth/auth-flow';
 import { LanguageService } from '../../../shared/language';
 import { MapCoordinates, MapPicker } from '../../../shared/map-picker/map-picker';
 import { AddressAutocomplete } from '../../../shared/address-autocomplete/address-autocomplete';
+import { TractorSubmitDirective } from '../../../shared/tractor-submit/tractor-submit.directive';
 import { AddressSuggestion } from '../../../core/api/geocoding.service';
 
 interface PendingPhoto {
@@ -42,7 +43,7 @@ type NumericField = 'hourlyRate' | 'minimumHours';
 
 @Component({
   selector: 'app-equipment-listing',
-  imports: [FormsModule, RouterLink, MapPicker, AddressAutocomplete],
+  imports: [FormsModule, RouterLink, MapPicker, AddressAutocomplete, TractorSubmitDirective],
   templateUrl: './equipment-listing.html',
   styleUrl: './equipment-listing.scss',
 })
@@ -56,6 +57,7 @@ export class EquipmentListingForm {
   protected readonly editingId = signal('');
   protected readonly loadingDraft = signal(false);
   protected readonly isSaving = signal(false);
+  protected readonly savingAction = signal<'draft' | 'pending_review' | null>(null);
   protected readonly existingPhotos = signal<ListingPhoto[]>([]);
   protected readonly pendingPhotos = signal<PendingPhoto[]>([]);
   protected readonly locationError = signal('');
@@ -245,6 +247,7 @@ export class EquipmentListingForm {
   private async save(status: 'draft' | 'pending_review'): Promise<void> {
     if (this.isSaving()) return;
     this.isSaving.set(true);
+    this.savingAction.set(status);
     this.error.set('');
     try {
       const listing = this.normalizedForm();
@@ -270,6 +273,7 @@ export class EquipmentListingForm {
       console.error(`Unable to ${status === 'draft' ? 'save' : 'submit'} equipment listing.`, error);
       this.error.set(this.language.copy().listingSaveError);
     } finally {
+      this.savingAction.set(null);
       this.isSaving.set(false);
     }
   }

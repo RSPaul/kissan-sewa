@@ -5,10 +5,11 @@ import { firstValueFrom } from 'rxjs';
 import { MarketplaceApiService } from '../../../core/api/marketplace-api.service';
 import { AuthLayout } from '../../../shared/auth-layout/auth-layout';
 import { LanguageService } from '../../../shared/language';
+import { TractorSubmitDirective } from '../../../shared/tractor-submit/tractor-submit.directive';
 
 @Component({
   selector: 'app-admin-login',
-  imports: [AuthLayout, FormsModule, RouterLink],
+  imports: [AuthLayout, FormsModule, RouterLink, TractorSubmitDirective],
   templateUrl: './admin-login.html',
   styleUrl: './admin-login.scss',
 })

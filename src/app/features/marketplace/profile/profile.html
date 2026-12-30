@@ -33,8 +33,14 @@
         @if (saved()) {
           <p class="profile-success" role="status">{{ language.copy().profileSaved }}</p>
         }
-        <button type="submit" class="save-profile-button" [disabled]="saving()">
-          {{ saving() ? language.copy().loading : language.copy().userSaveName }}
+        <button
+          type="submit"
+          class="save-profile-button"
+          [disabled]="saving()"
+          [appTractorSubmit]="saving()">
+          <span class="tractor-submit-label">
+            {{ saving() ? language.copy().loading : language.copy().userSaveName }}
+          </span>
         </button>
       </form>
     }

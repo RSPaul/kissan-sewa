@@ -245,12 +245,14 @@
 
     <div class="form-actions">
       <button type="button" class="action-button secondary-action" (click)="saveDraft()"
-        [disabled]="isSaving() || loadingDraft()">
-        {{ language.copy().saveDraftLabel }}
+        [disabled]="isSaving() || loadingDraft()"
+        [appTractorSubmit]="savingAction() === 'draft'">
+        <span class="tractor-submit-label">{{ language.copy().saveDraftLabel }}</span>
       </button>
       <button type="submit" class="action-button primary-action"
-        [disabled]="!canSubmit() || isSaving() || loadingDraft()">
-        {{ language.copy().sendForReviewLabel }}
+        [disabled]="!canSubmit() || isSaving() || loadingDraft()"
+        [appTractorSubmit]="savingAction() === 'pending_review'">
+        <span class="tractor-submit-label">{{ language.copy().sendForReviewLabel }}</span>
       </button>
       @if (isSaving() || loadingDraft()) {
         <p class="review-hint" role="status">{{ language.copy().loading }}</p>

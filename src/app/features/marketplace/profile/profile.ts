@@ -4,10 +4,11 @@ import { Router, RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 import { MarketplaceApiService, ApiUser } from '../../../core/api/marketplace-api.service';
 import { LanguageService } from '../../../shared/language';
+import { TractorSubmitDirective } from '../../../shared/tractor-submit/tractor-submit.directive';
 
 @Component({
   selector: 'app-profile',
-  imports: [RouterLink],
+  imports: [RouterLink, TractorSubmitDirective],
   templateUrl: './profile.html',
   styleUrl: './profile.scss',
 })

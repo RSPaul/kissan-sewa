@@ -7,6 +7,41 @@
     <p>{{ language.copy().hireSubtitle }}</p>
   </header>
 
+  <section class="search-section" [attr.aria-label]="language.copy().hireSearchLabel">
+    <div class="filter-field">
+      <label for="hire-search">{{ language.copy().hireSearchLabel }}</label>
+      <input
+        id="hire-search"
+        type="search"
+        autocomplete="off"
+        [value]="searchTerm()"
+        [placeholder]="language.copy().hireSearchPlaceholder"
+        (input)="updateSearchTerm($event)">
+    </div>
+    <div class="filter-field radius-field">
+      <label for="hire-radius">{{ language.copy().hireRadiusLabel }}</label>
+      <select id="hire-radius" [value]="radiusKm() ?? 'any'" (change)="changeRadius($event)">
+        @for (radius of radiusOptions; track radius) {
+          <option [value]="radius">{{ radius }} km</option>
+        }
+        <option value="any">{{ language.copy().hireAnyDistance }}</option>
+      </select>
+    </div>
+  </section>
+
+  @if (locationStatus() === 'locating') {
+    <p class="location-status" role="status">{{ language.copy().hireLocationLoading }}</p>
+  } @else if (locationStatus() === 'unavailable') {
+    <div class="location-status location-warning" role="status">
+      <p>{{ language.copy().hireLocationUnavailable }}</p>
+      <button type="button" class="text-link" (click)="requestLocation()">
+        {{ language.copy().useMyLocation }}
+      </button>
+    </div>
+  } @else {
+    <p class="location-status" role="status">{{ language.copy().hireLocationReady }}</p>
+  }
+
   @if (error()) {
     <div class="page-error" role="alert">
       <p>{{ error() }}</p>
@@ -18,7 +53,7 @@
     <div class="map-heading">
       <h2 id="hire-map-heading">{{ language.copy().hireMapTitle }}</h2>
       @if (!loading()) {
-        <span>{{ listings().length }} {{ language.copy().hireResultCount }}</span>
+        <span>{{ filteredListings().length }} {{ language.copy().hireResultCount }}</span>
       }
     </div>
     <div #mapElement class="hire-map" role="application" [attr.aria-label]="language.copy().hireMapTitle"></div>
@@ -33,16 +68,20 @@
     <h2 id="hire-results-heading">{{ language.copy().hireResultsTitle }}</h2>
     @if (loading()) {
       <p class="loading-state" role="status">{{ language.copy().loading }}</p>
-    } @else if (listings().length === 0 && !error()) {
+    } @else if (locationStatus() === 'locating') {
+      <p class="loading-state" role="status">{{ language.copy().hireLocationLoading }}</p>
+    } @else if (filteredListings().length === 0 && !error()) {
       <div class="empty-state">
-        <p>{{ language.copy().hireNoListings }}</p>
+        <p>
+          {{ listings().length === 0 ? language.copy().hireNoListings : language.copy().hireNoMatchingListings }}
+        </p>
         <a class="action-button secondary-action" routerLink="/listings/new">
           {{ language.copy().listOption }}
         </a>
       </div>
     } @else {
       <div class="results-list">
-        @for (listing of listings(); track listing.id) {
+        @for (listing of filteredListings(); track listing.id) {
           <article
             class="result-card"
             [id]="'hire-listing-' + listing.id"

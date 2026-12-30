@@ -107,6 +107,89 @@ select {
   clip-path: inset(50%);
 }
 
+button.tractor-submit {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.tractor-submit-track {
+  position: absolute;
+  z-index: 1;
+  inset: 0 6px;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .12s ease;
+}
+
+.tractor-submit-track::after {
+  position: absolute;
+  right: 0;
+  bottom: 1px;
+  left: 0;
+  height: 1px;
+  background: rgba(255, 255, 255, .42);
+  content: '';
+}
+
+.tractor-submit-tractor {
+  position: absolute;
+  bottom: 2px;
+  left: 0;
+  width: 26px;
+  height: 19px;
+  object-fit: contain;
+}
+
+.tractor-submit-active > .tractor-submit-track {
+  opacity: 1;
+}
+
+.tractor-submit-active .tractor-submit-tractor {
+  animation: tractor-submit-drive 2.2s linear infinite;
+}
+
+.tractor-submit > :not(.tractor-submit-track) {
+  position: relative;
+  z-index: 2;
+}
+
+@keyframes tractor-submit-drive {
+  0%,
+  2% {
+    left: 0;
+    transform: scaleX(1);
+  }
+
+  48% {
+    left: calc(100% - 26px);
+    transform: scaleX(1);
+  }
+
+  50%,
+  52% {
+    left: calc(100% - 26px);
+    transform: scaleX(-1);
+  }
+
+  98% {
+    left: 0;
+    transform: scaleX(-1);
+  }
+
+  100% {
+    left: 0;
+    transform: scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tractor-submit-active .tractor-submit-tractor {
+    animation: none;
+  }
+}
+
 :focus-visible {
   outline: 3px solid #d3a344;
   outline-offset: 3px;

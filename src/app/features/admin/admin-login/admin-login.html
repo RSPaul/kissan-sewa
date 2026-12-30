@@ -36,8 +36,11 @@
     }
 
     <button class="action-button primary-action form-action" type="submit"
-      [disabled]="isSigningIn() || !email().trim() || !password()">
-      {{ isSigningIn() ? language.copy().loading : language.copy().adminSignIn }}
+      [disabled]="isSigningIn() || !email().trim() || !password()"
+      [appTractorSubmit]="isSigningIn()">
+      <span class="tractor-submit-label">
+        {{ isSigningIn() ? language.copy().loading : language.copy().adminSignIn }}
+      </span>
     </button>
   </form>
 

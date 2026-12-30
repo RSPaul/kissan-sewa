@@ -31,8 +31,9 @@
       <p class="field-error" role="alert">{{ error() }}</p>
     }
     <button type="submit" class="action-button primary-action form-action"
-      [disabled]="!canFinish() || isSaving()">
-      {{ language.copy().finishSignup }}
+      [disabled]="!canFinish() || isSaving()"
+      [appTractorSubmit]="isSaving()">
+      <span class="tractor-submit-label">{{ language.copy().finishSignup }}</span>
     </button>
   </form>
 </app-auth-layout>

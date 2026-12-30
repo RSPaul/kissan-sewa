@@ -224,11 +224,20 @@ export interface AppCopy {
   updateMapLocation: string;
   hireTitle: string;
   hireSubtitle: string;
+  hireSearchLabel: string;
+  hireSearchPlaceholder: string;
+  hireRadiusLabel: string;
+  hireAnyDistance: string;
+  hireLocationLoading: string;
+  hireLocationUnavailable: string;
+  hireLocationReady: string;
+  hireYouAreHere: string;
   hireMapTitle: string;
   hireResultCount: string;
   hireListingsWithoutLocation: string;
   hireResultsTitle: string;
   hireNoListings: string;
+  hireNoMatchingListings: string;
   hireLoadError: string;
   showOnMap: string;
   mapLocationPending: string;
@@ -468,11 +477,20 @@ const translations: Record<LanguageCode, AppCopy> = {
     updateMapLocation: 'ਨਕਸ਼ੇ ਦਾ ਪਿਨ ਬਦਲੋ',
     hireTitle: 'ਕਿਰਾਏ ਲਈ ਸੰਦ ਲੱਭੋ',
     hireSubtitle: 'ਨੇੜਲੇ ਮਨਜ਼ੂਰਸ਼ੁਦਾ ਸੰਦ ਨਕਸ਼ੇ ਅਤੇ ਸੂਚੀ ਵਿੱਚ ਵੇਖੋ।',
+    hireSearchLabel: 'ਸੰਦ ਜਾਂ ਇਲਾਕਾ ਲੱਭੋ',
+    hireSearchPlaceholder: 'ਸੰਦ ਦਾ ਨਾਮ ਜਾਂ ਪਿੰਡ ਲਿਖੋ',
+    hireRadiusLabel: 'ਖੋਜ ਦੀ ਦੂਰੀ',
+    hireAnyDistance: 'ਕੋਈ ਵੀ ਦੂਰੀ',
+    hireLocationLoading: 'ਨੇੜਲੇ ਸੰਦ ਦਿਖਾਉਣ ਲਈ ਤੁਹਾਡੀ ਮੌਜੂਦਾ ਥਾਂ ਲੱਭ ਰਹੇ ਹਾਂ…',
+    hireLocationUnavailable: 'ਥਾਂ ਨਹੀਂ ਮਿਲੀ, ਇਸ ਲਈ ਦੂਰੀ ਅਨੁਸਾਰ ਛਾਂਟ ਬੰਦ ਹੈ। ਨਾਮ ਜਾਂ ਇਲਾਕੇ ਨਾਲ ਖੋਜ ਜਾਰੀ ਰੱਖੋ।',
+    hireLocationReady: 'ਲਿਸਟਿੰਗਾਂ ਚੁਣੀ ਦੂਰੀ ਅਨੁਸਾਰ ਛਾਂਟੀਆਂ ਜਾ ਰਹੀਆਂ ਹਨ। ਖੋਜ ਵਧਾਉਣ ਲਈ ਦੂਰੀ ਬਦਲੋ।',
+    hireYouAreHere: 'ਤੁਹਾਡੀ ਮੌਜੂਦਾ ਥਾਂ',
     hireMapTitle: 'ਸੰਦਾਂ ਦਾ ਨਕਸ਼ਾ',
     hireResultCount: 'ਸੰਦ',
-    hireListingsWithoutLocation: 'ਲਿਸਟਿੰਗਾਂ ਦਾ ਨਕਸ਼ੇ ’ਤੇ ਪਿਨ ਨਹੀਂ ਹੈ।',
+    hireListingsWithoutLocation: 'ਲਿਸਟਿੰਗਾਂ ਦਾ ਪਿਨ ਨਹੀਂ ਹੈ, ਇਸ ਲਈ ਉਨ੍ਹਾਂ ਦੀ ਦੂਰੀ ਨਹੀਂ ਮਾਪੀ ਜਾ ਸਕਦੀ।',
     hireResultsTitle: 'ਉਪਲਬਧ ਸੰਦ',
     hireNoListings: 'ਇਸ ਵੇਲੇ ਕਿਰਾਏ ਲਈ ਕੋਈ ਮਨਜ਼ੂਰਸ਼ੁਦਾ ਸੰਦ ਨਹੀਂ ਹੈ।',
+    hireNoMatchingListings: 'ਇਸ ਖੋਜ ਜਾਂ ਦੂਰੀ ਵਿੱਚ ਕੋਈ ਸੰਦ ਨਹੀਂ ਮਿਲਿਆ। ਖੋਜ ਬਦਲੋ ਜਾਂ ਦੂਰੀ ਵਧਾਓ।',
     hireLoadError: 'ਕਿਰਾਏ ਲਈ ਸੰਦ ਲੋਡ ਨਹੀਂ ਹੋ ਸਕੇ। ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।',
     showOnMap: 'ਨਕਸ਼ੇ ’ਤੇ ਵੇਖੋ',
     mapLocationPending: 'ਨਕਸ਼ੇ ਦਾ ਪਿਨ ਬਾਕੀ',
@@ -710,11 +728,20 @@ const translations: Record<LanguageCode, AppCopy> = {
     updateMapLocation: 'नक्शे का पिन बदलें',
     hireTitle: 'किराये के लिए उपकरण खोजें',
     hireSubtitle: 'आस-पास के स्वीकृत उपकरण नक्शे और सूची में देखें।',
+    hireSearchLabel: 'उपकरण या क्षेत्र खोजें',
+    hireSearchPlaceholder: 'उपकरण का नाम या गाँव लिखें',
+    hireRadiusLabel: 'खोज की दूरी',
+    hireAnyDistance: 'कोई भी दूरी',
+    hireLocationLoading: 'आस-पास के उपकरण दिखाने के लिए आपकी मौजूदा लोकेशन खोज रहे हैं…',
+    hireLocationUnavailable: 'लोकेशन नहीं मिली, इसलिए दूरी के अनुसार छँटाई बंद है। नाम या क्षेत्र से खोज जारी रखें।',
+    hireLocationReady: 'लिस्टिंग चुनी हुई दूरी के अनुसार छाँटी जा रही हैं। खोज बढ़ाने के लिए दूरी बदलें।',
+    hireYouAreHere: 'आपकी मौजूदा लोकेशन',
     hireMapTitle: 'उपकरण का नक्शा',
     hireResultCount: 'उपकरण',
-    hireListingsWithoutLocation: 'लिस्टिंग का नक्शे पर पिन नहीं है।',
+    hireListingsWithoutLocation: 'लिस्टिंग में पिन नहीं है, इसलिए उनकी दूरी नहीं जाँची जा सकती।',
     hireResultsTitle: 'उपलब्ध उपकरण',
     hireNoListings: 'अभी किराये के लिए कोई स्वीकृत उपकरण नहीं है।',
+    hireNoMatchingListings: 'इस खोज या दूरी में कोई उपकरण नहीं मिला। खोज बदलें या दूरी बढ़ाएँ।',
     hireLoadError: 'किराये के उपकरण लोड नहीं हो सके। फिर कोशिश करें।',
     showOnMap: 'नक्शे पर देखें',
     mapLocationPending: 'नक्शे का पिन बाकी है',
@@ -951,12 +978,21 @@ const translations: Record<LanguageCode, AppCopy> = {
     setMapLocation: 'Add map pin',
     updateMapLocation: 'Update map pin',
     hireTitle: 'Find equipment to hire',
-    hireSubtitle: 'Browse approved equipment on the map and in the list.',
+    hireSubtitle: 'Browse approved equipment on the map and in the list, starting with what is nearby.',
+    hireSearchLabel: 'Search equipment or area',
+    hireSearchPlaceholder: 'Enter an equipment name or area',
+    hireRadiusLabel: 'Search radius',
+    hireAnyDistance: 'Any distance',
+    hireLocationLoading: 'Getting your current location to find nearby equipment…',
+    hireLocationUnavailable: 'Could not access your location, so distance filtering is off. You can still search by equipment name or area.',
+    hireLocationReady: 'Listings are filtered by the selected radius. Change it to expand your search.',
+    hireYouAreHere: 'Your current location',
     hireMapTitle: 'Equipment map',
     hireResultCount: 'items',
-    hireListingsWithoutLocation: 'listings do not have a map pin yet.',
+    hireListingsWithoutLocation: 'listings have no map pin, so their distance cannot be checked.',
     hireResultsTitle: 'Available equipment',
     hireNoListings: 'There is no approved equipment available to hire right now.',
+    hireNoMatchingListings: 'No equipment matches this search or radius. Try another term or expand the radius.',
     hireLoadError: 'Could not load equipment for hire. Please try again.',
     showOnMap: 'Show on map',
     mapLocationPending: 'Map pin not added',
@@ -977,7 +1013,7 @@ const translations: Record<LanguageCode, AppCopy> = {
 
 @Injectable({ providedIn: 'root' })
 export class LanguageService {
-  readonly selectedLanguage = signal<LanguageCode>('pa');
+  readonly selectedLanguage = signal<LanguageCode>('en');
   readonly copy = computed(() => translations[this.selectedLanguage()]);
 
   setLanguage(value: string): void {

@@ -92,10 +92,13 @@
               <button
                 type="submit"
                 class="action-button primary-action save-button"
-                [disabled]="savingEquipmentType() === commission.equipmentType">
-                {{ savingEquipmentType() === commission.equipmentType
-                  ? language.copy().loading
-                  : language.copy().adminSaveCommission }}
+                [disabled]="savingEquipmentType() === commission.equipmentType"
+                [appTractorSubmit]="savingEquipmentType() === commission.equipmentType">
+                <span class="tractor-submit-label">
+                  {{ savingEquipmentType() === commission.equipmentType
+                    ? language.copy().loading
+                    : language.copy().adminSaveCommission }}
+                </span>
               </button>
             </form>
           }

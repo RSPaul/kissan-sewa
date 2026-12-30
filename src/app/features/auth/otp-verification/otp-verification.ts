@@ -5,11 +5,12 @@ import { firstValueFrom } from 'rxjs';
 import { MarketplaceApiService } from '../../../core/api/marketplace-api.service';
 import { AuthLayout } from '../../../shared/auth-layout/auth-layout';
 import { LanguageService } from '../../../shared/language';
+import { TractorSubmitDirective } from '../../../shared/tractor-submit/tractor-submit.directive';
 import { AuthFlowService } from '../auth-flow';
 
 @Component({
   selector: 'app-otp-verification',
-  imports: [AuthLayout, FormsModule],
+  imports: [AuthLayout, FormsModule, TractorSubmitDirective],
   templateUrl: './otp-verification.html',
   styleUrl: './otp-verification.scss',
 })

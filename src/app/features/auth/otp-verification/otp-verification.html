@@ -28,8 +28,9 @@
       <p class="field-error" id="otp-error" role="alert">{{ error() }}</p>
     }
     <button type="submit" class="action-button primary-action form-action"
-      [disabled]="!canVerify() || isVerifying()">
-      {{ language.copy().verifyOtp }}
+      [disabled]="!canVerify() || isVerifying()"
+      [appTractorSubmit]="isVerifying()">
+      <span class="tractor-submit-label">{{ language.copy().verifyOtp }}</span>
     </button>
   </form>
 </app-auth-layout>
