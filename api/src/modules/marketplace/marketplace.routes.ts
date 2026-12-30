@@ -23,9 +23,7 @@ marketplaceRouter.get('/listings/:listingId/photos/:photoId', async (request, re
   try {
     const photo = await getMarketplacePhoto(request.params['listingId']!, request.params['photoId']!);
     response.type(photo.contentType).setHeader('Cache-Control', 'public, max-age=3600');
-    response.sendFile(photo.path, (error) => {
-      if (error) next(error);
-    });
+    response.send(photo.data);
   } catch (error) {
     next(error);
   }

@@ -38,7 +38,7 @@ const profileLimiter = rateLimit({
 });
 
 authRouter.post('/demo-session', async (request, response, next) => {
-  if (!config.demoAuthEnabled || config.environment === 'production') {
+  if (!config.demoAuthEnabled) {
     next(new HttpError(404, 'DEMO_AUTH_DISABLED', 'Demo sign-in is disabled.'));
     return;
   }
@@ -54,7 +54,7 @@ authRouter.post('/demo-session', async (request, response, next) => {
     });
     response.cookie(sessionCookie, token, {
       httpOnly: true,
-      secure: false,
+      secure: config.environment === 'production',
       sameSite: 'lax',
       path: '/api/v1',
       maxAge: sessionMaxAgeMs,

@@ -1,4 +1,4 @@
-import { mkdir } from 'node:fs/promises';
+import path from 'node:path';
 import cors from 'cors';
 import cookieParser from 'cookie-parser';
 import express from 'express';
@@ -16,22 +16,29 @@ import { marketplaceRouter } from './modules/marketplace/marketplace.routes.js';
 import { getApplicationOnline } from './modules/admin/admin-system.service.js';
 import { enforceApplicationAvailability } from './middleware/application-availability.js';
 
-await mkdir(config.uploadDirectory, { recursive: true });
-
 export const app = express();
+app.set('trust proxy', config.environment === 'production' ? 1 : false);
 app.disable('x-powered-by');
 app.use(requestContext);
-app.use(helmet());
 app.use(
-  cors({
-    origin(origin, callback) {
-      if (!origin || config.frontendOrigins.includes(origin)) {
-        callback(null, true);
-        return;
-      }
-      callback(new HttpError(403, 'ORIGIN_NOT_ALLOWED', 'This application origin is not allowed.'));
+  helmet({
+    contentSecurityPolicy: {
+      directives: {
+        'connect-src': ["'self'", 'https://photon.komoot.io', 'https://*.tile.openstreetmap.org'],
+        'img-src': ["'self'", 'data:', 'https://*.tile.openstreetmap.org'],
+      },
     },
-    credentials: true,
+  }),
+);
+app.use(
+  cors((request, callback) => {
+    const origin = request.get('origin');
+    const sameOrigin = origin === `${request.protocol}://${request.get('host')}`;
+    if (!origin || sameOrigin || config.frontendOrigins.includes(origin)) {
+      callback(null, { origin: origin || false, credentials: true });
+      return;
+    }
+    callback(new HttpError(403, 'ORIGIN_NOT_ALLOWED', 'This application origin is not allowed.'));
   }),
 );
 app.use(express.json({ limit: '64kb' }));
@@ -71,6 +78,21 @@ app.use('/api/v1/marketplace', marketplaceRouter);
 app.use('/api/v1/listings', listingRouter);
 app.use('/api/v1/admin', adminRouter);
 
+app.use('/api/v1', (_request, _response, next) => {
+  next(new HttpError(404, 'NOT_FOUND', 'The requested API resource was not found.'));
+});
+if (config.environment === 'production') {
+  app.use(express.static(config.frontendDirectory, { index: false }));
+  app.get('*', (request, response, next) => {
+    if (path.extname(request.path)) {
+      next(new HttpError(404, 'NOT_FOUND', 'The requested resource was not found.'));
+      return;
+    }
+    response.sendFile(path.join(config.frontendDirectory, 'index.html'), (error) => {
+      if (error) next(error);
+    });
+  });
+}
 app.use((_request, _response, next) => {
   next(new HttpError(404, 'NOT_FOUND', 'The requested API resource was not found.'));
 });

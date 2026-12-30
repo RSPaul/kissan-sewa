@@ -8,6 +8,7 @@
     "build": "tsc -p tsconfig.json",
     "start": "node dist/server.js",
     "db:migrate": "tsx src/migrate.ts",
+    "db:backfill-photos": "tsx src/backfill-photo-base64.ts",
     "test": "vitest run"
   },
   "dependencies": {

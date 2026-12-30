@@ -192,9 +192,7 @@ adminRouter.get(
         request.params['photoId']!,
       );
       response.type(photo.contentType).setHeader('Cache-Control', 'private, no-store');
-      response.sendFile(photo.path, (error) => {
-        if (error) next(error);
-      });
+      response.send(photo.data);
     } catch (error) {
       next(error);
     }

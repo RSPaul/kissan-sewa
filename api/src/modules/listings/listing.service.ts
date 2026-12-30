@@ -2,7 +2,7 @@ import { randomUUID } from 'node:crypto';
 import type { RowDataPacket } from 'mysql2';
 import { pool, inTransaction } from '../../database/pool.js';
 import { HttpError } from '../../errors/http-error.js';
-import { photoPath, promotePhotos, removePhotos } from './photo-storage.js';
+import { encodePhotos, photoPath, readLegacyPhoto, removePhotos } from './photo-storage.js';
 
 export interface ListingInput {
   equipmentType: string;
@@ -89,6 +89,27 @@ interface PhotoRow extends RowDataPacket {
   content_type: string;
   file_size_bytes: number;
   sort_order: number;
+}
+
+interface PhotoContentRow extends RowDataPacket {
+  storage_key: string | null;
+  image_base64: string | null;
+  content_type: string;
+}
+
+async function photoResponse(
+  row: PhotoContentRow,
+): Promise<{ data: Buffer; contentType: string }> {
+  if (row.image_base64 !== null) {
+    return { data: Buffer.from(row.image_base64, 'base64'), contentType: row.content_type };
+  }
+  if (row.storage_key !== null) {
+    return {
+      data: await readLegacyPhoto(row.storage_key),
+      contentType: row.content_type,
+    };
+  }
+  throw new HttpError(404, 'PHOTO_NOT_FOUND', 'This photo could not be found.');
 }
 
 const listingSelect = `
@@ -231,9 +252,9 @@ export async function listMarketplaceListings(
 export async function getMarketplacePhoto(
   listingId: string,
   photoId: string,
-): Promise<{ path: string; contentType: string }> {
-  const [rows] = await pool.execute<RowDataPacket[]>(
-    `SELECT p.storage_key, p.content_type
+): Promise<{ data: Buffer; contentType: string }> {
+  const [rows] = await pool.execute<PhotoContentRow[]>(
+    `SELECT p.storage_key, p.image_base64, p.content_type
      FROM equipment_photos p
      JOIN equipment_listings e ON e.id = p.equipment_id
      JOIN users u ON u.id = e.owner_user_id
@@ -242,10 +263,7 @@ export async function getMarketplacePhoto(
     [photoId, listingId],
   );
   if (!rows[0]) throw new HttpError(404, 'PHOTO_NOT_FOUND', 'This photo could not be found.');
-  return {
-    path: photoPath(String(rows[0]['storage_key'])),
-    contentType: String(rows[0]['content_type']),
-  };
+  return photoResponse(rows[0]);
 }
 
 export async function getOwnerListing(ownerId: string, listingId: string): Promise<EquipmentListing> {
@@ -283,111 +301,111 @@ export async function saveOwnerListing(
   files: Express.Multer.File[],
   listingId?: string,
 ): Promise<EquipmentListing> {
-  const promoted = await promotePhotos(files);
+  const photosToStore = encodePhotos(files);
   const id = listingId ?? randomUUID();
-  try {
-    const category = await categoryFor(input.equipmentType);
+  const category = await categoryFor(input.equipmentType);
 
-    await inTransaction(async (connection) => {
-      if (listingId) {
-        const [rows] = await connection.execute<RowDataPacket[]>(
-          'SELECT status FROM equipment_listings WHERE id = ? AND owner_user_id = ? FOR UPDATE',
-          [listingId, ownerId],
-        );
-        const status = rows[0]?.['status'];
-        if (!status) throw new HttpError(404, 'LISTING_NOT_FOUND', 'This listing could not be found.');
-        if (!['draft', 'changes_requested'].includes(String(status))) {
-          throw new HttpError(409, 'LISTING_NOT_EDITABLE', 'Only drafts or listings requiring changes can be edited.');
-        }
-        const [photoCounts] = await connection.execute<RowDataPacket[]>(
-          'SELECT COUNT(*) AS photo_count FROM equipment_photos WHERE equipment_id = ?',
-          [listingId],
-        );
-        if (Number(photoCounts[0]?.['photo_count'] ?? 0) + promoted.length > 3) {
-          throw new HttpError(400, 'TOO_MANY_PHOTOS', 'A listing can have no more than three photos.');
-        }
-
-        await connection.execute(
-          `UPDATE equipment_listings SET category_id = ?, equipment_type_label = ?, village_name = ?,
-           title = ?, description = ?, availability_note = ?, latitude = ?, longitude = ?,
-           review_reason = NULL WHERE id = ?`,
-          [
-            category.id,
-            input.equipmentType,
-            input.village,
-            input.equipmentName,
-            input.description,
-            input.availabilityNote,
-            input.latitude,
-            input.longitude,
-            listingId,
-          ],
-        );
-      } else {
-        await connection.execute(
-          `INSERT INTO equipment_listings
-           (id, owner_user_id, category_id, equipment_type_label, village_name, title, description,
-            availability_note, latitude, longitude)
-           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-          [
-            id,
-            ownerId,
-            category.id,
-            input.equipmentType,
-            input.village,
-            input.equipmentName,
-            input.description,
-            input.availabilityNote,
-            input.latitude,
-            input.longitude,
-          ],
+  await inTransaction(async (connection) => {
+    if (listingId) {
+      const [rows] = await connection.execute<RowDataPacket[]>(
+        'SELECT status FROM equipment_listings WHERE id = ? AND owner_user_id = ? FOR UPDATE',
+        [listingId, ownerId],
+      );
+      const status = rows[0]?.['status'];
+      if (!status) throw new HttpError(404, 'LISTING_NOT_FOUND', 'This listing could not be found.');
+      if (!['draft', 'changes_requested'].includes(String(status))) {
+        throw new HttpError(
+          409,
+          'LISTING_NOT_EDITABLE',
+          'Only drafts or listings requiring changes can be edited.',
         );
       }
-
-      if (category.code === 'tractor') {
-        await connection.execute(
-          `INSERT INTO tractor_details (equipment_id, make, model, model_year, horsepower)
-           VALUES (?, ?, NULL, ?, ?)
-           ON DUPLICATE KEY UPDATE make = VALUES(make), model_year = VALUES(model_year), horsepower = VALUES(horsepower)`,
-          [id, input.brandModel || null, input.year, input.horsepower],
-        );
-      } else {
-        await connection.execute('DELETE FROM tractor_details WHERE equipment_id = ?', [id]);
+      const [photoCounts] = await connection.execute<RowDataPacket[]>(
+        'SELECT COUNT(*) AS photo_count FROM equipment_photos WHERE equipment_id = ?',
+        [listingId],
+      );
+      if (Number(photoCounts[0]?.['photo_count'] ?? 0) + photosToStore.length > 3) {
+        throw new HttpError(400, 'TOO_MANY_PHOTOS', 'A listing can have no more than three photos.');
       }
 
       await connection.execute(
-        `UPDATE equipment_rates SET is_active = FALSE, effective_to_utc = UTC_TIMESTAMP(3)
-         WHERE equipment_id = ? AND is_active = TRUE`,
-        [id],
+        `UPDATE equipment_listings SET category_id = ?, equipment_type_label = ?, village_name = ?,
+         title = ?, description = ?, availability_note = ?, latitude = ?, longitude = ?,
+         review_reason = NULL WHERE id = ?`,
+        [
+          category.id,
+          input.equipmentType,
+          input.village,
+          input.equipmentName,
+          input.description,
+          input.availabilityNote,
+          input.latitude,
+          input.longitude,
+          listingId,
+        ],
       );
+    } else {
       await connection.execute(
-        'INSERT INTO equipment_rates (equipment_id, hourly_rate, minimum_hours) VALUES (?, ?, ?)',
-        [id, input.hourlyRate, input.minimumHours],
+        `INSERT INTO equipment_listings
+         (id, owner_user_id, category_id, equipment_type_label, village_name, title, description,
+          availability_note, latitude, longitude)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+        [
+          id,
+          ownerId,
+          category.id,
+          input.equipmentType,
+          input.village,
+          input.equipmentName,
+          input.description,
+          input.availabilityNote,
+          input.latitude,
+          input.longitude,
+        ],
       );
-      await connection.execute(
-        `INSERT INTO equipment_capabilities
-           (equipment_id, with_driver_available, self_drive_available, owner_delivery_available, renter_pickup_available)
-         VALUES (?, ?, ?, ?, ?)
-         ON DUPLICATE KEY UPDATE
-           with_driver_available = VALUES(with_driver_available),
-           self_drive_available = VALUES(self_drive_available),
-           owner_delivery_available = VALUES(owner_delivery_available),
-           renter_pickup_available = VALUES(renter_pickup_available)`,
-        [id, input.withDriver, input.selfDrive, input.delivery, input.pickup],
-      );
+    }
 
-      for (const [index, photo] of promoted.entries()) {
-        await connection.execute(
-          `INSERT INTO equipment_photos (id, equipment_id, storage_key, content_type, file_size_bytes, sort_order)
-           VALUES (?, ?, ?, ?, ?, ?)`,
-          [randomUUID(), id, photo.storageKey, photo.contentType, photo.fileSizeBytes, index],
-        );
-      }
-    });
-  } catch (error) {
-    await removePhotos(promoted.map((photo) => photoPath(photo.storageKey)));
-    throw error;
-  }
+    if (category.code === 'tractor') {
+      await connection.execute(
+        `INSERT INTO tractor_details (equipment_id, make, model, model_year, horsepower)
+         VALUES (?, ?, NULL, ?, ?)
+         ON DUPLICATE KEY UPDATE make = VALUES(make), model_year = VALUES(model_year), horsepower = VALUES(horsepower)`,
+        [id, input.brandModel || null, input.year, input.horsepower],
+      );
+    } else {
+      await connection.execute('DELETE FROM tractor_details WHERE equipment_id = ?', [id]);
+    }
+
+    await connection.execute(
+      `UPDATE equipment_rates SET is_active = FALSE, effective_to_utc = UTC_TIMESTAMP(3)
+       WHERE equipment_id = ? AND is_active = TRUE`,
+      [id],
+    );
+    await connection.execute(
+      'INSERT INTO equipment_rates (equipment_id, hourly_rate, minimum_hours) VALUES (?, ?, ?)',
+      [id, input.hourlyRate, input.minimumHours],
+    );
+    await connection.execute(
+      `INSERT INTO equipment_capabilities
+         (equipment_id, with_driver_available, self_drive_available, owner_delivery_available, renter_pickup_available)
+       VALUES (?, ?, ?, ?, ?)
+       ON DUPLICATE KEY UPDATE
+         with_driver_available = VALUES(with_driver_available),
+         self_drive_available = VALUES(self_drive_available),
+         owner_delivery_available = VALUES(owner_delivery_available),
+         renter_pickup_available = VALUES(renter_pickup_available)`,
+      [id, input.withDriver, input.selfDrive, input.delivery, input.pickup],
+    );
+
+    for (const [index, photo] of photosToStore.entries()) {
+      await connection.execute(
+        `INSERT INTO equipment_photos
+           (id, equipment_id, storage_key, image_base64, content_type, file_size_bytes, sort_order)
+         VALUES (?, ?, NULL, ?, ?, ?, ?)`,
+        [randomUUID(), id, photo.base64Data, photo.contentType, photo.fileSizeBytes, index],
+      );
+    }
+  });
   return getOwnerListing(ownerId, id);
 }
 
@@ -460,7 +478,7 @@ export async function deleteOwnerListing(ownerId: string, listingId: string): Pr
 }
 
 export async function deleteOwnerPhoto(ownerId: string, listingId: string, photoId: string): Promise<void> {
-  const storageKey = await inTransaction(async (connection) => {
+  const legacyStorageKey = await inTransaction(async (connection) => {
     const [rows] = await connection.execute<RowDataPacket[]>(
       `SELECT e.status, p.storage_key FROM equipment_listings e
        JOIN equipment_photos p ON p.equipment_id = e.id
@@ -472,36 +490,33 @@ export async function deleteOwnerPhoto(ownerId: string, listingId: string, photo
       throw new HttpError(409, 'LISTING_NOT_EDITABLE', 'Photos can only be removed from editable listings.');
     }
     await connection.execute('DELETE FROM equipment_photos WHERE id = ?', [photoId]);
-    return String(rows[0]['storage_key']);
+    return typeof rows[0]['storage_key'] === 'string' ? String(rows[0]['storage_key']) : null;
   });
-  await removePhotos([photoPath(storageKey)]);
+  if (legacyStorageKey) await removePhotos([photoPath(legacyStorageKey)]);
 }
 
 export async function getOwnerPhoto(
   ownerId: string,
   listingId: string,
   photoId: string,
-): Promise<{ path: string; contentType: string }> {
-  const [rows] = await pool.execute<RowDataPacket[]>(
-    `SELECT p.storage_key, p.content_type
+): Promise<{ data: Buffer; contentType: string }> {
+  const [rows] = await pool.execute<PhotoContentRow[]>(
+    `SELECT p.storage_key, p.image_base64, p.content_type
      FROM equipment_photos p
      JOIN equipment_listings e ON e.id = p.equipment_id
      WHERE p.id = ? AND e.id = ? AND e.owner_user_id = ? LIMIT 1`,
     [photoId, listingId, ownerId],
   );
   if (!rows[0]) throw new HttpError(404, 'PHOTO_NOT_FOUND', 'This photo could not be found.');
-  return {
-    path: photoPath(String(rows[0]['storage_key'])),
-    contentType: String(rows[0]['content_type']),
-  };
+  return photoResponse(rows[0]);
 }
 
 export async function getAdminListingPhoto(
   listingId: string,
   photoId: string,
-): Promise<{ path: string; contentType: string }> {
-  const [rows] = await pool.execute<RowDataPacket[]>(
-    `SELECT p.storage_key, p.content_type
+): Promise<{ data: Buffer; contentType: string }> {
+  const [rows] = await pool.execute<PhotoContentRow[]>(
+    `SELECT p.storage_key, p.image_base64, p.content_type
      FROM equipment_photos p
      JOIN equipment_listings e ON e.id = p.equipment_id
      WHERE p.id = ? AND e.id = ? AND e.status IN ('pending_review', 'verified')
@@ -509,10 +524,7 @@ export async function getAdminListingPhoto(
     [photoId, listingId],
   );
   if (!rows[0]) throw new HttpError(404, 'PHOTO_NOT_FOUND', 'This photo could not be found.');
-  return {
-    path: photoPath(String(rows[0]['storage_key'])),
-    contentType: String(rows[0]['content_type']),
-  };
+  return photoResponse(rows[0]);
 }
 
 export async function reviewListing(

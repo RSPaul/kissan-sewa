@@ -12,6 +12,12 @@ const connection = await mysql.createConnection({
   password: config.database.password,
   allowPublicKeyRetrieval: config.database.allowPublicKeyRetrieval,
   database: config.database.name,
+  ssl: config.database.ssl
+    ? {
+        rejectUnauthorized: true,
+        ...(config.database.sslCa ? { ca: config.database.sslCa } : {}),
+      }
+    : undefined,
   multipleStatements: true,
   charset: 'utf8mb4',
 });

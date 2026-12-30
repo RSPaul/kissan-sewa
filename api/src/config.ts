@@ -1,16 +1,19 @@
 import 'dotenv/config';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { z } from 'zod';
 
 const environmentSchema = z.object({
   NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
   PORT: z.coerce.number().int().min(1).max(65535).default(3000),
-  FRONTEND_ORIGINS: z.string().default('http://localhost:4200,http://127.0.0.1:4200'),
+  FRONTEND_ORIGINS: z.string().optional(),
   DATABASE_HOST: z.string().min(1),
   DATABASE_PORT: z.coerce.number().int().min(1).max(65535).default(3306),
   DATABASE_NAME: z.string().min(1),
   DATABASE_USER: z.string().min(1),
   DATABASE_PASSWORD: z.string(),
+  DATABASE_SSL: z.enum(['true', 'false']).default('false'),
+  DATABASE_SSL_CA: z.string().optional(),
   DATABASE_ALLOW_PUBLIC_KEY_RETRIEVAL: z.enum(['true', 'false']).default('false'),
   DATABASE_CONNECTION_LIMIT: z.coerce.number().int().min(1).max(100).default(10),
   JWT_SECRET: z.string().min(32),
@@ -33,10 +36,6 @@ if (!parsed.success) {
   throw new Error(`Invalid API configuration: ${parsed.error.issues.map((issue) => issue.path.join('.')).join(', ')}`);
 }
 
-if (parsed.data.DEMO_AUTH_ENABLED === 'true' && parsed.data.NODE_ENV === 'production') {
-  throw new Error('DEMO_AUTH_ENABLED cannot be enabled in production.');
-}
-
 if (
   parsed.data.DATABASE_ALLOW_PUBLIC_KEY_RETRIEVAL === 'true' &&
   (parsed.data.NODE_ENV === 'production' ||
@@ -48,13 +47,27 @@ if (
 export const config = {
   environment: parsed.data.NODE_ENV,
   port: parsed.data.PORT,
-  frontendOrigins: parsed.data.FRONTEND_ORIGINS.split(',').map((origin) => origin.trim()).filter(Boolean),
+  frontendOrigins: (
+    parsed.data.FRONTEND_ORIGINS ??
+    (parsed.data.NODE_ENV === 'production'
+      ? ''
+      : 'http://localhost:4200,http://127.0.0.1:4200')
+  )
+    .split(',')
+    .map((origin) => origin.trim())
+    .filter(Boolean),
+  frontendDirectory: path.resolve(
+    path.dirname(fileURLToPath(import.meta.url)),
+    '../../dist/kissan-sewa/browser',
+  ),
   database: {
     host: parsed.data.DATABASE_HOST,
     port: parsed.data.DATABASE_PORT,
     name: parsed.data.DATABASE_NAME,
     user: parsed.data.DATABASE_USER,
     password: parsed.data.DATABASE_PASSWORD,
+    ssl: parsed.data.DATABASE_SSL === 'true',
+    sslCa: parsed.data.DATABASE_SSL_CA || null,
     allowPublicKeyRetrieval: parsed.data.DATABASE_ALLOW_PUBLIC_KEY_RETRIEVAL === 'true',
     connectionLimit: parsed.data.DATABASE_CONNECTION_LIMIT,
   },

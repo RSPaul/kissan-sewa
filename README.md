@@ -47,9 +47,9 @@ The API listens on `http://127.0.0.1:3000`; Angular proxies `/api` requests to i
 
 ## Authentication and listing behavior
 
-No SMS OTP provider is configured. The frontend accepts any six-digit OTP, then calls the development-only demo-session endpoint. That endpoint creates/loads a MySQL user and issues an HTTP-only session cookie. It is disabled in production and must be replaced with real OTP verification before deployment.
+No SMS OTP provider is configured. The frontend accepts any six-digit OTP, then calls the demo-session endpoint. That endpoint creates/loads a MySQL user and issues an HTTP-only session cookie. The Render Blueprint enables this demo flow to support a demo deployment; use only fabricated data because any visitor can sign in as any phone number. Disable it and implement real OTP verification before using real user data.
 
-After login, every account can choose to hire or list equipment. Listing CRUD, draft persistence, review submission, and photo upload use the API and MySQL. Photos are compressed by the browser and stored in the local `api/uploads` directory for development; use private object storage for deployment. New submissions are `pending_review`; only an account with the `listings.review` permission can approve them and change the status to `verified`.
+After login, every account can choose to hire or list equipment. Listing CRUD, draft persistence, review submission, and photo upload use the API and MySQL. Photos are stored as Base64 in MySQL; this keeps uploads available across Render deploys without a persistent disk or object-storage service, but increases database storage and backup requirements. New submissions are `pending_review`; only an account with the `listings.review` permission can approve them and change the status to `verified`.
 
 The migration creates the broader marketplace schema for profiles, villages, equipment, availability, bookings, price snapshots, payments, refunds, payouts, notifications, verification records, disputes, reviews, permissions, and audit history. Only demo authentication and equipment listing endpoints are implemented so far; booking and payment endpoints are future work.
 
@@ -72,3 +72,11 @@ SELECT id, 'listings.review' FROM users WHERE phone_number = 'your-10-digit-phon
 ```
 
 This direct grant is for local development only and is not audit-logged. Production needs a separate audited admin bootstrap and OTP provider.
+
+## Deploy to Render
+
+The repository includes a Render Blueprint in `render.yaml` for one web service serving both the Angular app and Express API. Connect the repository in Render, provide the external MySQL connection values when prompted, and deploy. The build compiles both apps; each service start applies pending SQL migrations before listening on Render's `PORT`. The health check uses `/api/v1/health/ready`.
+
+Use a MySQL 8.0.16+ database with a user allowed to create/alter tables for migrations. TLS is enabled by default in the Blueprint; set `DATABASE_SSL=false` if the database provider does not support TLS, or provide its CA certificate through `DATABASE_SSL_CA` when required. Never add database credentials or certificates to the repository. Optionally set `ADMIN_EMAIL` and `ADMIN_PASSWORD` as Render environment variables to provision the configured admin account.
+
+Before deploying an existing installation with disk-based photos, apply the migrations while the existing photo files are still accessible, then run `npm --prefix api run db:backfill-photos` with the same database configuration and `UPLOAD_DIRECTORY` pointing at those files. The command copies each legacy image into MySQL and removes its file only after the database update succeeds. Verify the backfill before moving the database to Render; legacy files are not included in a database export.

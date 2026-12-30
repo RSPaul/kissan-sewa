@@ -8,6 +8,12 @@ export const pool: Pool = mysql.createPool({
   password: config.database.password,
   allowPublicKeyRetrieval: config.database.allowPublicKeyRetrieval,
   database: config.database.name,
+  ssl: config.database.ssl
+    ? {
+        rejectUnauthorized: true,
+        ...(config.database.sslCa ? { ca: config.database.sslCa } : {}),
+      }
+    : undefined,
   connectionLimit: config.database.connectionLimit,
   charset: 'utf8mb4',
   timezone: 'Z',

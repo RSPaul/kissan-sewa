@@ -58,6 +58,13 @@ describe('API application', () => {
     expect(marketplaceListings).toHaveBeenCalledWith(100, 0);
   });
 
+  it('returns a JSON 404 for an unknown API route', async () => {
+    const response = await request(app).get('/api/v1/not-a-route');
+
+    expect(response.status).toBe(404);
+    expect(response.body.error.code).toBe('NOT_FOUND');
+  });
+
   it('requires an owner session to update a listing map location', async () => {
     const response = await request(app)
       .put('/api/v1/listings/listing-id/location')

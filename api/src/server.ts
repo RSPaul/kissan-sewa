@@ -7,8 +7,8 @@ if (config.admin) {
   await provisionConfiguredAdmin(config.admin.email, config.admin.password);
 }
 
-const server = app.listen(config.port, '127.0.0.1', () => {
-  console.log(`Kissan Sewa API listening on http://127.0.0.1:${config.port}`);
+const server = app.listen(config.port, '0.0.0.0', () => {
+  console.log(`Kissan Sewa API listening on port ${config.port}`);
 });
 
 async function shutdown(signal: string): Promise<void> {
