@@ -81,6 +81,47 @@ export interface EquipmentListing
   ownerPhoneNumber?: string | null;
 }
 
+export type BookingStatus =
+  | 'requested'
+  | 'confirmed'
+  | 'rejected'
+  | 'cancelled'
+  | 'in_progress'
+  | 'completed'
+  | 'disputed'
+  | 'refund_pending'
+  | 'refunded'
+  | 'expired'
+  | 'accepted_awaiting_payment'
+  | 'draft';
+
+export interface Booking {
+  id: string;
+  bookingReference: string;
+  equipmentId: string;
+  equipmentName: string;
+  village: string;
+  renterName: string | null;
+  ownerName: string | null;
+  startAt: string;
+  endAt: string;
+  requestedHours: number;
+  estimatedTotal: number;
+  currencyCode: string;
+  driverMode: 'with_driver' | 'self_drive';
+  fulfilmentMode: 'owner_delivery' | 'renter_pickup';
+  status: BookingStatus;
+  createdAt: string;
+}
+
+export interface CreateBookingRequest {
+  equipmentId: string;
+  startAt: string;
+  endAt: string;
+  driverMode: 'with_driver' | 'self_drive';
+  fulfilmentMode: 'owner_delivery' | 'renter_pickup';
+}
+
 interface ApiEnvelope<T> {
   data: T;
 }
@@ -182,6 +223,42 @@ export class MarketplaceApiService {
     return this.http
       .get<ApiEnvelope<{ listings: EquipmentListing[] }>>(`${this.apiUrl}/listings/mine`)
       .pipe(map((response) => response.data.listings));
+  }
+
+  listMyBookings(): Observable<Booking[]> {
+    return this.http
+      .get<ApiEnvelope<{ bookings: Booking[] }>>(`${this.apiUrl}/bookings/mine`)
+      .pipe(map((response) => response.data.bookings));
+  }
+
+  listOwnerBookingRequests(): Observable<Booking[]> {
+    return this.http
+      .get<ApiEnvelope<{ bookings: Booking[] }>>(`${this.apiUrl}/bookings/owner`)
+      .pipe(map((response) => response.data.bookings));
+  }
+
+  createBooking(input: CreateBookingRequest): Observable<Booking> {
+    return this.http
+      .post<ApiEnvelope<{ booking: Booking }>>(`${this.apiUrl}/bookings`, input)
+      .pipe(map((response) => response.data.booking));
+  }
+
+  decideBooking(id: string, decision: 'approve' | 'reject'): Observable<Booking> {
+    return this.http
+      .patch<ApiEnvelope<{ booking: Booking }>>(
+        `${this.apiUrl}/bookings/${encodeURIComponent(id)}/decision`,
+        { decision },
+      )
+      .pipe(map((response) => response.data.booking));
+  }
+
+  cancelBooking(id: string): Observable<Booking> {
+    return this.http
+      .post<ApiEnvelope<{ booking: Booking }>>(
+        `${this.apiUrl}/bookings/${encodeURIComponent(id)}/cancel`,
+        {},
+      )
+      .pipe(map((response) => response.data.booking));
   }
 
   listMarketplaceEquipment(): Observable<EquipmentListing[]> {

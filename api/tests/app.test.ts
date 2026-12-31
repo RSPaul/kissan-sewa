@@ -74,6 +74,32 @@ describe('API application', () => {
     expect(response.body.error.code).toBe('AUTHENTICATION_REQUIRED');
   });
 
+  it('requires a signed-in user for renter and owner booking routes', async () => {
+    const mine = await request(app).get('/api/v1/bookings/mine');
+    const owner = await request(app).get('/api/v1/bookings/owner');
+    const create = await request(app).post('/api/v1/bookings').send({});
+
+    expect(mine.status).toBe(401);
+    expect(mine.body.error.code).toBe('AUTHENTICATION_REQUIRED');
+    expect(owner.status).toBe(401);
+    expect(owner.body.error.code).toBe('AUTHENTICATION_REQUIRED');
+    expect(create.status).toBe(401);
+    expect(create.body.error.code).toBe('AUTHENTICATION_REQUIRED');
+  });
+
+  it('requires a signed-in user to access the renter and owner booking endpoints', async () => {
+    const mineResponse = await request(app).get('/api/v1/bookings/mine');
+    const ownerResponse = await request(app).get('/api/v1/bookings/owner');
+    const createResponse = await request(app).post('/api/v1/bookings').send({});
+
+    expect(mineResponse.status).toBe(401);
+    expect(mineResponse.body.error.code).toBe('AUTHENTICATION_REQUIRED');
+    expect(ownerResponse.status).toBe(401);
+    expect(ownerResponse.body.error.code).toBe('AUTHENTICATION_REQUIRED');
+    expect(createResponse.status).toBe(401);
+    expect(createResponse.body.error.code).toBe('AUTHENTICATION_REQUIRED');
+  });
+
   it('requires an authenticated user to update their name', async () => {
     const response = await request(app)
       .patch('/api/v1/auth/me/name')

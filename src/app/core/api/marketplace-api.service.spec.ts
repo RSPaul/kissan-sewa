@@ -98,6 +98,61 @@ describe('MarketplaceApiService', () => {
     expect(loadedCount).toBe(101);
   });
 
+  it('creates a booking request and loads renter and owner booking lists', () => {
+    const booking = {
+      id: 'booking-id',
+      bookingReference: 'BOOKINGREF',
+      equipmentId: 'equipment-id',
+      equipmentName: 'Farm tractor',
+      village: 'Sample village',
+      renterName: 'Aman Singh',
+      ownerName: 'Harjit Singh',
+      startAt: '2027-01-02T04:30:00.000Z',
+      endAt: '2027-01-02T06:30:00.000Z',
+      requestedHours: 2,
+      estimatedTotal: 1800,
+      currencyCode: 'INR',
+      driverMode: 'with_driver' as const,
+      fulfilmentMode: 'renter_pickup' as const,
+      status: 'requested' as const,
+      createdAt: '2026-12-30T16:00:00.000Z',
+    };
+
+    service
+      .createBooking({
+        equipmentId: booking.equipmentId,
+        startAt: booking.startAt,
+        endAt: booking.endAt,
+        driverMode: booking.driverMode,
+        fulfilmentMode: booking.fulfilmentMode,
+      })
+      .subscribe((result) => expect(result).toEqual(booking));
+    const create = http.expectOne('/api/v1/bookings');
+    expect(create.request.method).toBe('POST');
+    create.flush({ data: { booking } });
+
+    service.listMyBookings().subscribe((result) => expect(result).toEqual([booking]));
+    const mine = http.expectOne('/api/v1/bookings/mine');
+    expect(mine.request.method).toBe('GET');
+    mine.flush({ data: { bookings: [booking] } });
+
+    service.listOwnerBookingRequests().subscribe((result) => expect(result).toEqual([booking]));
+    const owner = http.expectOne('/api/v1/bookings/owner');
+    expect(owner.request.method).toBe('GET');
+    owner.flush({ data: { bookings: [booking] } });
+
+    service.decideBooking(booking.id, 'approve').subscribe();
+    const decision = http.expectOne('/api/v1/bookings/booking-id/decision');
+    expect(decision.request.method).toBe('PATCH');
+    expect(decision.request.body).toEqual({ decision: 'approve' });
+    decision.flush({ data: { booking: { ...booking, status: 'confirmed' } } });
+
+    service.cancelBooking(booking.id).subscribe();
+    const cancel = http.expectOne('/api/v1/bookings/booking-id/cancel');
+    expect(cancel.request.method).toBe('POST');
+    cancel.flush({ data: { booking: { ...booking, status: 'cancelled' } } });
+  });
+
   it('updates an equipment listing map location', () => {
     service
       .updateEquipmentLocation('listing-id', { latitude: 30.9, longitude: 76.8 })

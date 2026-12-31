@@ -220,6 +220,79 @@ paths:
           description: Review decision recorded
         '403':
           description: listings.review permission required
+  /bookings/mine:
+    get:
+      summary: List bookings requested by the current user
+      responses:
+        '200':
+          description: Renter booking requests
+  /bookings/owner:
+    get:
+      summary: List booking requests for the current user's equipment
+      responses:
+        '200':
+          description: Incoming owner requests
+  /bookings:
+    post:
+      summary: Request a booking for verified equipment
+      description: Creates a pending request; the owner must approve it. No payment is collected.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [equipmentId, startAt, endAt, driverMode, fulfilmentMode]
+              properties:
+                equipmentId:
+                  type: string
+                  format: uuid
+                startAt:
+                  type: string
+                  format: date-time
+                endAt:
+                  type: string
+                  format: date-time
+                driverMode:
+                  type: string
+                  enum: [with_driver, self_drive]
+                fulfilmentMode:
+                  type: string
+                  enum: [owner_delivery, renter_pickup]
+      responses:
+        '201':
+          description: Booking request created
+        '409':
+          description: Equipment is unavailable for the requested period
+  /bookings/{bookingId}/decision:
+    patch:
+      summary: Approve or reject an incoming booking request
+      parameters:
+        - $ref: '#/components/parameters/bookingId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [decision]
+              properties:
+                decision:
+                  type: string
+                  enum: [approve, reject]
+      responses:
+        '200':
+          description: Booking request updated
+        '409':
+          description: Request already handled or equipment no longer available
+  /bookings/{bookingId}/cancel:
+    post:
+      summary: Cancel the current user's pending booking request
+      parameters:
+        - $ref: '#/components/parameters/bookingId'
+      responses:
+        '200':
+          description: Booking request cancelled
 components:
   securitySchemes:
     sessionCookie:
@@ -230,6 +303,13 @@ components:
     listingId:
       in: path
       name: listingId
+      required: true
+      schema:
+        type: string
+        format: uuid
+    bookingId:
+      in: path
+      name: bookingId
       required: true
       schema:
         type: string

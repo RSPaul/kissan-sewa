@@ -13,6 +13,7 @@ import { authRouter } from './modules/auth/auth.routes.js';
 import { listingRouter } from './modules/listings/listing.routes.js';
 import { adminRouter } from './modules/admin/admin.routes.js';
 import { marketplaceRouter } from './modules/marketplace/marketplace.routes.js';
+import { bookingRouter } from './modules/bookings/booking.routes.js';
 import { getApplicationOnline } from './modules/admin/admin-system.service.js';
 import { enforceApplicationAvailability } from './middleware/application-availability.js';
 
@@ -75,6 +76,7 @@ const demoAuthLimiter = rateLimit({
 app.use('/api/v1/auth/demo-session', demoAuthLimiter);
 app.use('/api/v1/auth', authRouter);
 app.use('/api/v1/marketplace', marketplaceRouter);
+app.use('/api/v1/bookings', bookingRouter);
 app.use('/api/v1/listings', listingRouter);
 app.use('/api/v1/admin', adminRouter);
 

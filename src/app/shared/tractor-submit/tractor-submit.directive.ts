@@ -63,7 +63,7 @@ export class TractorSubmitDirective implements OnDestroy {
     this.clickTimer = setTimeout(() => {
       this.clickAnimation = false;
       this.clickTimer = undefined;
-    }, 700);
+    }, 1_100);
   }
 
   ngOnDestroy(): void {

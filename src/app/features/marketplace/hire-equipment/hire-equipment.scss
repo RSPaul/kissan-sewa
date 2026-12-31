@@ -170,8 +170,9 @@ h1 {
 }
 
 .result-card {
-  display: flex;
-  align-items: flex-start;
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr);
+  align-items: start;
   gap: 12px;
   padding: 12px;
   scroll-margin: 16px;
@@ -186,7 +187,6 @@ h1 {
 .listing-photo {
   width: 76px;
   height: 76px;
-  flex: 0 0 76px;
   border-radius: 12px;
   object-fit: cover;
   background: var(--ks-soft);
@@ -201,7 +201,6 @@ h1 {
 
 .listing-details {
   min-width: 0;
-  flex: 1;
 }
 
 .listing-details h3 {
@@ -243,6 +242,93 @@ h1 {
   margin-top: 8px;
   color: #805912;
   font-size: .76rem;
+}
+
+.booking-open,
+.booking-close {
+  min-height: 38px;
+  margin-top: 8px;
+  padding: 7px 11px;
+  border: 1px solid #c9d8cd;
+  border-radius: 10px;
+  color: var(--ks-forest);
+  background: #f5faf6;
+  font: inherit;
+  font-size: .8rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.booking-form {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: 11px;
+  width: 100%;
+  margin-top: 12px;
+  padding: 12px;
+  border: 1px solid var(--ks-border);
+  border-radius: 13px;
+  background: #f8fbf8;
+}
+
+.booking-form label {
+  display: grid;
+  gap: 5px;
+  color: var(--ks-forest);
+  font-size: .76rem;
+  font-weight: 700;
+}
+
+.booking-form input,
+.booking-form select {
+  width: 100%;
+  min-width: 0;
+  min-height: 42px;
+  padding: 8px;
+  border: 1px solid var(--ks-border);
+  border-radius: 9px;
+  color: var(--ks-ink);
+  background: #fff;
+  font: inherit;
+  font-size: 16px;
+}
+
+.booking-note,
+.booking-minimum {
+  margin: 0;
+  color: var(--ks-secondary);
+  font-size: .76rem;
+  line-height: 1.45;
+}
+
+.booking-error {
+  margin: 0;
+  color: #a4261a;
+  font-size: .8rem;
+  line-height: 1.4;
+}
+
+.booking-sign-in {
+  color: var(--ks-action);
+  font-size: .82rem;
+  font-weight: 700;
+}
+
+.booking-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.booking-submit {
+  width: auto;
+  min-height: 42px;
+  padding: 8px 13px;
+}
+
+.booking-close {
+  margin-top: 0;
 }
 
 .page-error,

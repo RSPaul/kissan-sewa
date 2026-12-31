@@ -9,11 +9,17 @@ import {
   inject,
   signal,
 } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import * as L from 'leaflet/dist/leaflet-src.esm.js';
-import { EquipmentListing, MarketplaceApiService } from '../../../core/api/marketplace-api.service';
+import { HttpErrorResponse } from '@angular/common/http';
+import {
+  CreateBookingRequest,
+  EquipmentListing,
+  MarketplaceApiService,
+} from '../../../core/api/marketplace-api.service';
 import { LanguageService } from '../../../shared/language';
 import { DEFAULT_MARKETPLACE_CENTER } from '../../../shared/map-location';
+import { TractorSubmitDirective } from '../../../shared/tractor-submit/tractor-submit.directive';
 
 interface ListingGroup {
   latitude: number;
@@ -86,7 +92,7 @@ export function filterEquipmentListings(
 
 @Component({
   selector: 'app-hire-equipment',
-  imports: [RouterLink],
+  imports: [RouterLink, TractorSubmitDirective],
   templateUrl: './hire-equipment.html',
   styleUrl: './hire-equipment.scss',
 })
@@ -103,6 +109,16 @@ export class HireEquipment implements AfterViewInit, OnDestroy, OnInit {
   protected readonly radiusKm = signal<number | null>(20);
   protected readonly locationStatus = signal<'locating' | 'available' | 'unavailable'>('locating');
   protected readonly userLocation = signal<Coordinates | null>(null);
+  protected readonly bookingListingId = signal('');
+  protected readonly bookingStartAt = signal('');
+  protected readonly bookingEndAt = signal('');
+  protected readonly bookingDriverMode = signal<CreateBookingRequest['driverMode']>('with_driver');
+  protected readonly bookingFulfilmentMode =
+    signal<CreateBookingRequest['fulfilmentMode']>('owner_delivery');
+  protected readonly bookingSubmitting = signal(false);
+  protected readonly bookingError = signal('');
+  protected readonly bookingRequiresSignIn = signal(false);
+  protected readonly minimumBookingTime = this.toLocalDateTime(new Date());
   protected readonly filteredListings = computed(() => {
     if (this.locationStatus() === 'locating') return [];
     return filterEquipmentListings(
@@ -114,6 +130,7 @@ export class HireEquipment implements AfterViewInit, OnDestroy, OnInit {
   });
   protected readonly radiusOptions = [20, 50, 100, 250];
   private readonly api = inject(MarketplaceApiService);
+  private readonly router = inject(Router);
   private map?: L.Map;
   private readonly markers = new Map<string, L.Marker>();
   private userMarker?: L.CircleMarker;
@@ -223,6 +240,97 @@ export class HireEquipment implements AfterViewInit, OnDestroy, OnInit {
     if (!marker || !this.map) return;
     this.map.setView(marker.getLatLng(), Math.max(this.map.getZoom(), 14), { animate: true });
     marker.openPopup();
+  }
+
+  protected openBookingForm(listing: EquipmentListing): void {
+    this.bookingListingId.set(listing.id);
+    this.bookingStartAt.set('');
+    this.bookingEndAt.set('');
+    this.bookingDriverMode.set(listing.withDriver ? 'with_driver' : 'self_drive');
+    this.bookingFulfilmentMode.set(listing.delivery ? 'owner_delivery' : 'renter_pickup');
+    this.bookingError.set('');
+    this.bookingRequiresSignIn.set(false);
+  }
+
+  protected closeBookingForm(): void {
+    this.bookingListingId.set('');
+    this.bookingError.set('');
+    this.bookingRequiresSignIn.set(false);
+  }
+
+  protected updateBookingStart(event: Event): void {
+    this.bookingStartAt.set((event.target as HTMLInputElement).value);
+  }
+
+  protected updateBookingEnd(event: Event): void {
+    this.bookingEndAt.set((event.target as HTMLInputElement).value);
+  }
+
+  protected updateBookingDriverMode(event: Event): void {
+    const value = (event.target as HTMLSelectElement).value;
+    if (value === 'with_driver' || value === 'self_drive') this.bookingDriverMode.set(value);
+  }
+
+  protected updateBookingFulfilmentMode(event: Event): void {
+    const value = (event.target as HTMLSelectElement).value;
+    if (value === 'owner_delivery' || value === 'renter_pickup') {
+      this.bookingFulfilmentMode.set(value);
+    }
+  }
+
+  protected submitBooking(event: Event, listing: EquipmentListing): void {
+    event.preventDefault();
+    if (this.bookingSubmitting()) return;
+
+    const start = new Date(this.bookingStartAt());
+    const end = new Date(this.bookingEndAt());
+    const hours = (end.getTime() - start.getTime()) / 3_600_000;
+    if (
+      !Number.isFinite(start.getTime()) ||
+      !Number.isFinite(end.getTime()) ||
+      start.getTime() <= Date.now() ||
+      end.getTime() <= start.getTime()
+    ) {
+      this.bookingError.set(this.language.copy().bookingSubmitError);
+      return;
+    }
+    if (hours < listing.minimumHours) {
+      this.bookingError.set(this.language.copy().bookingDurationError);
+      return;
+    }
+
+    this.bookingSubmitting.set(true);
+    this.bookingError.set('');
+    this.bookingRequiresSignIn.set(false);
+    this.api
+      .createBooking({
+        equipmentId: listing.id,
+        startAt: start.toISOString(),
+        endAt: end.toISOString(),
+        driverMode: this.bookingDriverMode(),
+        fulfilmentMode: this.bookingFulfilmentMode(),
+      })
+      .subscribe({
+        next: () => {
+          this.bookingSubmitting.set(false);
+          void this.router.navigateByUrl('/bookings');
+        },
+        error: (error: unknown) => {
+          console.error('Unable to request an equipment booking.', error);
+          this.bookingSubmitting.set(false);
+          if (error instanceof HttpErrorResponse && error.status === 401) {
+            this.bookingRequiresSignIn.set(true);
+            this.bookingError.set(this.language.copy().bookingSignInPrompt);
+          } else if (
+            error instanceof HttpErrorResponse &&
+            error.error?.error?.code === 'BOOKING_TIME_UNAVAILABLE'
+          ) {
+            this.bookingError.set(this.language.copy().bookingTimeUnavailable);
+          } else {
+            this.bookingError.set(this.language.copy().bookingSubmitError);
+          }
+        },
+      });
   }
 
   private initializeMap(): void {
@@ -353,5 +461,10 @@ export class HireEquipment implements AfterViewInit, OnDestroy, OnInit {
 
   private locationKey(latitude: number, longitude: number): string {
     return `${latitude.toFixed(5)},${longitude.toFixed(5)}`;
+  }
+
+  private toLocalDateTime(date: Date): string {
+    const localDate = new Date(date.getTime() - date.getTimezoneOffset() * 60_000);
+    return localDate.toISOString().slice(0, 16);
   }
 }

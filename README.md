@@ -51,7 +51,7 @@ No SMS OTP provider is configured. The frontend accepts any six-digit OTP, then 
 
 After login, every account can choose to hire or list equipment. Listing CRUD, draft persistence, review submission, and photo upload use the API and MySQL. Photos are stored as Base64 in MySQL; this keeps uploads available across Render deploys without a persistent disk or object-storage service, but increases database storage and backup requirements. New submissions are `pending_review`; only an account with the `listings.review` permission can approve them and change the status to `verified`.
 
-The migration creates the broader marketplace schema for profiles, villages, equipment, availability, bookings, price snapshots, payments, refunds, payouts, notifications, verification records, disputes, reviews, permissions, and audit history. Only demo authentication and equipment listing endpoints are implemented so far; booking and payment endpoints are future work.
+The migration creates the broader marketplace schema for profiles, villages, equipment, availability, bookings, price snapshots, payments, refunds, payouts, notifications, verification records, disputes, reviews, permissions, and audit history. Booking requests are available for approved equipment: renters choose a time and rental options, and owners approve or decline requests. Approved periods are checked against existing confirmed bookings and equipment availability blocks. Online payment, booking modifications, and post-approval cancellation are not implemented yet.
 
 The development server is available at `http://localhost:4200/`.
 

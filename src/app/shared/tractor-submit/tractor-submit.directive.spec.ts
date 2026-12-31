@@ -21,11 +21,17 @@ describe('TractorSubmitDirective', () => {
 
     const button = fixture.nativeElement.querySelector('button') as HTMLButtonElement;
     expect(button.classList.contains('tractor-submit-active')).toBeFalse();
+    const tractor = button.querySelector('.tractor-submit-track .tractor-submit-tractor');
+    expect(tractor?.getAttribute('src')).toBe('/icons/tractor-running.gif');
     button.click();
     fixture.detectChanges();
     expect(button.classList.contains('tractor-submit-active')).toBeTrue();
 
     tick(700);
+    fixture.detectChanges();
+    expect(button.classList.contains('tractor-submit-active')).toBeTrue();
+
+    tick(400);
     fixture.detectChanges();
     expect(button.classList.contains('tractor-submit-active')).toBeFalse();
   }));

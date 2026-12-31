@@ -139,6 +139,40 @@ export interface AppCopy {
   userBookings: string;
   userListings: string;
   userBookingsSubtitle: string;
+  bookingRequestLabel: string;
+  bookingStartLabel: string;
+  bookingEndLabel: string;
+  bookingDriverMode: string;
+  bookingWithDriverOption: string;
+  bookingSelfDriveOption: string;
+  bookingHandoverMode: string;
+  bookingDeliveryOption: string;
+  bookingPickupOption: string;
+  bookingMinimumHours: string;
+  bookingDurationError: string;
+  bookingSubmit: string;
+  bookingSubmitError: string;
+  bookingTimeUnavailable: string;
+  bookingSignInPrompt: string;
+  bookingFlowNote: string;
+  bookingMineTab: string;
+  bookingIncomingTab: string;
+  bookingStatusRequested: string;
+  bookingStatusConfirmed: string;
+  bookingStatusRejected: string;
+  bookingStatusCancelled: string;
+  bookingStatusOther: string;
+  bookingEstimatedTotal: string;
+  bookingReference: string;
+  bookingOwner: string;
+  bookingRenter: string;
+  bookingApprove: string;
+  bookingReject: string;
+  bookingCancelRequest: string;
+  bookingMineEmpty: string;
+  bookingIncomingEmpty: string;
+  bookingsLoadError: string;
+  bookingActionError: string;
   userProfileLoadError: string;
   userProfile: string;
   userNameLabel: string;
@@ -391,7 +425,41 @@ const translations: Record<LanguageCode, AppCopy> = {
     userMenuDashboard: 'ਡੈਸ਼ਬੋਰਡ',
     userBookings: 'ਮੇਰੀਆਂ ਬੁਕਿੰਗਾਂ',
     userListings: 'ਮੇਰੀਆਂ ਲਿਸਟਿੰਗਾਂ',
-    userBookingsSubtitle: 'ਬੁਕਿੰਗ ਦੀ ਸਹੂਲਤ ਉਪਲਬਧ ਹੋਣ ’ਤੇ ਤੁਹਾਡੀਆਂ ਬੁਕਿੰਗਾਂ ਇੱਥੇ ਦਿਖਾਈਆਂ ਜਾਣਗੀਆਂ।',
+    userBookingsSubtitle: 'ਆਪਣੀਆਂ ਬੇਨਤੀਆਂ ਦੀ ਹਾਲਤ ਵੇਖੋ ਅਤੇ ਆਪਣੇ ਸੰਦ ਲਈ ਆਈਆਂ ਬੇਨਤੀਆਂ ਦਾ ਜਵਾਬ ਦਿਓ।',
+    bookingRequestLabel: 'ਬੁਕਿੰਗ ਦੀ ਬੇਨਤੀ ਕਰੋ',
+    bookingStartLabel: 'ਸ਼ੁਰੂ ਹੋਣ ਦੀ ਤਾਰੀਖ ਅਤੇ ਸਮਾਂ',
+    bookingEndLabel: 'ਸਮਾਪਤੀ ਦੀ ਤਾਰੀਖ ਅਤੇ ਸਮਾਂ',
+    bookingDriverMode: 'ਚਲਾਉਣ ਦਾ ਤਰੀਕਾ',
+    bookingWithDriverOption: 'ਡਰਾਈਵਰ ਸਮੇਤ',
+    bookingSelfDriveOption: 'ਕਿਰਾਏਦਾਰ ਖੁਦ ਚਲਾਏਗਾ',
+    bookingHandoverMode: 'ਸੰਦ ਪ੍ਰਾਪਤ ਕਰਨ ਦਾ ਤਰੀਕਾ',
+    bookingDeliveryOption: 'ਮਾਲਕ ਪਹੁੰਚਾਏਗਾ',
+    bookingPickupOption: 'ਮਾਲਕ ਤੋਂ ਲੈਣਾ',
+    bookingMinimumHours: 'ਘੱਟੋ-ਘੱਟ ਕਿਰਾਏ ਦੇ ਘੰਟੇ',
+    bookingDurationError: 'ਚੁਣਿਆ ਸਮਾਂ ਘੱਟੋ-ਘੱਟ ਕਿਰਾਏ ਦੇ ਸਮੇਂ ਤੋਂ ਘੱਟ ਹੈ।',
+    bookingSubmit: 'ਬੇਨਤੀ ਭੇਜੋ',
+    bookingSubmitError: 'ਬੁਕਿੰਗ ਦੀ ਬੇਨਤੀ ਨਹੀਂ ਭੇਜੀ ਜਾ ਸਕੀ। ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।',
+    bookingTimeUnavailable: 'ਇਸ ਸਮੇਂ ਸੰਦ ਉਪਲਬਧ ਨਹੀਂ ਹੈ। ਹੋਰ ਸਮਾਂ ਚੁਣੋ।',
+    bookingSignInPrompt: 'ਬੁਕਿੰਗ ਦੀ ਬੇਨਤੀ ਕਰਨ ਲਈ ਪਹਿਲਾਂ ਲਾਗਇਨ ਕਰੋ।',
+    bookingFlowNote: 'ਬੁਕਿੰਗ ਮਾਲਕ ਦੀ ਮਨਜ਼ੂਰੀ ਤੋਂ ਬਾਅਦ ਪੱਕੀ ਹੋਵੇਗੀ। ਇਸ ਪੜਾਅ ਵਿੱਚ ਆਨਲਾਈਨ ਭੁਗਤਾਨ ਨਹੀਂ ਲਿਆ ਜਾਂਦਾ।',
+    bookingMineTab: 'ਮੇਰੀਆਂ ਬੇਨਤੀਆਂ',
+    bookingIncomingTab: 'ਮੇਰੇ ਸੰਦ ਲਈ ਬੇਨਤੀਆਂ',
+    bookingStatusRequested: 'ਮਨਜ਼ੂਰੀ ਦੀ ਉਡੀਕ',
+    bookingStatusConfirmed: 'ਮਨਜ਼ੂਰ',
+    bookingStatusRejected: 'ਰੱਦ',
+    bookingStatusCancelled: 'ਕੈਂਸਲ',
+    bookingStatusOther: 'ਹਾਲਤ',
+    bookingEstimatedTotal: 'ਅੰਦਾਜ਼ਨ ਕੁੱਲ',
+    bookingReference: 'ਬੁਕਿੰਗ ਨੰਬਰ',
+    bookingOwner: 'ਸੰਦ ਦਾ ਮਾਲਕ',
+    bookingRenter: 'ਬੇਨਤੀ ਕਰਨ ਵਾਲਾ',
+    bookingApprove: 'ਮਨਜ਼ੂਰ ਕਰੋ',
+    bookingReject: 'ਰੱਦ ਕਰੋ',
+    bookingCancelRequest: 'ਬੇਨਤੀ ਵਾਪਸ ਲਵੋ',
+    bookingMineEmpty: 'ਤੁਸੀਂ ਹਾਲੇ ਕੋਈ ਬੁਕਿੰਗ ਬੇਨਤੀ ਨਹੀਂ ਭੇਜੀ।',
+    bookingIncomingEmpty: 'ਤੁਹਾਡੇ ਸੰਦ ਲਈ ਹਾਲੇ ਕੋਈ ਬੇਨਤੀ ਨਹੀਂ ਆਈ।',
+    bookingsLoadError: 'ਬੁਕਿੰਗਾਂ ਲੋਡ ਨਹੀਂ ਹੋ ਸਕੀਆਂ। ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।',
+    bookingActionError: 'ਬੁਕਿੰਗ ਅੱਪਡੇਟ ਨਹੀਂ ਹੋ ਸਕੀ। ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।',
     userProfileLoadError: 'ਤੁਹਾਡੀ ਜਾਣਕਾਰੀ ਲੋਡ ਨਹੀਂ ਹੋ ਸਕੀ। ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।',
     userProfile: 'ਪ੍ਰੋਫ਼ਾਈਲ',
     userNameLabel: 'ਤੁਹਾਡਾ ਨਾਮ',
@@ -642,7 +710,41 @@ const translations: Record<LanguageCode, AppCopy> = {
     userMenuDashboard: 'डैशबोर्ड',
     userBookings: 'मेरी बुकिंग',
     userListings: 'मेरी लिस्टिंग',
-    userBookingsSubtitle: 'बुकिंग की सुविधा उपलब्ध होने पर आपकी बुकिंग यहाँ दिखाई देंगी।',
+    userBookingsSubtitle: 'अपनी बुकिंग अनुरोधों की स्थिति देखें और अपने उपकरण के अनुरोधों का जवाब दें।',
+    bookingRequestLabel: 'बुकिंग का अनुरोध करें',
+    bookingStartLabel: 'शुरुआत की तारीख और समय',
+    bookingEndLabel: 'समाप्ति की तारीख और समय',
+    bookingDriverMode: 'चलाने का विकल्प',
+    bookingWithDriverOption: 'ड्राइवर के साथ',
+    bookingSelfDriveOption: 'किरायेदार खुद चलाएगा',
+    bookingHandoverMode: 'उपकरण पाने का तरीका',
+    bookingDeliveryOption: 'मालिक पहुँचाएगा',
+    bookingPickupOption: 'मालिक से लेना',
+    bookingMinimumHours: 'कम-से-कम किराये के घंटे',
+    bookingDurationError: 'चुना गया समय न्यूनतम किराये की अवधि से कम है।',
+    bookingSubmit: 'अनुरोध भेजें',
+    bookingSubmitError: 'बुकिंग अनुरोध नहीं भेजा जा सका। फिर कोशिश करें।',
+    bookingTimeUnavailable: 'इस समय उपकरण उपलब्ध नहीं है। कोई और समय चुनें।',
+    bookingSignInPrompt: 'बुकिंग अनुरोध करने के लिए पहले साइन इन करें।',
+    bookingFlowNote: 'बुकिंग मालिक की मंज़ूरी के बाद पक्की होगी। इस चरण में ऑनलाइन भुगतान नहीं लिया जाता।',
+    bookingMineTab: 'मेरे अनुरोध',
+    bookingIncomingTab: 'मेरे उपकरण के अनुरोध',
+    bookingStatusRequested: 'मंज़ूरी की प्रतीक्षा',
+    bookingStatusConfirmed: 'मंज़ूर',
+    bookingStatusRejected: 'अस्वीकृत',
+    bookingStatusCancelled: 'रद्द',
+    bookingStatusOther: 'स्थिति',
+    bookingEstimatedTotal: 'अनुमानित कुल',
+    bookingReference: 'बुकिंग नंबर',
+    bookingOwner: 'उपकरण का मालिक',
+    bookingRenter: 'अनुरोध करने वाला',
+    bookingApprove: 'मंज़ूर करें',
+    bookingReject: 'अस्वीकार करें',
+    bookingCancelRequest: 'अनुरोध वापस लें',
+    bookingMineEmpty: 'आपने अभी कोई बुकिंग अनुरोध नहीं भेजा है।',
+    bookingIncomingEmpty: 'आपके उपकरण के लिए अभी कोई अनुरोध नहीं आया है।',
+    bookingsLoadError: 'बुकिंग लोड नहीं हो सकीं। फिर कोशिश करें।',
+    bookingActionError: 'बुकिंग अपडेट नहीं हो सकी। फिर कोशिश करें।',
     userProfileLoadError: 'आपकी जानकारी लोड नहीं हो सकी। फिर कोशिश करें।',
     userProfile: 'प्रोफ़ाइल',
     userNameLabel: 'आपका नाम',
@@ -893,7 +995,41 @@ const translations: Record<LanguageCode, AppCopy> = {
     userMenuDashboard: 'Dashboard',
     userBookings: 'My Bookings',
     userListings: 'My Listings',
-    userBookingsSubtitle: 'Your bookings will appear here once booking is available.',
+    userBookingsSubtitle: 'Track your requests and respond to requests for your equipment.',
+    bookingRequestLabel: 'Request booking',
+    bookingStartLabel: 'Start date and time',
+    bookingEndLabel: 'End date and time',
+    bookingDriverMode: 'Operating option',
+    bookingWithDriverOption: 'With a driver',
+    bookingSelfDriveOption: 'Renter operates it',
+    bookingHandoverMode: 'Equipment handover',
+    bookingDeliveryOption: 'Owner delivers it',
+    bookingPickupOption: 'Renter picks it up',
+    bookingMinimumHours: 'Minimum rental hours',
+    bookingDurationError: 'The selected time is shorter than the minimum rental duration.',
+    bookingSubmit: 'Send booking request',
+    bookingSubmitError: 'Could not send the booking request. Please try again.',
+    bookingTimeUnavailable: 'This equipment is unavailable at that time. Choose another time.',
+    bookingSignInPrompt: 'Sign in before requesting a booking.',
+    bookingFlowNote: 'The booking is confirmed after owner approval. Online payment is not collected in this phase.',
+    bookingMineTab: 'My requests',
+    bookingIncomingTab: 'Requests for my equipment',
+    bookingStatusRequested: 'Awaiting approval',
+    bookingStatusConfirmed: 'Approved',
+    bookingStatusRejected: 'Declined',
+    bookingStatusCancelled: 'Cancelled',
+    bookingStatusOther: 'Status',
+    bookingEstimatedTotal: 'Estimated total',
+    bookingReference: 'Booking reference',
+    bookingOwner: 'Equipment owner',
+    bookingRenter: 'Requested by',
+    bookingApprove: 'Approve',
+    bookingReject: 'Decline',
+    bookingCancelRequest: 'Cancel request',
+    bookingMineEmpty: 'You haven’t sent any booking requests yet.',
+    bookingIncomingEmpty: 'There are no requests for your equipment yet.',
+    bookingsLoadError: 'Could not load bookings. Please try again.',
+    bookingActionError: 'Could not update the booking. Please try again.',
     userProfileLoadError: 'Could not load your account details. Please retry.',
     userProfile: 'Profile',
     userNameLabel: 'Your name',

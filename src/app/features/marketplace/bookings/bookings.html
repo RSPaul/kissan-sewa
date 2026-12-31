@@ -1,9 +1,134 @@
 <main class="bookings-page">
   <a class="back-link" routerLink="/dashboard">‹ {{ language.copy().backToDashboard }}</a>
 
-  <section class="bookings-card">
+  <header class="bookings-heading">
     <p class="eyebrow">{{ language.copy().dashboardEyebrow }}</p>
     <h1>{{ language.copy().userBookings }}</h1>
     <p>{{ language.copy().userBookingsSubtitle }}</p>
-  </section>
+  </header>
+
+  <nav class="booking-tabs" role="tablist" [attr.aria-label]="language.copy().userBookings">
+    <button
+      type="button"
+      role="tab"
+      [attr.aria-selected]="activeTab() === 'mine'"
+      [class.active]="activeTab() === 'mine'"
+      (click)="setActiveTab('mine')">
+      {{ language.copy().bookingMineTab }}
+    </button>
+    <button
+      type="button"
+      role="tab"
+      [attr.aria-selected]="activeTab() === 'incoming'"
+      [class.active]="activeTab() === 'incoming'"
+      (click)="setActiveTab('incoming')">
+      {{ language.copy().bookingIncomingTab }}
+    </button>
+  </nav>
+
+  @if (error()) {
+    <div class="bookings-error" role="alert">
+      <p>{{ error() }}</p>
+      <button type="button" class="text-link" (click)="loadBookings()">
+        {{ language.copy().retry }}
+      </button>
+    </div>
+  }
+
+  @if (loading()) {
+    <p class="loading-state" role="status">{{ language.copy().loading }}</p>
+  } @else if (visibleBookings().length === 0 && !error()) {
+    <section class="bookings-empty">
+      <p>{{ activeTab() === 'mine' ? language.copy().bookingMineEmpty : language.copy().bookingIncomingEmpty }}</p>
+      @if (activeTab() === 'mine') {
+        <a class="empty-action" routerLink="/hire">{{ language.copy().hireOption }}</a>
+      }
+    </section>
+  } @else {
+    <section class="booking-list" [attr.aria-label]="activeTab() === 'mine'
+      ? language.copy().bookingMineTab
+      : language.copy().bookingIncomingTab">
+      @for (booking of visibleBookings(); track booking.id) {
+        <article class="booking-card">
+          <div class="booking-card-heading">
+            <div>
+              <p class="booking-reference">
+                {{ language.copy().bookingReference }} · {{ booking.bookingReference }}
+              </p>
+              <h2>{{ booking.equipmentName }}</h2>
+              <p class="booking-location">{{ booking.village }}</p>
+            </div>
+            <span class="booking-status" [class.status-requested]="booking.status === 'requested'"
+              [class.status-confirmed]="booking.status === 'confirmed'">
+              {{ statusLabel(booking.status) }}
+            </span>
+          </div>
+
+          <dl class="booking-details">
+            <div>
+              <dt>{{ language.copy().bookingStartLabel }}</dt>
+              <dd>{{ formatDateTime(booking.startAt) }}</dd>
+            </div>
+            <div>
+              <dt>{{ language.copy().bookingEndLabel }}</dt>
+              <dd>{{ formatDateTime(booking.endAt) }}</dd>
+            </div>
+            <div>
+              <dt>{{ language.copy().bookingDriverMode }}</dt>
+              <dd>
+                {{ booking.driverMode === 'with_driver'
+                  ? language.copy().bookingWithDriverOption
+                  : language.copy().bookingSelfDriveOption }}
+              </dd>
+            </div>
+            <div>
+              <dt>{{ language.copy().bookingHandoverMode }}</dt>
+              <dd>
+                {{ booking.fulfilmentMode === 'owner_delivery'
+                  ? language.copy().bookingDeliveryOption
+                  : language.copy().bookingPickupOption }}
+              </dd>
+            </div>
+            <div>
+              <dt>{{ activeTab() === 'mine' ? language.copy().bookingOwner : language.copy().bookingRenter }}</dt>
+              <dd>{{ activeTab() === 'mine' ? (booking.ownerName || '—') : (booking.renterName || '—') }}</dd>
+            </div>
+            <div>
+              <dt>{{ language.copy().bookingEstimatedTotal }}</dt>
+              <dd>{{ formatTotal(booking) }}</dd>
+            </div>
+          </dl>
+
+          @if (activeTab() === 'incoming' && booking.status === 'requested') {
+            <div class="booking-actions">
+              <button
+                type="button"
+                class="approve-action"
+                [disabled]="!!activeAction()"
+                (click)="decide(booking, 'approve')">
+                {{ activeAction() === booking.id ? language.copy().loading : language.copy().bookingApprove }}
+              </button>
+              <button
+                type="button"
+                class="reject-action"
+                [disabled]="!!activeAction()"
+                (click)="decide(booking, 'reject')">
+                {{ language.copy().bookingReject }}
+              </button>
+            </div>
+          } @else if (activeTab() === 'mine' && booking.status === 'requested') {
+            <div class="booking-actions">
+              <button
+                type="button"
+                class="reject-action"
+                [disabled]="!!activeAction()"
+                (click)="cancel(booking)">
+                {{ activeAction() === booking.id ? language.copy().loading : language.copy().bookingCancelRequest }}
+              </button>
+            </div>
+          }
+        </article>
+      }
+    </section>
+  }
 </main>

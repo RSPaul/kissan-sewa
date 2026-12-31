@@ -108,7 +108,89 @@
               } @else {
                 <span class="unlocated-label">{{ language.copy().mapLocationPending }}</span>
               }
+              <button type="button" class="booking-open" (click)="openBookingForm(listing)">
+                {{ language.copy().bookingRequestLabel }}
+              </button>
             </div>
+            @if (bookingListingId() === listing.id) {
+              <form class="booking-form" (submit)="submitBooking($event, listing)">
+                <p class="booking-note">{{ language.copy().bookingFlowNote }}</p>
+                <label>
+                  {{ language.copy().bookingStartLabel }}
+                  <input
+                    type="datetime-local"
+                    required
+                    step="900"
+                    [min]="minimumBookingTime"
+                    [value]="bookingStartAt()"
+                    (input)="updateBookingStart($event)">
+                </label>
+                <label>
+                  {{ language.copy().bookingEndLabel }}
+                  <input
+                    type="datetime-local"
+                    required
+                    step="900"
+                    [min]="bookingStartAt() || minimumBookingTime"
+                    [value]="bookingEndAt()"
+                    (input)="updateBookingEnd($event)">
+                </label>
+                <p class="booking-minimum">
+                  {{ language.copy().bookingMinimumHours }}: {{ listing.minimumHours }}
+                  {{ language.copy().hour }}
+                </p>
+                <label>
+                  {{ language.copy().bookingDriverMode }}
+                  <select
+                    [value]="bookingDriverMode()"
+                    (change)="updateBookingDriverMode($event)">
+                    @if (listing.withDriver) {
+                      <option value="with_driver">{{ language.copy().bookingWithDriverOption }}</option>
+                    }
+                    @if (listing.selfDrive) {
+                      <option value="self_drive">{{ language.copy().bookingSelfDriveOption }}</option>
+                    }
+                  </select>
+                </label>
+                <label>
+                  {{ language.copy().bookingHandoverMode }}
+                  <select
+                    [value]="bookingFulfilmentMode()"
+                    (change)="updateBookingFulfilmentMode($event)">
+                    @if (listing.delivery) {
+                      <option value="owner_delivery">{{ language.copy().bookingDeliveryOption }}</option>
+                    }
+                    @if (listing.pickup) {
+                      <option value="renter_pickup">{{ language.copy().bookingPickupOption }}</option>
+                    }
+                  </select>
+                </label>
+                @if (bookingError()) {
+                  <p class="booking-error" role="alert">{{ bookingError() }}</p>
+                }
+                @if (bookingRequiresSignIn()) {
+                  <a class="booking-sign-in" routerLink="/login">{{ language.copy().login }}</a>
+                }
+                <div class="booking-actions">
+                  <button
+                    type="submit"
+                    class="action-button primary-action booking-submit"
+                    [disabled]="bookingSubmitting()"
+                    [appTractorSubmit]="bookingSubmitting()">
+                    <span class="tractor-submit-label">
+                      {{ bookingSubmitting() ? language.copy().loading : language.copy().bookingSubmit }}
+                    </span>
+                  </button>
+                  <button
+                    type="button"
+                    class="booking-close"
+                    [disabled]="bookingSubmitting()"
+                    (click)="closeBookingForm()">
+                    {{ language.copy().back }}
+                  </button>
+                </div>
+              </form>
+            }
           </article>
         }
       </div>
